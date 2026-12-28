@@ -1,0 +1,92 @@
+{
+  "id": "niseko",
+  "name": "Niseko",
+  "short": "NIS",
+  "country": "Japan",
+  "countryCode": "JP",
+  "flag": "🇯🇵",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 42.8636,
+    "lon": 140.6875,
+    "label": "Niseko"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/dash122/ski_map",
+  "repo": "niseko",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 7328911
+  },
+  "districts": [
+    {
+      "name": "Grand Hirafu",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Niseko Village",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Hirafu Gondola",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Hanazono",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "grand-hirafu",
+      "name": "Grand Hirafu",
+      "sub": "Grand Hirafu",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "niseko-village",
+      "name": "Niseko Village",
+      "sub": "Niseko Village",
+      "x": -114.8,
+      "z": 251.0
+    },
+    {
+      "id": "hirafu-gondola",
+      "name": "Hirafu Gondola",
+      "sub": "Hirafu Gondola",
+      "x": -364.7,
+      "z": -166.8
+    },
+    {
+      "id": "hanazono",
+      "name": "Hanazono",
+      "sub": "Hanazono",
+      "x": 218.8,
+      "z": -478.3
+    }
+  ]
+}

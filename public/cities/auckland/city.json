@@ -1,0 +1,124 @@
+{
+  "id": "auckland",
+  "name": "Auckland",
+  "short": "AKL",
+  "country": "New Zealand",
+  "region": "Oceania",
+  "driveSide": "left",
+  "origin": {
+    "lat": -36.8485,
+    "lon": 174.7633,
+    "label": "Sky Tower"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "pengqianhan/slop-auckland js/city-config.js",
+  "palette": {
+    "ground": 2240554,
+    "road": 1382683,
+    "sidewalk": 6054754,
+    "building": [
+      9413549,
+      6717841,
+      12174020,
+      4612464,
+      13814200
+    ],
+    "accent": 2071947
+  },
+  "districts": [
+    {
+      "name": "City Centre",
+      "r": 480,
+      "style": "glass-towers",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Waterfront",
+      "r": 380,
+      "style": "offices",
+      "x": -249.4,
+      "z": -552.7
+    },
+    {
+      "name": "Ponsonby",
+      "r": 420,
+      "style": "shophouses",
+      "x": -1541.1,
+      "z": 276.3
+    },
+    {
+      "name": "Parnell",
+      "r": 420,
+      "style": "shophouses",
+      "x": 1487.7,
+      "z": 718.5
+    },
+    {
+      "name": "Newmarket",
+      "r": 420,
+      "style": "midrise",
+      "x": 1220.4,
+      "z": 2266.1
+    }
+  ],
+  "places": [
+    {
+      "id": "skytower",
+      "name": "Sky Tower",
+      "sub": "City Centre",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "viaduct",
+      "name": "Viaduct Harbour",
+      "sub": "Waterfront",
+      "x": -249.4,
+      "z": -552.7
+    },
+    {
+      "id": "queenstreet",
+      "name": "Queen Street",
+      "sub": "City Centre",
+      "x": 151.4,
+      "z": -55.3
+    },
+    {
+      "id": "ponsonby",
+      "name": "Ponsonby",
+      "sub": "Ponsonby",
+      "x": -1541.1,
+      "z": 276.3
+    },
+    {
+      "id": "parnell",
+      "name": "Parnell",
+      "sub": "Parnell",
+      "x": 1487.7,
+      "z": 718.5
+    },
+    {
+      "id": "newmarket",
+      "name": "Newmarket",
+      "sub": "Newmarket",
+      "x": 1220.4,
+      "z": 2266.1
+    },
+    {
+      "id": "harbourbridge",
+      "name": "Auckland Harbour Bridge",
+      "sub": "Waitematā",
+      "x": -1630.2,
+      "z": -2155.5
+    },
+    {
+      "id": "domain",
+      "name": "Auckland Domain",
+      "sub": "Grafton",
+      "x": 1220.4,
+      "z": 1271.2
+    }
+  ]
+}

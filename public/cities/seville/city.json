@@ -1,0 +1,106 @@
+{
+  "id": "seville",
+  "name": "Seville",
+  "short": "SEV",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 37.3891,
+    "lon": -5.9845,
+    "label": "Seville"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/rnachoc/sevilla-sim",
+  "repo": "seville",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Sagrada Família",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza de España",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Alcázar",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Metropol Parasol",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Triana",
+      "style": "shophouses",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "sagrada-fam-lia",
+      "name": "Sagrada Família",
+      "sub": "Sagrada Família",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-de-espa-a",
+      "name": "Plaza de España",
+      "sub": "Plaza de España",
+      "x": -101.1,
+      "z": 238.5
+    },
+    {
+      "id": "alc-zar",
+      "name": "Alcázar",
+      "sub": "Alcázar",
+      "x": -382.6,
+      "z": -33.2
+    },
+    {
+      "id": "metropol-parasol",
+      "name": "Metropol Parasol",
+      "sub": "Metropol Parasol",
+      "x": -114.8,
+      "z": -495.9
+    },
+    {
+      "id": "triana",
+      "name": "Triana",
+      "sub": "Sagrada Família",
+      "x": 114.8,
+      "z": -69.1
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "santa-fe",
+  "name": "Santa Fe",
+  "short": "SF",
+  "country": "Argentina",
+  "countryCode": "AR",
+  "flag": "🇦🇷",
+  "region": "South America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": -31.6333,
+    "lon": -60.7,
+    "label": "Santa Fe"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/ArtoriasDelAbismo/slop-sf",
+  "repo": "santa-fe",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13809821,
+      10977125,
+      8359065,
+      13215114,
+      6451067
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Old Town",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "State Street",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Canyon Road",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Santa Fe Plaza",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "sub": "Old Town",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "state-street",
+      "name": "State Street",
+      "sub": "State Street",
+      "x": -21.6,
+      "z": 245.0
+    },
+    {
+      "id": "canyon-road",
+      "name": "Canyon Road",
+      "sub": "Canyon Road",
+      "x": -369.6,
+      "z": -32.6
+    },
+    {
+      "id": "santa-fe-plaza",
+      "name": "Santa Fe Plaza",
+      "sub": "Santa Fe Plaza",
+      "x": 43.6,
+      "z": -494.1
+    }
+  ]
+}

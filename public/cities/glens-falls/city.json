@@ -1,0 +1,92 @@
+{
+  "id": "glens-falls",
+  "name": "Glens Falls",
+  "short": "GLE",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 43.3095,
+    "lon": -73.644,
+    "label": "Glens Falls"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/strapcat/slop-glens-falls",
+  "repo": "glens-falls",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Great Escape",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Hudson River",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Glens Falls City Park",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "South Street",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "great-escape",
+      "name": "Great Escape",
+      "sub": "Great Escape",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "hudson-river",
+      "name": "Hudson River",
+      "sub": "Hudson River",
+      "x": -211.5,
+      "z": 195.4
+    },
+    {
+      "id": "glens-falls-city-park",
+      "name": "Glens Falls City Park",
+      "sub": "Glens Falls City Park",
+      "x": -280.2,
+      "z": -303.4
+    },
+    {
+      "id": "south-street",
+      "name": "South Street",
+      "sub": "South Street",
+      "x": 395.2,
+      "z": -365.1
+    }
+  ]
+}

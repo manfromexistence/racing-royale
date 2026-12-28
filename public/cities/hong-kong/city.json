@@ -1,0 +1,106 @@
+{
+  "id": "hong-kong",
+  "name": "Hong Kong, China",
+  "short": "HKG",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 22.2988,
+    "lon": 114.1722,
+    "label": "Hong Kong"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/linxichen/sdu-night-patrol",
+  "repo": "hong-kong",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Victoria Harbour",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Central",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Tsim Sha Tsui",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Star Ferry",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Mong Kok",
+      "style": "glass-towers",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "victoria-harbour",
+      "name": "Victoria Harbour",
+      "sub": "Victoria Harbour",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "central",
+      "name": "Central",
+      "sub": "Central",
+      "x": -65.4,
+      "z": 272.2
+    },
+    {
+      "id": "tsim-sha-tsui",
+      "name": "Tsim Sha Tsui",
+      "sub": "Tsim Sha Tsui",
+      "x": -403.8,
+      "z": 31.7
+    },
+    {
+      "id": "star-ferry",
+      "name": "Star Ferry",
+      "sub": "Star Ferry",
+      "x": -202.7,
+      "z": -489.7
+    },
+    {
+      "id": "mong-kok",
+      "name": "Mong Kok",
+      "sub": "Victoria Harbour",
+      "x": 117.9,
+      "z": -100.6
+    }
+  ]
+}

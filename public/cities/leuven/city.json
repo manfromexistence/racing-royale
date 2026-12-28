@@ -1,0 +1,92 @@
+{
+  "id": "leuven",
+  "name": "Leuven",
+  "short": "LEU",
+  "country": "Belgium",
+  "countryCode": "BE",
+  "flag": "🇧🇪",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 50.8798,
+    "lon": 4.7005,
+    "label": "Leuven"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/basteau/leuven.social",
+  "repo": "leuven",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Grote Markt",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "KU Leuven Library",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Grand Place",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Mechelen Street",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "grote-markt",
+      "name": "Grote Markt",
+      "sub": "Grote Markt",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "ku-leuven-library",
+      "name": "KU Leuven Library",
+      "sub": "KU Leuven Library",
+      "x": -8.9,
+      "z": 269.9
+    },
+    {
+      "id": "grand-place",
+      "name": "Grand Place",
+      "sub": "Grand Place",
+      "x": -394.8,
+      "z": -13.0
+    },
+    {
+      "id": "mechelen-street",
+      "name": "Mechelen Street",
+      "sub": "Mechelen Street",
+      "x": 17.2,
+      "z": -519.7
+    }
+  ]
+}

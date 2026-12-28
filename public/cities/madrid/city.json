@@ -1,0 +1,106 @@
+{
+  "id": "madrid",
+  "name": "Madrid",
+  "short": "MAD",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "label": "Madrid"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/germanpadua/slop-madrid",
+  "repo": "madrid",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Puerta del Sol",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza Mayor",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Gran Via",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Retiro Park",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Royal Palace",
+      "style": "lowrise",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "puerta-del-sol",
+      "name": "Puerta del Sol",
+      "sub": "Puerta del Sol",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-mayor",
+      "name": "Plaza Mayor",
+      "sub": "Plaza Mayor",
+      "x": 77.5,
+      "z": 257.6
+    },
+    {
+      "id": "gran-via",
+      "name": "Gran Via",
+      "sub": "Gran Via",
+      "x": -323.8,
+      "z": 224.5
+    },
+    {
+      "id": "retiro-park",
+      "name": "Retiro Park",
+      "sub": "Retiro Park",
+      "x": -413.1,
+      "z": -314.2
+    },
+    {
+      "id": "royal-palace",
+      "name": "Royal Palace",
+      "sub": "Puerta del Sol",
+      "x": 47.5,
+      "z": -135.9
+    }
+  ]
+}

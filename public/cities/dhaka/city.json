@@ -1,0 +1,144 @@
+{
+  "id": "dhaka",
+  "name": "Dhaka",
+  "short": "DAC",
+  "country": "Bangladesh",
+  "countryCode": "BD",
+  "flag": "🇧🇩",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "dhaka",
+  "origin": {
+    "lat": 23.7272,
+    "lon": 90.3947,
+    "label": "Central Shaheed Minar · Dhaka University"
+  },
+  "bearingDeg": 0,
+  "source": "Racing Royale — World Edition flagship map",
+  "palette": {
+    "ground": 4602674,
+    "road": 2500393,
+    "sidewalk": 10130312,
+    "building": [
+      13216140,
+      11893854,
+      14206378,
+      10132116,
+      10705987,
+      9143676
+    ],
+    "accent": 14753070
+  },
+  "sky": {
+    "day": 10471144,
+    "golden": 15906169,
+    "twilight": 5991838,
+    "night": 791590,
+    "fogNear": 380,
+    "fogFar": 1450
+  },
+  "landmarks": {
+    "shaheedMinar": {
+      "x": 88,
+      "z": 44,
+      "model": "/models/dhaka/shaheed-minar.glb"
+    },
+    "sangsadBhaban": {
+      "x": 616,
+      "z": 88
+    },
+    "hatirjheel": {
+      "x": -88,
+      "z": 616
+    },
+    "curzonHall": {
+      "x": -88,
+      "z": -88
+    }
+  },
+  "vehicles": {
+    "rickshaw": "/models/dhaka/rickshaw.glb",
+    "cng": "/models/dhaka/cng.glb"
+  },
+  "districts": [
+    {
+      "name": "Shaheed Minar / Dhaka University",
+      "style": "midrise",
+      "r": 460,
+      "x": 88,
+      "z": 44
+    },
+    {
+      "name": "Curzon Hall · Old Dhaka",
+      "style": "shophouses",
+      "r": 420,
+      "x": -88,
+      "z": -88
+    },
+    {
+      "name": "Jatiya Sangsad · Sher-e-Bangla Nagar",
+      "style": "offices",
+      "r": 500,
+      "x": 616,
+      "z": 88
+    },
+    {
+      "name": "Hatirjheel · Tejgaon",
+      "style": "housing",
+      "r": 480,
+      "x": -88,
+      "z": 616
+    },
+    {
+      "name": "Gulshan · Banani",
+      "style": "midrise",
+      "r": 520,
+      "x": 616,
+      "z": 616
+    },
+    {
+      "name": "Old Dhaka · Lalbagh",
+      "style": "shophouses",
+      "r": 520,
+      "x": -616,
+      "z": -88
+    }
+  ],
+  "places": [
+    {
+      "id": "shaheed-minar",
+      "name": "Central Shaheed Minar",
+      "sub": "Dhaka University · Hero Spawn Plaza",
+      "x": 88,
+      "z": 44
+    },
+    {
+      "id": "curzon-hall",
+      "name": "Curzon Hall",
+      "sub": "DU · Red-brick Mughal Arches",
+      "x": -88,
+      "z": -88
+    },
+    {
+      "id": "sangsad-bhaban",
+      "name": "Jatiya Sangsad Bhaban",
+      "sub": "Sher-e-Bangla Nagar · Louis Kahn",
+      "x": 616,
+      "z": 88
+    },
+    {
+      "id": "hatirjheel",
+      "name": "Hatirjheel",
+      "sub": "Illuminated Curved Overpass",
+      "x": -88,
+      "z": 616
+    },
+    {
+      "id": "dhaka-university",
+      "name": "Dhaka University",
+      "sub": "Nilkhet · University Avenue",
+      "x": 88,
+      "z": -88
+    }
+  ]
+}

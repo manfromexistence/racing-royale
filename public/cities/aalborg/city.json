@@ -1,0 +1,106 @@
+{
+  "id": "aalborg",
+  "name": "Aalborg",
+  "short": "AAL",
+  "country": "Denmark",
+  "countryCode": "DK",
+  "flag": "🇩🇰",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 57.0488,
+    "lon": 9.9217,
+    "label": "Aalborg"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/askonring/aalborg-twin",
+  "repo": "aalborg",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Nytorv",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Aalborg Cathedral",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Limfjord",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Utzon Center",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Lindholm Hojne",
+      "style": "shophouses",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "nytorv",
+      "name": "Nytorv",
+      "sub": "Nytorv",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "aalborg-cathedral",
+      "name": "Aalborg Cathedral",
+      "sub": "Aalborg Cathedral",
+      "x": 1.6,
+      "z": 263.0
+    },
+    {
+      "id": "limfjord",
+      "name": "Limfjord",
+      "sub": "Limfjord",
+      "x": -368.3,
+      "z": 122.2
+    },
+    {
+      "id": "utzon-center",
+      "name": "Utzon Center",
+      "sub": "Utzon Center",
+      "x": -304.1,
+      "z": -413.2
+    },
+    {
+      "id": "lindholm-hojne",
+      "name": "Lindholm Hojne",
+      "sub": "Nytorv",
+      "x": 80.4,
+      "z": -112.1
+    }
+  ]
+}

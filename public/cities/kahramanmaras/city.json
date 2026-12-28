@@ -1,0 +1,92 @@
+{
+  "id": "kahramanmaras",
+  "name": "Kahramanmaraş",
+  "short": "KAH",
+  "country": "Türkiye",
+  "countryCode": "TR",
+  "flag": "🇹🇷",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 37.5753,
+    "lon": 36.9228,
+    "label": "Kahramanmaraş"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/mhmmd5225/SLOPMARAS",
+  "repo": "kahramanmara",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Kahramanmaras Castle",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Ulu Cami",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Kahramanmaras Museum",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Sutcu Imam Square",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "kahramanmaras-castle",
+      "name": "Kahramanmaras Castle",
+      "sub": "Kahramanmaras Castle",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "ulu-cami",
+      "name": "Ulu Cami",
+      "sub": "Ulu Cami",
+      "x": -190.4,
+      "z": 157.4
+    },
+    {
+      "id": "kahramanmaras-museum",
+      "name": "Kahramanmaras Museum",
+      "sub": "Kahramanmaras Museum",
+      "x": -237.0,
+      "z": -286.7
+    },
+    {
+      "id": "sutcu-imam-square",
+      "name": "Sutcu Imam Square",
+      "sub": "Sutcu Imam Square",
+      "x": 383.1,
+      "z": -316.7
+    }
+  ]
+}

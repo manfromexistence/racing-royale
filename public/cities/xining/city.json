@@ -1,0 +1,92 @@
+{
+  "id": "xining",
+  "name": "Xining",
+  "short": "XIN",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 36.6171,
+    "lon": 101.7782,
+    "label": "Xining"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/Liuzr-523/slop-xining",
+  "repo": "xining",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Dongguan Mosque",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Tangdao 736",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Haier Plaza",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Qinghai Lake Road",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "dongguan-mosque",
+      "name": "Dongguan Mosque",
+      "sub": "Dongguan Mosque",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "tangdao-736",
+      "name": "Tangdao 736",
+      "sub": "Tangdao 736",
+      "x": -47.6,
+      "z": 286.1
+    },
+    {
+      "id": "haier-plaza",
+      "name": "Haier Plaza",
+      "sub": "Haier Plaza",
+      "x": -409.4,
+      "z": -68.2
+    },
+    {
+      "id": "qinghai-lake-road",
+      "name": "Qinghai Lake Road",
+      "sub": "Qinghai Lake Road",
+      "x": 88.7,
+      "z": -532.7
+    }
+  ]
+}

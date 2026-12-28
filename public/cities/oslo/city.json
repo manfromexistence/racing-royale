@@ -1,0 +1,92 @@
+{
+  "id": "oslo",
+  "name": "Oslo",
+  "short": "OSL",
+  "country": "Norway",
+  "countryCode": "NO",
+  "flag": "🇳🇴",
+  "region": "Europe",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 59.9139,
+    "lon": 10.7522,
+    "label": "Oslo"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/yymir/virtual-oslo",
+  "repo": "oslo",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Oslo Opera House",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Akershus Fortress",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Karl Johans gate",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Vigeland Park",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "oslo-opera-house",
+      "name": "Oslo Opera House",
+      "sub": "Oslo Opera House",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "akershus-fortress",
+      "name": "Akershus Fortress",
+      "sub": "Akershus Fortress",
+      "x": -204.7,
+      "z": 211.1
+    },
+    {
+      "id": "karl-johans-gate",
+      "name": "Karl Johans gate",
+      "sub": "Karl Johans gate",
+      "x": -300.8,
+      "z": -291.7
+    },
+    {
+      "id": "vigeland-park",
+      "name": "Vigeland Park",
+      "sub": "Vigeland Park",
+      "x": 378.7,
+      "z": -390.5
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "dubai",
+  "name": "Dubai",
+  "short": "DUB",
+  "country": "UAE",
+  "countryCode": "AE",
+  "flag": "🇦🇪",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 25.1972,
+    "lon": 55.2744,
+    "label": "Dubai"
+  },
+  "bearingDeg": 0,
+  "source": "Slop Cities by Country (documented district)",
+  "repo": "-",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Burj Khalifa",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Dubai Mall",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Palm Jumeirah",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Dubai Marina",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Museum of the Future",
+      "style": "lowrise",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "burj-khalifa",
+      "name": "Burj Khalifa",
+      "sub": "Burj Khalifa",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "dubai-mall",
+      "name": "Dubai Mall",
+      "sub": "Dubai Mall",
+      "x": -166.8,
+      "z": 190.2
+    },
+    {
+      "id": "palm-jumeirah",
+      "name": "Palm Jumeirah",
+      "sub": "Palm Jumeirah",
+      "x": -347.3,
+      "z": -149.2
+    },
+    {
+      "id": "dubai-marina",
+      "name": "Dubai Marina",
+      "sub": "Dubai Marina",
+      "x": 46.0,
+      "z": -500.9
+    },
+    {
+      "id": "museum-of-the-future",
+      "name": "Museum of the Future",
+      "sub": "Burj Khalifa",
+      "x": 124.8,
+      "z": -28.3
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "tepic",
+  "name": "Tepic",
+  "short": "TEP",
+  "country": "Mexico",
+  "countryCode": "MX",
+  "flag": "🇲🇽",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 21.5042,
+    "lon": -104.8946,
+    "label": "Tepic"
+  },
+  "bearingDeg": 0,
+  "source": "Slop Cities community",
+  "repo": "tepic",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Tepic Cathedral",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza Principal",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Aguamilpa",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Xalisco",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "tepic-cathedral",
+      "name": "Tepic Cathedral",
+      "sub": "Tepic Cathedral",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-principal",
+      "name": "Plaza Principal",
+      "sub": "Plaza Principal",
+      "x": -159.7,
+      "z": 242.1
+    },
+    {
+      "id": "aguamilpa",
+      "name": "Aguamilpa",
+      "sub": "Aguamilpa",
+      "x": -346.4,
+      "z": -228.5
+    },
+    {
+      "id": "xalisco",
+      "name": "Xalisco",
+      "sub": "Xalisco",
+      "x": 297.3,
+      "z": -450.8
+    }
+  ]
+}

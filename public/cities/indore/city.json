@@ -1,0 +1,106 @@
+{
+  "id": "indore",
+  "name": "Indore",
+  "short": "IND",
+  "country": "India",
+  "countryCode": "IN",
+  "flag": "🇮🇳",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 22.7196,
+    "lon": 75.8677,
+    "label": "Indore"
+  },
+  "bearingDeg": 0,
+  "source": "Slop Cities community",
+  "repo": "indore",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Rajwada Palace",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Chappan Dukan",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Regal Square",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Lal Bagh Palace",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Sarafa Bazaar",
+      "style": "housing",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "rajwada-palace",
+      "name": "Rajwada Palace",
+      "sub": "Rajwada Palace",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "chappan-dukan",
+      "name": "Chappan Dukan",
+      "sub": "Chappan Dukan",
+      "x": -60.1,
+      "z": 276.6
+    },
+    {
+      "id": "regal-square",
+      "name": "Regal Square",
+      "sub": "Regal Square",
+      "x": -405.9,
+      "z": 40.9
+    },
+    {
+      "id": "lal-bagh-palace",
+      "name": "Lal Bagh Palace",
+      "sub": "Lal Bagh Palace",
+      "x": -214.6,
+      "z": -487.9
+    },
+    {
+      "id": "sarafa-bazaar",
+      "name": "Sarafa Bazaar",
+      "sub": "Rajwada Palace",
+      "x": 117.9,
+      "z": -105.2
+    }
+  ]
+}

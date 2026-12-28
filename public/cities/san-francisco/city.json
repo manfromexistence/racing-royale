@@ -1,0 +1,106 @@
+{
+  "id": "san-francisco",
+  "name": "San Francisco",
+  "short": "SAN",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "label": "San Francisco"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/VibezZzCoder/euc-sanfrancisco",
+  "repo": "san-francisco",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Golden Gate Bridge",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Alcatraz",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Lombard Street",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Union Square",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Fisherman s Wharf",
+      "style": "offices",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "golden-gate-bridge",
+      "name": "Golden Gate Bridge",
+      "sub": "Golden Gate Bridge",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "alcatraz",
+      "name": "Alcatraz",
+      "sub": "Alcatraz",
+      "x": -192.6,
+      "z": 210.1
+    },
+    {
+      "id": "lombard-street",
+      "name": "Lombard Street",
+      "sub": "Lombard Street",
+      "x": -373.1,
+      "z": -170.1
+    },
+    {
+      "id": "union-square",
+      "name": "Union Square",
+      "sub": "Union Square",
+      "x": 60.6,
+      "z": -531.6
+    },
+    {
+      "id": "fisherman-s-wharf",
+      "name": "Fisherman s Wharf",
+      "sub": "Golden Gate Bridge",
+      "x": 156.8,
+      "z": -31.9
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "harare",
+  "name": "Harare",
+  "short": "HAR",
+  "country": "Zimbabwe",
+  "countryCode": "ZW",
+  "flag": "🇿🇼",
+  "region": "Africa",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": -17.8292,
+    "lon": 31.0522,
+    "label": "Harare"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/simandebvu/harare",
+  "repo": "harare",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13213818,
+      10514000,
+      9146260,
+      14070923,
+      7301730
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Heroes Acre",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Harare Gardens",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Sam Levy Village",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Eastgate Centre",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "heroes-acre",
+      "name": "Heroes Acre",
+      "sub": "Heroes Acre",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "harare-gardens",
+      "name": "Harare Gardens",
+      "sub": "Harare Gardens",
+      "x": -201.8,
+      "z": 182.4
+    },
+    {
+      "id": "sam-levy-village",
+      "name": "Sam Levy Village",
+      "sub": "Sam Levy Village",
+      "x": -266.2,
+      "z": -294.6
+    },
+    {
+      "id": "eastgate-centre",
+      "name": "Eastgate Centre",
+      "sub": "Eastgate Centre",
+      "x": 387.3,
+      "z": -350.0
+    }
+  ]
+}

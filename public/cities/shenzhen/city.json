@@ -1,0 +1,92 @@
+{
+  "id": "shenzhen",
+  "name": "Shenzhen",
+  "short": "SHE",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 22.5463,
+    "lon": 114.0545,
+    "label": "Shenzhen"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/skyh24/slop-shenzhen",
+  "repo": "shenzhen",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 7328911
+  },
+  "districts": [
+    {
+      "name": "Ping An Finance Centre",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Civic Center",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Windows of the World",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Nanshan",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "ping-an-finance-centre",
+      "name": "Ping An Finance Centre",
+      "sub": "Ping An Finance Centre",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "sub": "Civic Center",
+      "x": -149.5,
+      "z": 243.8
+    },
+    {
+      "id": "windows-of-the-world",
+      "name": "Windows of the World",
+      "sub": "Windows of the World",
+      "x": -350.4,
+      "z": -214.8
+    },
+    {
+      "id": "nanshan",
+      "name": "Nanshan",
+      "sub": "Nanshan",
+      "x": 280.2,
+      "z": -457.0
+    }
+  ]
+}

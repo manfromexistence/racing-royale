@@ -1,0 +1,106 @@
+{
+  "id": "seattle",
+  "name": "Seattle",
+  "short": "SEA",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 47.6062,
+    "lon": -122.3321,
+    "label": "Seattle"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/treycausey/slop-seattle",
+  "repo": "seattle",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Space Needle",
+      "style": "shophouses",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Pike Place Market",
+      "style": "lowrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Pioneer Square",
+      "style": "glass-towers",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Lake Union",
+      "style": "offices",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Fremont",
+      "style": "midrise",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "space-needle",
+      "name": "Space Needle",
+      "sub": "Space Needle",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "pike-place-market",
+      "name": "Pike Place Market",
+      "sub": "Pike Place Market",
+      "x": -138.5,
+      "z": 260.4
+    },
+    {
+      "id": "pioneer-square",
+      "name": "Pioneer Square",
+      "sub": "Pioneer Square",
+      "x": -413.6,
+      "z": -73.0
+    },
+    {
+      "id": "lake-union",
+      "name": "Lake Union",
+      "sub": "Lake Union",
+      "x": -75.8,
+      "z": -539.7
+    },
+    {
+      "id": "fremont",
+      "name": "Fremont",
+      "sub": "Space Needle",
+      "x": 152.8,
+      "z": -74.5
+    }
+  ]
+}

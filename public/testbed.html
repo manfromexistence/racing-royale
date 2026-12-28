@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Racing Royale Auto — Atomic Physics Testbed</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/gh/mrdoob/three.js@a95ccae85e314e853d36420e8f48e1b1519d42be/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/gh/mrdoob/three.js@a95ccae85e314e853d36420e8f48e1b1519d42be/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/gh/mrdoob/three.js@a95ccae85e314e853d36420e8f48e1b1519d42be/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/gh/mrdoob/three.js@a95ccae85e314e853d36420e8f48e1b1519d42be/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e12; color: #e8eef5; font: 12px/1.5 ui-monospace, monospace; }
+    #canvas-container { position: fixed; inset: 0; }
+    #hud { position: fixed; left: 12px; top: 12px; z-index: 10; background: #0b0e12cc; border: 1px solid #55708a; border-radius: 6px; padding: 10px 12px; min-width: 270px; }
+    #hud h1 { font-size: 13px; margin: 0 0 6px; color: #8fd0ff; letter-spacing: .06em; }
+    #hud .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    #hud button { background: #1b2733; color: #dbe9f7; border: 1px solid #4a6b88; border-radius: 4px; padding: 4px 8px; cursor: pointer; font: inherit; }
+    #hud button:hover { background: #27405a; }
+    #hud button.active { background: #2f7ac0; color: #fff; }
+    #status { color: #9fb3c8; margin-top: 7px; }
+    #help { position: fixed; right: 12px; bottom: 12px; z-index: 10; color: #9fb3c8; text-align: right; }
+    #loading { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0b0e12; color: #8fd0ff; }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="loading">Preparing remote test pad…</div>
+  <div id="hud" hidden>
+    <h1>ATOMIC PHYSICS TESTBED</h1>
+    <div>Remote coastal test pad — no city, traffic or crowds.</div>
+    <div class="row">
+      <button data-action="fire">Fire [F]</button>
+      <button data-action="water">Water [W]</button>
+      <button data-action="steam">Steam [S]</button>
+      <button data-action="explode">Explosion [E]</button>
+      <button data-action="clear">Clear [C]</button>
+    </div>
+    <div class="row"><button id="audio-toggle" aria-pressed="false">AUDIO: MUTED [M]</button></div>
+    <div id="status">loading character…</div>
+  </div>
+  <div id="help">WASD move · Shift sprint · drag mouse to look · F/W/S/E particles · M audio</div>
+  <script type="module" src="./js/testbed.js"></script>
+</body>
+</html>

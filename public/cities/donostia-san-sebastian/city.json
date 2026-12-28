@@ -1,0 +1,92 @@
+{
+  "id": "donostia-san-sebastian",
+  "name": "Donostia / San Sebastián",
+  "short": "DON",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 43.3183,
+    "lon": -1.9812,
+    "label": "Donostia / San Sebastián"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/ginocingolani/slop-donostia",
+  "repo": "donostia-san-sebasti-n",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "La Concha",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Parte Vieja",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Monte Igueldo",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Gros",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "la-concha",
+      "name": "La Concha",
+      "sub": "La Concha",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "parte-vieja",
+      "name": "Parte Vieja",
+      "sub": "Parte Vieja",
+      "x": -118.1,
+      "z": 243.9
+    },
+    {
+      "id": "monte-igueldo",
+      "name": "Monte Igueldo",
+      "sub": "Monte Igueldo",
+      "x": -356.4,
+      "z": -172.6
+    },
+    {
+      "id": "gros",
+      "name": "Gros",
+      "sub": "Gros",
+      "x": 227.1,
+      "z": -468.9
+    }
+  ]
+}

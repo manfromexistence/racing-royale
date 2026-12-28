@@ -1,0 +1,92 @@
+{
+  "id": "minneapolis",
+  "name": "Minneapolis",
+  "short": "MIN",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 44.9778,
+    "lon": -93.265,
+    "label": "Minneapolis"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/amaryland87/mpls-drive",
+  "repo": "minneapolis",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 7328911
+  },
+  "districts": [
+    {
+      "name": "Nicollet Mall",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Stone Arch Bridge",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Mill District",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Lake of the Isles",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "nicollet-mall",
+      "name": "Nicollet Mall",
+      "sub": "Nicollet Mall",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "stone-arch-bridge",
+      "name": "Stone Arch Bridge",
+      "sub": "Stone Arch Bridge",
+      "x": -188.8,
+      "z": 166.9
+    },
+    {
+      "id": "mill-district",
+      "name": "Mill District",
+      "sub": "Mill District",
+      "x": -249.7,
+      "z": -282.5
+    },
+    {
+      "id": "lake-of-the-isles",
+      "name": "Lake of the Isles",
+      "sub": "Lake of the Isles",
+      "x": 376.1,
+      "z": -332.4
+    }
+  ]
+}

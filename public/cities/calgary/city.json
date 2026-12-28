@@ -1,0 +1,92 @@
+{
+  "id": "calgary",
+  "name": "Calgary",
+  "short": "CAL",
+  "country": "Canada",
+  "countryCode": "CA",
+  "flag": "🇨🇦",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 51.0447,
+    "lon": -114.0719,
+    "label": "Calgary"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/edwinzhng/slop-calgary",
+  "repo": "calgary",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Calgary Tower",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Bow River",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Prince s Island Park",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Inglewood",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "calgary-tower",
+      "name": "Calgary Tower",
+      "sub": "Calgary Tower",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "bow-river",
+      "name": "Bow River",
+      "sub": "Bow River",
+      "x": 0.0,
+      "z": 269.0
+    },
+    {
+      "id": "prince-s-island-park",
+      "name": "Prince s Island Park",
+      "sub": "Prince s Island Park",
+      "x": -394.0,
+      "z": 0.0
+    },
+    {
+      "id": "inglewood",
+      "name": "Inglewood",
+      "sub": "Inglewood",
+      "x": -0.0,
+      "z": -519.0
+    }
+  ]
+}

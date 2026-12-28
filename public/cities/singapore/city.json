@@ -1,0 +1,145 @@
+{
+  "id": "singapore",
+  "name": "Singapore",
+  "short": "SG",
+  "country": "Singapore",
+  "region": "Asia",
+  "driveSide": "left",
+  "origin": {
+    "lat": 1.28405,
+    "lon": 103.85143,
+    "label": "Raffles Place"
+  },
+  "bearingDeg": 31.8,
+  "engine": "generic",
+  "source": "zz85/slop-singapore tools/city/cities/singapore.mjs",
+  "palette": {
+    "ground": 2042920,
+    "road": 1382683,
+    "sidewalk": 5659482,
+    "building": [
+      3108751,
+      6262696,
+      12568516,
+      3828572,
+      14275781
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Raffles Place",
+      "r": 450,
+      "style": "glass-towers",
+      "x": -3.3,
+      "z": 5.5
+    },
+    {
+      "name": "Marina Bay",
+      "r": 450,
+      "style": "glass-towers",
+      "x": 286,
+      "z": 525.1
+    },
+    {
+      "name": "Shenton Way",
+      "r": 450,
+      "style": "offices",
+      "x": -381.7,
+      "z": 779.3
+    },
+    {
+      "name": "Chinatown",
+      "r": 380,
+      "style": "shophouses",
+      "x": -793.5,
+      "z": 49.7
+    },
+    {
+      "name": "Orchard",
+      "r": 650,
+      "style": "offices",
+      "x": -2184.7,
+      "z": -2205.3
+    },
+    {
+      "name": "Little India",
+      "r": 500,
+      "style": "shophouses",
+      "x": 41.2,
+      "z": -2492.7
+    }
+  ],
+  "places": [
+    {
+      "id": "raffles",
+      "name": "Raffles Place",
+      "sub": "Downtown Core",
+      "x": -3.3,
+      "z": 5.5
+    },
+    {
+      "id": "mbs",
+      "name": "Marina Bay Sands",
+      "sub": "Bayfront",
+      "x": 1031.7,
+      "z": 71.9
+    },
+    {
+      "id": "gardens",
+      "name": "Gardens by the Bay",
+      "sub": "Marina South",
+      "x": 1354.4,
+      "z": 270.8
+    },
+    {
+      "id": "merlion",
+      "name": "Merlion Park",
+      "sub": "Marina Bay",
+      "x": 341.7,
+      "z": -304
+    },
+    {
+      "id": "esplanade",
+      "name": "Esplanade",
+      "sub": "Marina Bay",
+      "x": 453,
+      "z": -624.6
+    },
+    {
+      "id": "clarkequay",
+      "name": "Clarke Quay",
+      "sub": "Singapore River",
+      "x": -548.7,
+      "z": -480.8
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "sub": "Outram",
+      "x": -793.5,
+      "z": 49.7
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard Road",
+      "sub": "Orchard",
+      "x": -2184.7,
+      "z": -2205.3
+    },
+    {
+      "id": "littleindia",
+      "name": "Little India",
+      "sub": "Rochor",
+      "x": 41.2,
+      "z": -2492.7
+    },
+    {
+      "id": "kampongglam",
+      "name": "Kampong Glam",
+      "sub": "Rochor",
+      "x": 842.5,
+      "z": -2017.4
+    }
+  ]
+}

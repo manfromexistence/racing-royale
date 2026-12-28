@@ -1,0 +1,138 @@
+{
+  "id": "zurich",
+  "name": "Zürich",
+  "short": "ZH",
+  "country": "Switzerland",
+  "region": "Europe",
+  "driveSide": "right",
+  "origin": {
+    "lat": 47.3664,
+    "lon": 8.543,
+    "label": "Bürkliplatz"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "colorfield/slop-zurich js/city-config.js",
+  "palette": {
+    "ground": 2435627,
+    "road": 1448219,
+    "sidewalk": 6843243,
+    "building": [
+      14208440,
+      12161908,
+      9272688,
+      12568524,
+      7042946
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "City",
+      "r": 450,
+      "style": "midrise",
+      "x": -150.8,
+      "z": -619
+    },
+    {
+      "name": "Lindenhof",
+      "r": 280,
+      "style": "shophouses",
+      "x": -150.8,
+      "z": -397.9
+    },
+    {
+      "name": "Hochschulen",
+      "r": 420,
+      "style": "offices",
+      "x": 377,
+      "z": -1061.2
+    },
+    {
+      "name": "Langstrasse",
+      "r": 420,
+      "style": "housing",
+      "x": -1357.2,
+      "z": -1116.5
+    },
+    {
+      "name": "Escher Wyss",
+      "r": 450,
+      "style": "glass-towers",
+      "x": -1960.3,
+      "z": -2111.3
+    }
+  ],
+  "places": [
+    {
+      "id": "hb",
+      "name": "Zürich HB",
+      "sub": "City",
+      "x": -211.1,
+      "z": -1271.2
+    },
+    {
+      "id": "paradeplatz",
+      "name": "Paradeplatz",
+      "sub": "Bahnhofstrasse",
+      "x": -331.8,
+      "z": -386.9
+    },
+    {
+      "id": "grossmuenster",
+      "name": "Grossmünster",
+      "sub": "Old Town",
+      "x": 75.4,
+      "z": -409
+    },
+    {
+      "id": "fraumuenster",
+      "name": "Fraumünster",
+      "sub": "Lindenhof",
+      "x": -98,
+      "z": -375.8
+    },
+    {
+      "id": "bellevue",
+      "name": "Bellevue",
+      "sub": "Opernhaus",
+      "x": 211.1,
+      "z": -33.2
+    },
+    {
+      "id": "buerkliplatz",
+      "name": "Bürkliplatz",
+      "sub": "Quaibrücke",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "kunsthaus",
+      "name": "Kunsthaus",
+      "sub": "Heimplatz",
+      "x": 377,
+      "z": -420.1
+    },
+    {
+      "id": "eth",
+      "name": "ETH Zürich",
+      "sub": "Polyterrasse",
+      "x": 377,
+      "z": -1105.4
+    },
+    {
+      "id": "langstrasse",
+      "name": "Langstrasse",
+      "sub": "Langstrasse",
+      "x": -1357.2,
+      "z": -1116.5
+    },
+    {
+      "id": "primetower",
+      "name": "Prime Tower",
+      "sub": "Hardbrücke",
+      "x": -1960.3,
+      "z": -2111.3
+    }
+  ]
+}

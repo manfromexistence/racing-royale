@@ -1,0 +1,92 @@
+{
+  "id": "ann-arbor",
+  "name": "Ann Arbor",
+  "short": "ANN",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 42.2808,
+    "lon": -83.743,
+    "label": "Ann Arbor"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/mrubens/go-to-ann-arbor",
+  "repo": "ann-arbor",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "University of Michigan",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "State Street",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "The Big House",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Kerrytown",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "university-of-michigan",
+      "name": "University of Michigan",
+      "sub": "University of Michigan",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "state-street",
+      "name": "State Street",
+      "sub": "State Street",
+      "x": -161.4,
+      "z": 217.7
+    },
+    {
+      "id": "the-big-house",
+      "name": "The Big House",
+      "sub": "The Big House",
+      "x": -318.1,
+      "z": -235.9
+    },
+    {
+      "id": "kerrytown",
+      "name": "Kerrytown",
+      "sub": "Kerrytown",
+      "x": 310.3,
+      "z": -418.5
+    }
+  ]
+}

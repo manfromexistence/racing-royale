@@ -1,0 +1,60 @@
+{
+  "id": "nyc",
+  "name": "New York",
+  "short": "NYC",
+  "country": "USA",
+  "region": "North America",
+  "driveSide": "right",
+  "origin": {
+    "lat": 40.75318,
+    "lon": -73.98185,
+    "label": "5th Ave & 42nd St"
+  },
+  "bearingDeg": 29.02,
+  "engine": "nyc",
+  "source": "mrdoob/slop-newyork (full detailed engine)",
+  "palette": {
+    "ground": 2303788,
+    "road": 1316635,
+    "sidewalk": 5067096,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 16761370
+  },
+  "districts": [],
+  "places": [
+    {
+      "id": "empire",
+      "name": "Empire State Building",
+      "sub": "5th Ave · Midtown",
+      "x": -324.7,
+      "z": 528.4
+    },
+    {
+      "id": "timessq",
+      "name": "Times Square",
+      "sub": "7th Ave · Theater District",
+      "x": -307.8,
+      "z": -532.8
+    },
+    {
+      "id": "centralpark",
+      "name": "Central Park",
+      "sub": "59th St · Manhattan",
+      "x": 1387.2,
+      "z": -3285.2
+    },
+    {
+      "id": "owtc",
+      "name": "One World Trade Center",
+      "sub": "Financial District",
+      "x": -2660.6,
+      "z": 4474.7
+    }
+  ]
+}

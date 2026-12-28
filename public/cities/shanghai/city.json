@@ -1,0 +1,106 @@
+{
+  "id": "shanghai",
+  "name": "Shanghai",
+  "short": "SHA",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 31.2397,
+    "lon": 121.4998,
+    "label": "Shanghai"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/YakirLove/ShangHai",
+  "repo": "shanghai",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "The Bund",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Oriental Pearl Tower",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Nanjing Road",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Lujiazui",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Yu Garden",
+      "style": "housing",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "the-bund",
+      "name": "The Bund",
+      "sub": "The Bund",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "oriental-pearl-tower",
+      "name": "Oriental Pearl Tower",
+      "sub": "Oriental Pearl Tower",
+      "x": 1.8,
+      "z": 293.0
+    },
+    {
+      "id": "nanjing-road",
+      "name": "Nanjing Road",
+      "sub": "Nanjing Road",
+      "x": -396.7,
+      "z": 131.6
+    },
+    {
+      "id": "lujiazui",
+      "name": "Lujiazui",
+      "sub": "Lujiazui",
+      "x": -321.9,
+      "z": -437.3
+    },
+    {
+      "id": "yu-garden",
+      "name": "Yu Garden",
+      "sub": "The Bund",
+      "x": 97.9,
+      "z": -136.5
+    }
+  ]
+}

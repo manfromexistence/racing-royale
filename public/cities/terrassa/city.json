@@ -1,0 +1,92 @@
+{
+  "id": "terrassa",
+  "name": "Terrassa",
+  "short": "TER",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 41.5632,
+    "lon": 2.0089,
+    "label": "Terrassa"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/oegea/slop-egara",
+  "repo": "terrassa",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Casa Ballbé",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Terrassa Cathedral",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Rambla",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Parc de Vallparadís",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "casa-ballb",
+      "name": "Casa Ballbé",
+      "sub": "Casa Ballbé",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "terrassa-cathedral",
+      "name": "Terrassa Cathedral",
+      "sub": "Terrassa Cathedral",
+      "x": -3.0,
+      "z": 274.0
+    },
+    {
+      "id": "rambla",
+      "name": "Rambla",
+      "sub": "Rambla",
+      "x": -399.0,
+      "z": -4.4
+    },
+    {
+      "id": "parc-de-vallparad-s",
+      "name": "Parc de Vallparadís",
+      "sub": "Parc de Vallparadís",
+      "x": 5.8,
+      "z": -524.0
+    }
+  ]
+}

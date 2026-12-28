@@ -1,0 +1,106 @@
+{
+  "id": "copenhagen",
+  "name": "Copenhagen",
+  "short": "COP",
+  "country": "Denmark",
+  "countryCode": "DK",
+  "flag": "🇩🇰",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "label": "Copenhagen"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/martincollignon/copenhagen-twin",
+  "repo": "copenhagen",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Nyhavn",
+      "style": "shophouses",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Tivoli Gardens",
+      "style": "lowrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Christiansborg",
+      "style": "glass-towers",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Strget",
+      "style": "offices",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Little Mermaid",
+      "style": "midrise",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "nyhavn",
+      "name": "Nyhavn",
+      "sub": "Nyhavn",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "tivoli-gardens",
+      "name": "Tivoli Gardens",
+      "sub": "Tivoli Gardens",
+      "x": -40.4,
+      "z": 271.0
+    },
+    {
+      "id": "christiansborg",
+      "name": "Christiansborg",
+      "sub": "Christiansborg",
+      "x": -393.5,
+      "z": 66.1
+    },
+    {
+      "id": "strget",
+      "name": "Strget",
+      "sub": "Strget",
+      "x": -242.2,
+      "z": -464.7
+    },
+    {
+      "id": "little-mermaid",
+      "name": "Little Mermaid",
+      "sub": "Nyhavn",
+      "x": 104.4,
+      "z": -106.3
+    }
+  ]
+}

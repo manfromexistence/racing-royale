@@ -1,0 +1,103 @@
+{
+  "id": "utrecht",
+  "name": "Utrecht",
+  "short": "UTR",
+  "country": "Netherlands",
+  "region": "Europe",
+  "driveSide": "right",
+  "origin": {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "label": "Dom Tower"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "bertt/slop-utrecht (via Slop Cities)",
+  "palette": {
+    "ground": 2501417,
+    "road": 1448219,
+    "sidewalk": 6251618,
+    "building": [
+      13221289,
+      11112311,
+      9145478,
+      5924979,
+      11779263
+    ],
+    "accent": 16742938
+  },
+  "districts": [
+    {
+      "name": "Binnenstad",
+      "r": 420,
+      "style": "shophouses",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Station",
+      "r": 380,
+      "style": "offices",
+      "x": -779.7,
+      "z": 132.6
+    },
+    {
+      "name": "Oost",
+      "r": 460,
+      "style": "housing",
+      "x": 725,
+      "z": 409
+    }
+  ],
+  "places": [
+    {
+      "id": "domtower",
+      "name": "Dom Tower",
+      "sub": "Binnenstad",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "oudegracht",
+      "name": "Oudegracht",
+      "sub": "Binnenstad",
+      "x": -95.8,
+      "z": 77.4
+    },
+    {
+      "id": "centraal",
+      "name": "Utrecht Centraal",
+      "sub": "Station",
+      "x": -779.7,
+      "z": 132.6
+    },
+    {
+      "id": "neude",
+      "name": "Neude",
+      "sub": "Binnenstad",
+      "x": -95.8,
+      "z": -254.2
+    },
+    {
+      "id": "speelklok",
+      "name": "Museum Speelklok",
+      "sub": "Binnenstad",
+      "x": -232.5,
+      "z": -33.2
+    },
+    {
+      "id": "rietveld",
+      "name": "Rietveld Schröder House",
+      "sub": "Oost",
+      "x": 1785.1,
+      "z": 585.9
+    },
+    {
+      "id": "wilhelminapark",
+      "name": "Wilhelminapark",
+      "sub": "Oost",
+      "x": 588.2,
+      "z": 409
+    }
+  ]
+}

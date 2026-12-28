@@ -1,0 +1,196 @@
+{
+  "source": "OpenStreetMap via Overpass API (ODbL 1.0)",
+  "bbox": {
+    "south": 23.717,
+    "west": 90.3847,
+    "north": 23.7374,
+    "east": 90.4047
+  },
+  "origin": {
+    "lat": 23.727531363636363,
+    "lon": 90.39663534545456,
+    "label": "Central Shaheed Minar, Dhaka University"
+  },
+  "worldBounds": {
+    "minX": -1372,
+    "maxX": 967,
+    "minZ": -1191,
+    "maxZ": 1267
+  },
+  "buildings": 7759,
+  "buildingPolygons": 7759,
+  "buildingVertices": 39608,
+  "roadWays": 1060,
+  "roadGraphNodes": 1363,
+  "roadGraphLinks": 1689,
+  "roadSegments": 1689,
+  "namedRoads": 338,
+  "avenues": 21,
+  "streets": 18,
+  "blocks": 340,
+  "parks": 175,
+  "waterBodies": 21,
+  "trees": 6239,
+  "landmarks": 11,
+  "skippedSmallBuildings": 55,
+  "avenueLabels": [
+    {
+      "x": -1104.1,
+      "name": "মিরপুর রোড"
+    },
+    {
+      "x": -1024.7,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -933.1,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -800.8,
+      "name": "কাঁটাবন রোড"
+    },
+    {
+      "x": -701.4,
+      "name": "শায়েস্তা খান সড়ক"
+    },
+    {
+      "x": -631.4,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -541.9,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -471.6,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -415.8,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": -331,
+      "name": "Joynag Road"
+    },
+    {
+      "x": -213.8,
+      "name": "শেখ হায়দার বক্স লেন"
+    },
+    {
+      "x": -113.7,
+      "name": "Kazi Nazrul Islam Avenue"
+    },
+    {
+      "x": 156.9,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": 238.6,
+      "name": "নাজিমউদ্দিন রোড"
+    },
+    {
+      "x": 327.6,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": 391.1,
+      "name": "Unnamed Road"
+    },
+    {
+      "x": 468.1,
+      "name": "B.K ganguly Lane, Kayet tuly"
+    },
+    {
+      "x": 547.4,
+      "name": "Abdul Hadi Lane"
+    },
+    {
+      "x": 628.1,
+      "name": "Abdul Hadi Lane"
+    },
+    {
+      "x": 730,
+      "name": "কাকরাইল রোড"
+    },
+    {
+      "x": 803.3,
+      "name": "কলেজ রোড"
+    }
+  ],
+  "streetLabels": [
+    {
+      "z": -979.4,
+      "name": "মাওলানা ভাসানী সড়ক"
+    },
+    {
+      "z": -794.1,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": -689.2,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": -600.8,
+      "name": "নীলক্ষেত সড়ক"
+    },
+    {
+      "z": -518.5,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": -45.1,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": 132.8,
+      "name": "আজিমপুর সড়ক"
+    },
+    {
+      "z": 288.1,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": 379.8,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": 486,
+      "name": "যাত্রাবাড়ি-গুলিস্তান ফ্লাইওভার"
+    },
+    {
+      "z": 574.6,
+      "name": "অর্ফানেজ রোড"
+    },
+    {
+      "z": 660,
+      "name": "লালবাগ সড়ক"
+    },
+    {
+      "z": 730.1,
+      "name": "Chankhar Pool Lane"
+    },
+    {
+      "z": 837.8,
+      "name": "আগা সাদেক সড়ক"
+    },
+    {
+      "z": 933.1,
+      "name": "হরনাথ ঘোষ রোড"
+    },
+    {
+      "z": 1008.8,
+      "name": "Unnamed Road"
+    },
+    {
+      "z": 1084.3,
+      "name": "Shohid Nagar Road"
+    },
+    {
+      "z": 1163.5,
+      "name": "Unnamed Road"
+    }
+  ]
+}

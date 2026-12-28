@@ -1,0 +1,92 @@
+{
+  "id": "valencia",
+  "name": "València",
+  "short": "VAL",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 39.4699,
+    "lon": -0.3763,
+    "label": "València"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/yurtarmehmet/slop-valencia",
+  "repo": "val-ncia",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 7328911
+  },
+  "districts": [
+    {
+      "name": "City of Arts and Sciences",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza de la Virgen",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "La Malvarrosa",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Central Market",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "city-of-arts-and-sciences",
+      "name": "City of Arts and Sciences",
+      "sub": "City of Arts and Sciences",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-de-la-virgen",
+      "name": "Plaza de la Virgen",
+      "sub": "Plaza de la Virgen",
+      "x": -144.2,
+      "z": 241.2
+    },
+    {
+      "id": "la-malvarrosa",
+      "name": "La Malvarrosa",
+      "sub": "La Malvarrosa",
+      "x": -348.4,
+      "z": -208.4
+    },
+    {
+      "id": "central-market",
+      "name": "Central Market",
+      "sub": "Central Market",
+      "x": 272.6,
+      "z": -455.7
+    }
+  ]
+}

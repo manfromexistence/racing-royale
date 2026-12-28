@@ -1,0 +1,92 @@
+{
+  "id": "kazan",
+  "name": "Kazan",
+  "short": "KAZ",
+  "country": "Russia",
+  "countryCode": "RU",
+  "flag": "🇷🇺",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 55.7963,
+    "lon": 49.1088,
+    "label": "Kazan"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/meoyawn/slop-kazan",
+  "repo": "kazan",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Kazan Kremlin",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Bauman Street",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Kul Sharif Mosque",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Kazanka River",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "kazan-kremlin",
+      "name": "Kazan Kremlin",
+      "sub": "Kazan Kremlin",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "bauman-street",
+      "name": "Bauman Street",
+      "sub": "Bauman Street",
+      "x": -42.9,
+      "z": 241.2
+    },
+    {
+      "id": "kul-sharif-mosque",
+      "name": "Kul Sharif Mosque",
+      "sub": "Kul Sharif Mosque",
+      "x": -364.3,
+      "z": -64.8
+    },
+    {
+      "id": "kazanka-river",
+      "name": "Kazanka River",
+      "sub": "Kazanka River",
+      "x": 86.7,
+      "z": -487.4
+    }
+  ]
+}

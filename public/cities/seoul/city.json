@@ -1,0 +1,106 @@
+{
+  "id": "seoul",
+  "name": "Seoul",
+  "short": "SEO",
+  "country": "South Korea",
+  "countryCode": "KR",
+  "flag": "🇰🇷",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "label": "Seoul"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/edumgt/Slop-Seoul",
+  "repo": "seoul",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Gyeongbokgung",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Namsan Tower",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Gangnam",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Myeongdong",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Han River",
+      "style": "shophouses",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "gyeongbokgung",
+      "name": "Gyeongbokgung",
+      "sub": "Gyeongbokgung",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "namsan-tower",
+      "name": "Namsan Tower",
+      "sub": "Namsan Tower",
+      "x": -133.7,
+      "z": 265.2
+    },
+    {
+      "id": "gangnam",
+      "name": "Gangnam",
+      "sub": "Gangnam",
+      "x": -417.1,
+      "z": -64.2
+    },
+    {
+      "id": "myeongdong",
+      "name": "Myeongdong",
+      "sub": "Myeongdong",
+      "x": -87.9,
+      "z": -539.9
+    },
+    {
+      "id": "han-river",
+      "name": "Han River",
+      "sub": "Gyeongbokgung",
+      "x": 152.9,
+      "z": -78.8
+    }
+  ]
+}

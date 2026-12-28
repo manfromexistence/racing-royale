@@ -1,0 +1,106 @@
+{
+  "id": "boston",
+  "name": "Boston",
+  "short": "BOS",
+  "country": "USA",
+  "countryCode": "US",
+  "flag": "🇺🇸",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 42.3505,
+    "lon": -71.081,
+    "label": "Boston"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/markleary/drive-boston",
+  "repo": "boston",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Boston Common",
+      "style": "offices",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Faneuil Hall",
+      "style": "midrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Freedom Trail",
+      "style": "housing",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Prudential Tower",
+      "style": "shophouses",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Charles River",
+      "style": "lowrise",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "boston-common",
+      "name": "Boston Common",
+      "sub": "Boston Common",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "faneuil-hall",
+      "name": "Faneuil Hall",
+      "sub": "Faneuil Hall",
+      "x": -100.6,
+      "z": 252.7
+    },
+    {
+      "id": "freedom-trail",
+      "name": "Freedom Trail",
+      "sub": "Freedom Trail",
+      "x": -396.2,
+      "z": -25.7
+    },
+    {
+      "id": "prudential-tower",
+      "name": "Prudential Tower",
+      "sub": "Prudential Tower",
+      "x": -128.9,
+      "z": -505.8
+    },
+    {
+      "id": "charles-river",
+      "name": "Charles River",
+      "sub": "Boston Common",
+      "x": 124.3,
+      "z": -78.5
+    }
+  ]
+}

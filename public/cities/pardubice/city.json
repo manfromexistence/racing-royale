@@ -1,0 +1,92 @@
+{
+  "id": "pardubice",
+  "name": "Pardubice",
+  "short": "PAR",
+  "country": "Czechia",
+  "countryCode": "CZ",
+  "flag": "🇨🇿",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 50.0379,
+    "lon": 15.779,
+    "label": "Pardubice"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/selakavon/slop-pardubice",
+  "repo": "pardubice",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Pardubice Chateau",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Pernstyn Square",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Elbe River",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Zoo Pardubice",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "pardubice-chateau",
+      "name": "Pardubice Chateau",
+      "sub": "Pardubice Chateau",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "pernstyn-square",
+      "name": "Pernstyn Square",
+      "sub": "Pernstyn Square",
+      "x": -105.2,
+      "z": 223.5
+    },
+    {
+      "id": "elbe-river",
+      "name": "Elbe River",
+      "sub": "Elbe River",
+      "x": -336.6,
+      "z": -158.4
+    },
+    {
+      "id": "zoo-pardubice",
+      "name": "Zoo Pardubice",
+      "sub": "Zoo Pardubice",
+      "x": 211.7,
+      "z": -449.7
+    }
+  ]
+}

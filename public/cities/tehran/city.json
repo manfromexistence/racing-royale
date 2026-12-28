@@ -1,0 +1,82 @@
+{
+  "id": "tehran",
+  "name": "Tehran",
+  "short": "TH",
+  "country": "Iran",
+  "region": "Asia",
+  "driveSide": "right",
+  "origin": {
+    "lat": 35.6997385,
+    "lon": 51.3380605,
+    "label": "Azadi Tower"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "AmirRangerYr/slop-tehran tools/city/cities/tehran.mjs",
+  "palette": {
+    "ground": 2827810,
+    "road": 1579034,
+    "sidewalk": 6972766,
+    "building": [
+      12163704,
+      9403239,
+      7496791,
+      10259578,
+      13677194
+    ],
+    "accent": 3123360
+  },
+  "districts": [
+    {
+      "name": "Ekbatan",
+      "r": 700,
+      "style": "housing",
+      "x": -2932.7,
+      "z": -798.9
+    },
+    {
+      "name": "Azadi",
+      "r": 450,
+      "style": "midrise",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Khalij Fars",
+      "r": 450,
+      "style": "lowrise",
+      "x": -6565.4,
+      "z": 3252.2
+    }
+  ],
+  "places": [
+    {
+      "id": "azadi-square",
+      "name": "Azadi Square",
+      "sub": "Azadi Tower",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "mehrabad-airport",
+      "name": "Mehrabad Airport",
+      "sub": "Terminals 1 & 2",
+      "x": -1400.5,
+      "z": 839.7
+    },
+    {
+      "id": "ekbatan",
+      "name": "Ekbatan Town",
+      "sub": "Western Tehran",
+      "x": -2932.7,
+      "z": -798.9
+    },
+    {
+      "id": "khalij-fars",
+      "name": "Khalij Fars",
+      "sub": "Western Tehran",
+      "x": -6565.4,
+      "z": 3252.2
+    }
+  ]
+}

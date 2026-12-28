@@ -1,0 +1,92 @@
+{
+  "id": "mississauga",
+  "name": "Mississauga",
+  "short": "MIS",
+  "country": "Canada",
+  "countryCode": "CA",
+  "flag": "🇨🇦",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 43.589,
+    "lon": -79.6441,
+    "label": "Mississauga"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/moeealii/little-mississauga",
+  "repo": "mississauga",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Square One",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Absolute World",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Port Credit",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Celebration Square",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "square-one",
+      "name": "Square One",
+      "sub": "Square One",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "absolute-world",
+      "name": "Absolute World",
+      "sub": "Absolute World",
+      "x": -226.4,
+      "z": 159.5
+    },
+    {
+      "id": "port-credit",
+      "name": "Port Credit",
+      "sub": "Port Credit",
+      "x": -231.5,
+      "z": -328.6
+    },
+    {
+      "id": "celebration-square",
+      "name": "Celebration Square",
+      "sub": "Celebration Square",
+      "x": 430.8,
+      "z": -303.5
+    }
+  ]
+}

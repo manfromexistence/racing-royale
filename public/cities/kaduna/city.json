@@ -1,0 +1,92 @@
+{
+  "id": "kaduna",
+  "name": "Kaduna",
+  "short": "KAD",
+  "country": "Nigeria",
+  "countryCode": "NG",
+  "flag": "🇳🇬",
+  "region": "Africa",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 10.5105,
+    "lon": 7.4165,
+    "label": "Kaduna"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/Akay-mighty/Kaduna-need-for-speed-",
+  "repo": "kaduna",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13213818,
+      10514000,
+      9146260,
+      14070923,
+      7301730
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Kaduna Central Market",
+      "style": "shophouses",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Ahmadu Bello Way",
+      "style": "lowrise",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Kaduna River Bridge",
+      "style": "glass-towers",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Murtala Ramat Mohammed Square",
+      "style": "offices",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "kaduna-central-market",
+      "name": "Kaduna Central Market",
+      "sub": "Kaduna Central Market",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "ahmadu-bello-way",
+      "name": "Ahmadu Bello Way",
+      "sub": "Ahmadu Bello Way",
+      "x": -144.0,
+      "z": 223.7
+    },
+    {
+      "id": "kaduna-river-bridge",
+      "name": "Kaduna River Bridge",
+      "sub": "Kaduna River Bridge",
+      "x": -328.8,
+      "z": -211.7
+    },
+    {
+      "id": "murtala-ramat-mohammed-square",
+      "name": "Murtala Ramat Mohammed Square",
+      "sub": "Murtala Ramat Mohammed Square",
+      "x": 279.3,
+      "z": -433.9
+    }
+  ]
+}

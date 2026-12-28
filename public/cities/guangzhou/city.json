@@ -1,0 +1,92 @@
+{
+  "id": "guangzhou",
+  "name": "Guangzhou",
+  "short": "GUA",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 23.1196,
+    "lon": 113.321,
+    "label": "Guangzhou"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/dearfaint/slop-guangzhou",
+  "repo": "guangzhou",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Canton Tower",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Pearl River",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Shamian Island",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Tianhe Sports Center",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "canton-tower",
+      "name": "Canton Tower",
+      "sub": "Canton Tower",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "pearl-river",
+      "name": "Pearl River",
+      "sub": "Pearl River",
+      "x": -37.2,
+      "z": 280.5
+    },
+    {
+      "id": "shamian-island",
+      "name": "Shamian Island",
+      "sub": "Shamian Island",
+      "x": -404.5,
+      "z": -53.7
+    },
+    {
+      "id": "tianhe-sports-center",
+      "name": "Tianhe Sports Center",
+      "sub": "Tianhe Sports Center",
+      "x": 70.2,
+      "z": -528.4
+    }
+  ]
+}

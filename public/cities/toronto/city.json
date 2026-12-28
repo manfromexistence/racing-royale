@@ -1,0 +1,106 @@
+{
+  "id": "toronto",
+  "name": "Toronto",
+  "short": "TOR",
+  "country": "Canada",
+  "countryCode": "CA",
+  "flag": "🇨🇦",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 43.6532,
+    "lon": -79.3832,
+    "label": "Toronto"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/Youseph-Elkhouly/gta-the-6",
+  "repo": "toronto",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "CN Tower",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Union Station",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Queen Street West",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Distillery District",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Scarborough",
+      "style": "offices",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "cn-tower",
+      "name": "CN Tower",
+      "sub": "CN Tower",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "sub": "Union Station",
+      "x": -157.7,
+      "z": 210.5
+    },
+    {
+      "id": "queen-street-west",
+      "name": "Queen Street West",
+      "sub": "Queen Street West",
+      "x": -367.2,
+      "z": -125.2
+    },
+    {
+      "id": "distillery-district",
+      "name": "Distillery District",
+      "sub": "Distillery District",
+      "x": 7.4,
+      "z": -512.9
+    },
+    {
+      "id": "scarborough",
+      "name": "Scarborough",
+      "sub": "CN Tower",
+      "x": 131.9,
+      "z": -40.7
+    }
+  ]
+}

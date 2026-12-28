@@ -1,0 +1,110 @@
+{
+  "id": "berlin",
+  "name": "Berlin",
+  "short": "BER",
+  "country": "Germany",
+  "region": "Europe",
+  "driveSide": "right",
+  "origin": {
+    "lat": 52.5163,
+    "lon": 13.3777,
+    "label": "Brandenburg Gate"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "Slop Cities community (Berlin)",
+  "palette": {
+    "ground": 2501163,
+    "road": 1448219,
+    "sidewalk": 6120034,
+    "building": [
+      13089187,
+      10192500,
+      8291724,
+      5529965,
+      11647423
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Mitte",
+      "r": 650,
+      "style": "midrise",
+      "x": 494.5,
+      "z": 0
+    },
+    {
+      "name": "Alexanderplatz",
+      "r": 480,
+      "style": "glass-towers",
+      "x": 2404.8,
+      "z": -619
+    },
+    {
+      "name": "Potsdamer Platz",
+      "r": 420,
+      "style": "glass-towers",
+      "x": -115.2,
+      "z": 740.6
+    },
+    {
+      "name": "Kurfürstendamm",
+      "r": 520,
+      "style": "offices",
+      "x": -3366.8,
+      "z": 1470.2
+    }
+  ],
+  "places": [
+    {
+      "id": "brandenburggate",
+      "name": "Brandenburg Gate",
+      "sub": "Mitte",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "reichstag",
+      "name": "Reichstag",
+      "sub": "Mitte",
+      "x": -108.4,
+      "z": -254.2
+    },
+    {
+      "id": "alexanderplatz",
+      "name": "Alexanderplatz",
+      "sub": "Mitte",
+      "x": 2404.8,
+      "z": -619
+    },
+    {
+      "id": "potsdamerplatz",
+      "name": "Potsdamer Platz",
+      "sub": "Mitte",
+      "x": -115.2,
+      "z": 740.6
+    },
+    {
+      "id": "museumisland",
+      "name": "Museum Island",
+      "sub": "Mitte",
+      "x": 1578.4,
+      "z": -364.8
+    },
+    {
+      "id": "kurfurstendamm",
+      "name": "Kurfürstendamm",
+      "sub": "Charlottenburg",
+      "x": -3366.8,
+      "z": 1470.2
+    },
+    {
+      "id": "eastsidegallery",
+      "name": "East Side Gallery",
+      "sub": "Friedrichshain",
+      "x": 4152.6,
+      "z": 1249.1
+    }
+  ]
+}

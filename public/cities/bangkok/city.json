@@ -1,0 +1,113 @@
+{
+  "id": "bangkok",
+  "name": "Bangkok",
+  "short": "BAN",
+  "country": "Thailand",
+  "countryCode": "TH",
+  "flag": "🇹🇭",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 13.7367,
+    "lon": 100.5608,
+    "label": "Bangkok"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/olivalcf/slop-bangkok",
+  "repo": "bangkok",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Grand Palace",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Wat Arun",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "King Power Mahanakhon",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Siam Square",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Lumphini Park",
+      "style": "housing",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "grand-palace",
+      "name": "Grand Palace",
+      "sub": "Grand Palace",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "wat-arun",
+      "name": "Wat Arun",
+      "sub": "Wat Arun",
+      "x": -7.8,
+      "z": 293.9
+    },
+    {
+      "id": "king-power-mahanakhon",
+      "name": "King Power Mahanakhon",
+      "sub": "King Power Mahanakhon",
+      "x": -368.3,
+      "z": 199.8
+    },
+    {
+      "id": "siam-square",
+      "name": "Siam Square",
+      "sub": "Siam Square",
+      "x": -463.8,
+      "z": -284.3
+    },
+    {
+      "id": "lumphini-park",
+      "name": "Lumphini Park",
+      "sub": "Grand Palace",
+      "x": 4.5,
+      "z": -168.9
+    },
+    {
+      "id": "iconsiam",
+      "name": "ICONSIAM",
+      "sub": "Wat Arun",
+      "x": 258.4,
+      "z": -140.2
+    }
+  ]
+}

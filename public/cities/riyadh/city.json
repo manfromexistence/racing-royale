@@ -1,0 +1,92 @@
+{
+  "id": "riyadh",
+  "name": "Riyadh",
+  "short": "RIY",
+  "country": "Saudi Arabia",
+  "countryCode": "SA",
+  "flag": "🇸🇦",
+  "region": "Asia",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": 24.7136,
+    "lon": 46.6753,
+    "label": "Riyadh"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/Aymn74/riyadh-360",
+  "repo": "riyadh",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Kingdom Centre",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Al Faisaliah Tower",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Diriyah",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Riyadh Boulevard",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "kingdom-centre",
+      "name": "Kingdom Centre",
+      "sub": "Kingdom Centre",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "al-faisaliah-tower",
+      "name": "Al Faisaliah Tower",
+      "sub": "Al Faisaliah Tower",
+      "x": -177.7,
+      "z": 171.6
+    },
+    {
+      "id": "diriyah",
+      "name": "Diriyah",
+      "sub": "Diriyah",
+      "x": -258.4,
+      "z": -267.6
+    },
+    {
+      "id": "riyadh-boulevard",
+      "name": "Riyadh Boulevard",
+      "sub": "Riyadh Boulevard",
+      "x": 357.6,
+      "z": -345.2
+    }
+  ]
+}

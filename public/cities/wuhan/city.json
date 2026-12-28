@@ -1,0 +1,103 @@
+{
+  "id": "wuhan",
+  "name": "Wuhan",
+  "short": "WH",
+  "country": "China",
+  "region": "Asia",
+  "driveSide": "right",
+  "origin": {
+    "lat": 30.5928,
+    "lon": 114.3055,
+    "label": "Hankou"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "LightYearZh/slop-wuhan js/runtime/city-config.js",
+  "palette": {
+    "ground": 2304301,
+    "road": 1316634,
+    "sidewalk": 5660003,
+    "building": [
+      10135474,
+      7307149,
+      12103844,
+      4873064,
+      9347752
+    ],
+    "accent": 14964526
+  },
+  "districts": [
+    {
+      "name": "Hankou",
+      "r": 650,
+      "style": "offices",
+      "x": -1293.6,
+      "z": 862.2
+    },
+    {
+      "name": "Wuchang",
+      "r": 650,
+      "style": "housing",
+      "x": 431.2,
+      "z": 4952.2
+    },
+    {
+      "name": "Optics Valley",
+      "r": 700,
+      "style": "glass-towers",
+      "x": 9534.6,
+      "z": 9705.4
+    }
+  ],
+  "places": [
+    {
+      "id": "jianghanroad",
+      "name": "Jianghan Road",
+      "sub": "Hankou",
+      "x": -1581.1,
+      "z": 1304.4
+    },
+    {
+      "id": "customshouse",
+      "name": "Hankou Customs House",
+      "sub": "Hankou",
+      "x": -1197.8,
+      "z": 862.2
+    },
+    {
+      "id": "yellowcrane",
+      "name": "Yellow Crane Tower",
+      "sub": "Wuchang",
+      "x": -335.4,
+      "z": 5394.4
+    },
+    {
+      "id": "yangtzebridge",
+      "name": "Yangtze River Bridge",
+      "sub": "Wuhan",
+      "x": -1676.9,
+      "z": 4731.1
+    },
+    {
+      "id": "eastlake",
+      "name": "East Lake",
+      "sub": "Wuchang",
+      "x": 10013.7,
+      "z": 3625.7
+    },
+    {
+      "id": "opticsvalley",
+      "name": "Optics Valley",
+      "sub": "Hongshan",
+      "x": 9534.6,
+      "z": 9705.4
+    },
+    {
+      "id": "wuhanuniversity",
+      "name": "Wuhan University",
+      "sub": "Luojia Hill",
+      "x": 5701.6,
+      "z": 6389.2
+    }
+  ]
+}

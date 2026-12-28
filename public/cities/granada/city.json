@@ -1,0 +1,92 @@
+{
+  "id": "granada",
+  "name": "Granada",
+  "short": "GRA",
+  "country": "Spain",
+  "countryCode": "ES",
+  "flag": "🇪🇸",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 37.1773,
+    "lon": -3.5986,
+    "label": "Granada"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/rgaricano/Vista_de_Granada",
+  "repo": "granada",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Alhambra",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza Nueva",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Albaicin",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Granada Cathedral",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "alhambra",
+      "name": "Alhambra",
+      "sub": "Alhambra",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-nueva",
+      "name": "Plaza Nueva",
+      "sub": "Plaza Nueva",
+      "x": -168.0,
+      "z": 221.5
+    },
+    {
+      "id": "albaicin",
+      "name": "Albaicin",
+      "sub": "Albaicin",
+      "x": -321.1,
+      "z": -243.6
+    },
+    {
+      "id": "granada-cathedral",
+      "name": "Granada Cathedral",
+      "sub": "Granada Cathedral",
+      "x": 319.1,
+      "z": -420.7
+    }
+  ]
+}

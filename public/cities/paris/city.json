@@ -1,0 +1,106 @@
+{
+  "id": "paris",
+  "name": "Paris",
+  "short": "PAR",
+  "country": "France",
+  "countryCode": "FR",
+  "flag": "🇫🇷",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "label": "Paris"
+  },
+  "bearingDeg": 0,
+  "source": "Slop Cities by Country (documented district)",
+  "repo": "-",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Eiffel Tower",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Arc de Triomphe",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Notre-Dame",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Champs-Élysées",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Louvre",
+      "style": "offices",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "sub": "Eiffel Tower",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "arc-de-triomphe",
+      "name": "Arc de Triomphe",
+      "sub": "Arc de Triomphe",
+      "x": -107.9,
+      "z": 239.8
+    },
+    {
+      "id": "notre-dame",
+      "name": "Notre-Dame",
+      "sub": "Notre-Dame",
+      "x": -385.7,
+      "z": -42.1
+    },
+    {
+      "id": "champs-lys-es",
+      "name": "Champs-Élysées",
+      "sub": "Champs-Élysées",
+      "x": -104.7,
+      "z": -502.2
+    },
+    {
+      "id": "louvre",
+      "name": "Louvre",
+      "sub": "Eiffel Tower",
+      "x": 119.8,
+      "z": -68.5
+    }
+  ]
+}

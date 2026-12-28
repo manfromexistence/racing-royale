@@ -1,0 +1,92 @@
+{
+  "id": "ede",
+  "name": "Ede",
+  "short": "EDE",
+  "country": "Netherlands",
+  "countryCode": "NL",
+  "flag": "🇳🇱",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 52.0402,
+    "lon": 5.6649,
+    "label": "Ede"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/rolandsmeenk/ede-in-3d",
+  "repo": "ede",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Ede Center",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Stationsplein",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Kernhem",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Veenendaal Route",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "ede-center",
+      "name": "Ede Center",
+      "sub": "Ede Center",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "stationsplein",
+      "name": "Stationsplein",
+      "sub": "Stationsplein",
+      "x": -176.6,
+      "z": 222.4
+    },
+    {
+      "id": "kernhem",
+      "name": "Kernhem",
+      "sub": "Kernhem",
+      "x": -320.3,
+      "z": -254.3
+    },
+    {
+      "id": "veenendaal-route",
+      "name": "Veenendaal Route",
+      "sub": "Veenendaal Route",
+      "x": 332.0,
+      "z": -418.2
+    }
+  ]
+}

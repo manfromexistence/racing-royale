@@ -1,0 +1,92 @@
+{
+  "id": "ciudad-obregon",
+  "name": "Ciudad Obregón",
+  "short": "CIU",
+  "country": "Mexico",
+  "countryCode": "MX",
+  "flag": "🇲🇽",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "nyc-fork",
+  "origin": {
+    "lat": 27.4828,
+    "lon": -109.9304,
+    "label": "Ciudad Obregón"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/JuanittoSantana/SlopSonora",
+  "repo": "ciudad-obreg-n",
+  "palette": {
+    "ground": 3158586,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Ciudad Obregón Center",
+      "style": "housing",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Plaza Patria",
+      "style": "shophouses",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Yaqui River",
+      "style": "lowrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Cajeme",
+      "style": "glass-towers",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "ciudad-obreg-n-center",
+      "name": "Ciudad Obregón Center",
+      "sub": "Ciudad Obregón Center",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "plaza-patria",
+      "name": "Plaza Patria",
+      "sub": "Plaza Patria",
+      "x": -210.5,
+      "z": 162.6
+    },
+    {
+      "id": "yaqui-river",
+      "name": "Yaqui River",
+      "sub": "Yaqui River",
+      "x": -239.0,
+      "z": -309.4
+    },
+    {
+      "id": "cajeme",
+      "name": "Cajeme",
+      "sub": "Cajeme",
+      "x": 408.3,
+      "z": -315.5
+    }
+  ]
+}

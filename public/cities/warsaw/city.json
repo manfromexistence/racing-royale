@@ -1,0 +1,110 @@
+{
+  "id": "warsaw",
+  "name": "Warsaw",
+  "short": "WAW",
+  "country": "Poland",
+  "region": "Europe",
+  "driveSide": "right",
+  "origin": {
+    "lat": 52.2318,
+    "lon": 21.006,
+    "label": "Palace of Culture"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "Slop Cities community (Warsaw)",
+  "palette": {
+    "ground": 2566698,
+    "road": 1448219,
+    "sidewalk": 6251362,
+    "building": [
+      12891810,
+      10849654,
+      9080984,
+      6122101,
+      12042436
+    ],
+    "accent": 14423100
+  },
+  "districts": [
+    {
+      "name": "City Centre",
+      "r": 600,
+      "style": "glass-towers",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Old Town",
+      "r": 450,
+      "style": "shophouses",
+      "x": 422.7,
+      "z": -1967.6
+    },
+    {
+      "name": "Wola",
+      "r": 480,
+      "style": "offices",
+      "x": -1704.5,
+      "z": -77.4
+    },
+    {
+      "name": "Praga",
+      "r": 480,
+      "style": "housing",
+      "x": 2045.4,
+      "z": -851.2
+    }
+  ],
+  "places": [
+    {
+      "id": "palace",
+      "name": "Palace of Culture",
+      "sub": "City Centre",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "oldtown",
+      "name": "Old Town",
+      "sub": "Śródmieście",
+      "x": 422.7,
+      "z": -1967.6
+    },
+    {
+      "id": "royalcastle",
+      "name": "Royal Castle",
+      "sub": "Old Town",
+      "x": 525,
+      "z": -1779.7
+    },
+    {
+      "id": "uprisingmuseum",
+      "name": "Warsaw Uprising Museum",
+      "sub": "Wola",
+      "x": -1704.5,
+      "z": -77.4
+    },
+    {
+      "id": "lazienki",
+      "name": "Łazienki Park",
+      "sub": "Ujazdów",
+      "x": 1977.2,
+      "z": 1857.1
+    },
+    {
+      "id": "copernicus",
+      "name": "Copernicus Science Centre",
+      "sub": "Vistula",
+      "x": 1540.9,
+      "z": -1094.3
+    },
+    {
+      "id": "nationalstadium",
+      "name": "National Stadium",
+      "sub": "Praga",
+      "x": 2045.4,
+      "z": -851.2
+    }
+  ]
+}

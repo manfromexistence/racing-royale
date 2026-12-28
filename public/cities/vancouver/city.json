@@ -1,0 +1,106 @@
+{
+  "id": "vancouver",
+  "name": "Vancouver",
+  "short": "VAN",
+  "country": "Canada",
+  "countryCode": "CA",
+  "flag": "🇨🇦",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 49.2827,
+    "lon": -123.1207,
+    "label": "Vancouver"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/backmeupplz/vancouver",
+  "repo": "vancouver",
+  "palette": {
+    "ground": 3485482,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Stanley Park",
+      "style": "lowrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Canada Place",
+      "style": "glass-towers",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Granville Island",
+      "style": "offices",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Gastown",
+      "style": "midrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "English Bay",
+      "style": "housing",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "stanley-park",
+      "name": "Stanley Park",
+      "sub": "Stanley Park",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "canada-place",
+      "name": "Canada Place",
+      "sub": "Canada Place",
+      "x": -89.6,
+      "z": 276.9
+    },
+    {
+      "id": "granville-island",
+      "name": "Granville Island",
+      "sub": "Granville Island",
+      "x": -416.0,
+      "z": 0.5
+    },
+    {
+      "id": "gastown",
+      "name": "Gastown",
+      "sub": "Gastown",
+      "x": -167.9,
+      "z": -514.3
+    },
+    {
+      "id": "english-bay",
+      "name": "English Bay",
+      "sub": "Stanley Park",
+      "x": 134.2,
+      "z": -97.7
+    }
+  ]
+}

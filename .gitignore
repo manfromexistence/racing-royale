@@ -1,0 +1,14 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+dev-mcp/state.json
+dev-mcp/state.json.tmp
+dev-mcp/wave-request.json
+dev-mcp/dev-token.json
+dev-mcp/artifacts/
+dev-mcp/dev-errors.log
+vendor-src/*/dist/

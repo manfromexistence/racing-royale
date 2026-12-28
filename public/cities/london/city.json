@@ -1,0 +1,117 @@
+{
+  "id": "london",
+  "name": "London",
+  "short": "LON",
+  "country": "United Kingdom",
+  "region": "Europe",
+  "driveSide": "left",
+  "origin": {
+    "lat": 51.508,
+    "lon": -0.1281,
+    "label": "Trafalgar Square"
+  },
+  "bearingDeg": 0,
+  "engine": "generic",
+  "source": "Slop Cities community (London)",
+  "palette": {
+    "ground": 2435626,
+    "road": 1382427,
+    "sidewalk": 6185827,
+    "building": [
+      13222066,
+      10324600,
+      8357258,
+      5135723,
+      11976386
+    ],
+    "accent": 13111342
+  },
+  "districts": [
+    {
+      "name": "Westminster",
+      "r": 600,
+      "style": "midrise",
+      "x": 6.9,
+      "z": 729.6
+    },
+    {
+      "name": "City",
+      "r": 550,
+      "style": "glass-towers",
+      "x": 2501.2,
+      "z": -829.1
+    },
+    {
+      "name": "Soho",
+      "r": 380,
+      "style": "shophouses",
+      "x": -547.4,
+      "z": -552.7
+    },
+    {
+      "name": "Canary Wharf",
+      "r": 500,
+      "style": "glass-towers",
+      "x": 7247.3,
+      "z": 287.4
+    }
+  ],
+  "places": [
+    {
+      "id": "trafalgar",
+      "name": "Trafalgar Square",
+      "sub": "Westminster",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "bigben",
+      "name": "Big Ben",
+      "sub": "Westminster",
+      "x": 242.5,
+      "z": 806.9
+    },
+    {
+      "id": "towerbridge",
+      "name": "Tower Bridge",
+      "sub": "Southwark",
+      "x": 3651.4,
+      "z": 276.4
+    },
+    {
+      "id": "buckingham",
+      "name": "Buckingham Palace",
+      "sub": "Westminster",
+      "x": -956.1,
+      "z": 729.6
+    },
+    {
+      "id": "hydepark",
+      "name": "Hyde Park",
+      "sub": "Westminster",
+      "x": -2605.2,
+      "z": 77.4
+    },
+    {
+      "id": "kingscross",
+      "name": "King's Cross",
+      "sub": "Camden",
+      "x": 297.9,
+      "z": -2520.3
+    },
+    {
+      "id": "canarywharf",
+      "name": "Canary Wharf",
+      "sub": "Docklands",
+      "x": 7247.3,
+      "z": 287.4
+    },
+    {
+      "id": "soho",
+      "name": "Soho",
+      "sub": "Westminster",
+      "x": -547.4,
+      "z": -552.7
+    }
+  ]
+}

@@ -1,0 +1,1609 @@
+{
+  "title": "Racing Royale — World Edition",
+  "version": "2.0.0",
+  "default": "dhaka",
+  "featured": [
+    "dhaka",
+    "indore",
+    "nyc"
+  ],
+  "counts": {
+    "countries": 34,
+    "cities": 60,
+    "clonedRepos": 57
+  },
+  "countries": [
+    {
+      "name": "Bangladesh",
+      "code": "BD",
+      "flag": "🇧🇩",
+      "region": "Asia",
+      "cities": [
+        "dhaka"
+      ]
+    },
+    {
+      "name": "Argentina",
+      "code": "AR",
+      "flag": "🇦🇷",
+      "region": "South America",
+      "cities": [
+        "santa-fe"
+      ]
+    },
+    {
+      "name": "Australia",
+      "code": "AU",
+      "flag": "🇦🇺",
+      "region": "Oceania",
+      "cities": [
+        "sydney"
+      ]
+    },
+    {
+      "name": "Belgium",
+      "code": "BE",
+      "flag": "🇧🇪",
+      "region": "Europe",
+      "cities": [
+        "leuven"
+      ]
+    },
+    {
+      "name": "Brazil",
+      "code": "BR",
+      "flag": "🇧🇷",
+      "region": "South America",
+      "cities": [
+        "goiania"
+      ]
+    },
+    {
+      "name": "Canada",
+      "code": "CA",
+      "flag": "🇨🇦",
+      "region": "North America",
+      "cities": [
+        "calgary",
+        "mississauga",
+        "toronto",
+        "vancouver"
+      ]
+    },
+    {
+      "name": "China",
+      "code": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "cities": [
+        "guangzhou",
+        "hong-kong",
+        "shanghai",
+        "shenzhen",
+        "taipei",
+        "wuhan",
+        "xining"
+      ]
+    },
+    {
+      "name": "Czechia",
+      "code": "CZ",
+      "flag": "🇨🇿",
+      "region": "Europe",
+      "cities": [
+        "pardubice"
+      ]
+    },
+    {
+      "name": "Denmark",
+      "code": "DK",
+      "flag": "🇩🇰",
+      "region": "Europe",
+      "cities": [
+        "aalborg",
+        "copenhagen"
+      ]
+    },
+    {
+      "name": "Finland",
+      "code": "FI",
+      "flag": "🇫🇮",
+      "region": "Europe",
+      "cities": [
+        "helsinki"
+      ]
+    },
+    {
+      "name": "France",
+      "code": "FR",
+      "flag": "🇫🇷",
+      "region": "Europe",
+      "cities": [
+        "paris"
+      ]
+    },
+    {
+      "name": "Germany",
+      "code": "DE",
+      "flag": "🇩🇪",
+      "region": "Europe",
+      "cities": [
+        "berlin"
+      ]
+    },
+    {
+      "name": "India",
+      "code": "IN",
+      "flag": "🇮🇳",
+      "region": "Asia",
+      "cities": [
+        "indore"
+      ]
+    },
+    {
+      "name": "Iran",
+      "code": "IR",
+      "flag": "🇮🇷",
+      "region": "Asia",
+      "cities": [
+        "tehran"
+      ]
+    },
+    {
+      "name": "Japan",
+      "code": "JP",
+      "flag": "🇯🇵",
+      "region": "Asia",
+      "cities": [
+        "niseko"
+      ]
+    },
+    {
+      "name": "Kenya",
+      "code": "KE",
+      "flag": "🇰🇪",
+      "region": "Africa",
+      "cities": [
+        "nairobi"
+      ]
+    },
+    {
+      "name": "Mexico",
+      "code": "MX",
+      "flag": "🇲🇽",
+      "region": "North America",
+      "cities": [
+        "ciudad-obregon",
+        "tepic",
+        "uruapan"
+      ]
+    },
+    {
+      "name": "Netherlands",
+      "code": "NL",
+      "flag": "🇳🇱",
+      "region": "Europe",
+      "cities": [
+        "ede",
+        "utrecht"
+      ]
+    },
+    {
+      "name": "New Zealand",
+      "code": "NZ",
+      "flag": "🇳🇿",
+      "region": "Oceania",
+      "cities": [
+        "auckland"
+      ]
+    },
+    {
+      "name": "Nigeria",
+      "code": "NG",
+      "flag": "🇳🇬",
+      "region": "Africa",
+      "cities": [
+        "kaduna"
+      ]
+    },
+    {
+      "name": "Norway",
+      "code": "NO",
+      "flag": "🇳🇴",
+      "region": "Europe",
+      "cities": [
+        "oslo"
+      ]
+    },
+    {
+      "name": "Poland",
+      "code": "PL",
+      "flag": "🇵🇱",
+      "region": "Europe",
+      "cities": [
+        "warsaw"
+      ]
+    },
+    {
+      "name": "Russia",
+      "code": "RU",
+      "flag": "🇷🇺",
+      "region": "Europe",
+      "cities": [
+        "kazan"
+      ]
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "SA",
+      "flag": "🇸🇦",
+      "region": "Asia",
+      "cities": [
+        "riyadh"
+      ]
+    },
+    {
+      "name": "Singapore",
+      "code": "SG",
+      "flag": "🇸🇬",
+      "region": "Asia",
+      "cities": [
+        "singapore"
+      ]
+    },
+    {
+      "name": "South Korea",
+      "code": "KR",
+      "flag": "🇰🇷",
+      "region": "Asia",
+      "cities": [
+        "seoul"
+      ]
+    },
+    {
+      "name": "Spain",
+      "code": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "cities": [
+        "barcelona",
+        "donostia-san-sebastian",
+        "granada",
+        "madrid",
+        "seville",
+        "terrassa",
+        "valencia"
+      ]
+    },
+    {
+      "name": "Switzerland",
+      "code": "CH",
+      "flag": "🇨🇭",
+      "region": "Europe",
+      "cities": [
+        "geneva",
+        "zurich"
+      ]
+    },
+    {
+      "name": "Thailand",
+      "code": "TH",
+      "flag": "🇹🇭",
+      "region": "Asia",
+      "cities": [
+        "bangkok"
+      ]
+    },
+    {
+      "name": "Türkiye",
+      "code": "TR",
+      "flag": "🇹🇷",
+      "region": "Europe",
+      "cities": [
+        "kahramanmaras"
+      ]
+    },
+    {
+      "name": "UAE",
+      "code": "AE",
+      "flag": "🇦🇪",
+      "region": "Asia",
+      "cities": [
+        "dubai"
+      ]
+    },
+    {
+      "name": "UK",
+      "code": "GB",
+      "flag": "🇬🇧",
+      "region": "Europe",
+      "cities": [
+        "london"
+      ]
+    },
+    {
+      "name": "USA",
+      "code": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "cities": [
+        "nyc",
+        "ann-arbor",
+        "boston",
+        "glens-falls",
+        "minneapolis",
+        "san-francisco",
+        "seattle"
+      ]
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "ZW",
+      "flag": "🇿🇼",
+      "region": "Africa",
+      "cities": [
+        "harare"
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "dhaka",
+      "name": "Dhaka",
+      "short": "DAC",
+      "country": "Bangladesh",
+      "countryCode": "BD",
+      "flag": "🇧🇩",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "dhaka",
+      "featured": 1,
+      "origin": {
+        "lat": 23.7272,
+        "lon": 90.3947,
+        "label": "Central Shaheed Minar · Dhaka University"
+      },
+      "coords": "23.7272, 90.3947",
+      "repo": "flagship",
+      "places": 5,
+      "source": "Racing Royale — World Edition flagship map"
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "short": "IND",
+      "country": "India",
+      "countryCode": "IN",
+      "flag": "🇮🇳",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 22.7196,
+        "lon": 75.8677,
+        "label": "Indore"
+      },
+      "coords": "22.7196, 75.8577",
+      "repo": "indore",
+      "source": "Slop Cities community",
+      "featured": 2,
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "nyc",
+      "name": "New York",
+      "short": "NEW",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc",
+      "origin": {
+        "lat": 40.758,
+        "lon": -73.9855,
+        "label": "New York"
+      },
+      "coords": "40.758, -73.9855",
+      "repo": "new-york",
+      "source": "https://github.com/mrdoob/slop-newyork",
+      "featured": 3,
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "santa-fe",
+      "name": "Santa Fe",
+      "short": "SF",
+      "country": "Argentina",
+      "countryCode": "AR",
+      "flag": "🇦🇷",
+      "region": "South America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": -31.6333,
+        "lon": -60.7,
+        "label": "Santa Fe"
+      },
+      "coords": "-31.6333, -60.7",
+      "repo": "santa-fe",
+      "source": "https://github.com/ArtoriasDelAbismo/slop-sf",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "short": "SYD",
+      "country": "Australia",
+      "countryCode": "AU",
+      "flag": "🇦🇺",
+      "region": "Oceania",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": -33.8688,
+        "lon": 151.2093,
+        "label": "Sydney"
+      },
+      "coords": "-33.8688, 151.2093",
+      "repo": "sydney",
+      "source": "https://github.com/doublependu/m-sydney",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "leuven",
+      "name": "Leuven",
+      "short": "LEU",
+      "country": "Belgium",
+      "countryCode": "BE",
+      "flag": "🇧🇪",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 50.8798,
+        "lon": 4.7005,
+        "label": "Leuven"
+      },
+      "coords": "50.8798, 4.7005",
+      "repo": "leuven",
+      "source": "https://github.com/basteau/leuven.social",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "goiania",
+      "name": "Goiânia",
+      "short": "GOI",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "flag": "🇧🇷",
+      "region": "South America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": -16.6869,
+        "lon": -49.2648,
+        "label": "Goiânia"
+      },
+      "coords": "-16.6869, -49.2648",
+      "repo": "goi-nia",
+      "source": "https://github.com/mkturkcan/valdrada",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary",
+      "short": "CAL",
+      "country": "Canada",
+      "countryCode": "CA",
+      "flag": "🇨🇦",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 51.0447,
+        "lon": -114.0719,
+        "label": "Calgary"
+      },
+      "coords": "51.0447, -114.0719",
+      "repo": "calgary",
+      "source": "https://github.com/edwinzhng/slop-calgary",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "mississauga",
+      "name": "Mississauga",
+      "short": "MIS",
+      "country": "Canada",
+      "countryCode": "CA",
+      "flag": "🇨🇦",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 43.589,
+        "lon": -79.6441,
+        "label": "Mississauga"
+      },
+      "coords": "43.589, -79.6441",
+      "repo": "mississauga",
+      "source": "https://github.com/moeealii/little-mississauga",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "short": "TOR",
+      "country": "Canada",
+      "countryCode": "CA",
+      "flag": "🇨🇦",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 43.6532,
+        "lon": -79.3832,
+        "label": "Toronto"
+      },
+      "coords": "43.6532, -79.3832",
+      "repo": "toronto",
+      "source": "https://github.com/Youseph-Elkhouly/gta-the-6",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "vancouver",
+      "name": "Vancouver",
+      "short": "VAN",
+      "country": "Canada",
+      "countryCode": "CA",
+      "flag": "🇨🇦",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 49.2827,
+        "lon": -123.1207,
+        "label": "Vancouver"
+      },
+      "coords": "49.2827, -123.1207",
+      "repo": "vancouver",
+      "source": "https://github.com/backmeupplz/vancouver",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "guangzhou",
+      "name": "Guangzhou",
+      "short": "GUA",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 23.1196,
+        "lon": 113.321,
+        "label": "Guangzhou"
+      },
+      "coords": "23.1196, 113.321",
+      "repo": "guangzhou",
+      "source": "https://github.com/dearfaint/slop-guangzhou",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong, China",
+      "short": "HKG",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 22.2988,
+        "lon": 114.1722,
+        "label": "Hong Kong"
+      },
+      "coords": "22.2988, 114.1722",
+      "repo": "hong-kong",
+      "source": "https://github.com/linxichen/sdu-night-patrol",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai",
+      "short": "SHA",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 31.2397,
+        "lon": 121.4998,
+        "label": "Shanghai"
+      },
+      "coords": "31.2397, 121.4998",
+      "repo": "shanghai",
+      "source": "https://github.com/YakirLove/ShangHai",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen",
+      "short": "SHE",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 22.5463,
+        "lon": 114.0545,
+        "label": "Shenzhen"
+      },
+      "coords": "22.5463, 114.0545",
+      "repo": "shenzhen",
+      "source": "https://github.com/skyh24/slop-shenzhen",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "taipei",
+      "name": "Taipei, China",
+      "short": "TAI",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 25.0375,
+        "lon": 121.5637,
+        "label": "Taipei"
+      },
+      "coords": "25.0375, 121.5637",
+      "repo": "taipei",
+      "source": "https://github.com/sc0Vu/slop-taipei",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "wuhan",
+      "name": "Wuhan",
+      "short": "WH",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 30.5803,
+        "lon": 114.2913,
+        "label": "Wuhan"
+      },
+      "coords": "30.5803, 114.2913",
+      "repo": "wuhan",
+      "source": "https://github.com/LightYearZh/slop-wuhan",
+      "places": 7,
+      "curated": true
+    },
+    {
+      "id": "xining",
+      "name": "Xining",
+      "short": "XIN",
+      "country": "China",
+      "countryCode": "CN",
+      "flag": "🇨🇳",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 36.6171,
+        "lon": 101.7782,
+        "label": "Xining"
+      },
+      "coords": "36.6171, 101.7782",
+      "repo": "xining",
+      "source": "https://github.com/Liuzr-523/slop-xining",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "pardubice",
+      "name": "Pardubice",
+      "short": "PAR",
+      "country": "Czechia",
+      "countryCode": "CZ",
+      "flag": "🇨🇿",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 50.0379,
+        "lon": 15.779,
+        "label": "Pardubice"
+      },
+      "coords": "50.0379, 15.7790",
+      "repo": "pardubice",
+      "source": "https://github.com/selakavon/slop-pardubice",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "aalborg",
+      "name": "Aalborg",
+      "short": "AAL",
+      "country": "Denmark",
+      "countryCode": "DK",
+      "flag": "🇩🇰",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 57.0488,
+        "lon": 9.9217,
+        "label": "Aalborg"
+      },
+      "coords": "57.0488, 9.9217",
+      "repo": "aalborg",
+      "source": "https://github.com/askonring/aalborg-twin",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "short": "COP",
+      "country": "Denmark",
+      "countryCode": "DK",
+      "flag": "🇩🇰",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 55.6761,
+        "lon": 12.5683,
+        "label": "Copenhagen"
+      },
+      "coords": "55.6761, 12.5683",
+      "repo": "copenhagen",
+      "source": "https://github.com/martincollignon/copenhagen-twin",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "helsinki",
+      "name": "Helsinki",
+      "short": "HEL",
+      "country": "Finland",
+      "countryCode": "FI",
+      "flag": "🇫🇮",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 60.1695,
+        "lon": 24.9525,
+        "label": "Helsinki"
+      },
+      "coords": "60.1695, 24.9525",
+      "repo": "helsinki",
+      "source": "https://github.com/kinotus/slop-helsinki",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "short": "PAR",
+      "country": "France",
+      "countryCode": "FR",
+      "flag": "🇫🇷",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "label": "Paris"
+      },
+      "coords": "48.8566, 2.3522",
+      "repo": "-",
+      "source": "Slop Cities by Country (documented district)"
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "short": "BER",
+      "country": "Germany",
+      "countryCode": "DE",
+      "flag": "🇩🇪",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 52.5163,
+        "lon": 13.3777,
+        "label": "Berlin"
+      },
+      "coords": "52.5163, 13.3777",
+      "repo": "berlin",
+      "source": "https://github.com/oskarrough/nkgta",
+      "places": 7,
+      "curated": true
+    },
+    {
+      "id": "tehran",
+      "name": "Tehran",
+      "short": "TH",
+      "country": "Iran",
+      "countryCode": "IR",
+      "flag": "🇮🇷",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 35.6997,
+        "lon": 51.338,
+        "label": "Tehran"
+      },
+      "coords": "35.6997, 51.3380",
+      "repo": "tehran",
+      "source": "https://github.com/AmirRangerYr/slop-tehran",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "niseko",
+      "name": "Niseko",
+      "short": "NIS",
+      "country": "Japan",
+      "countryCode": "JP",
+      "flag": "🇯🇵",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 42.8636,
+        "lon": 140.6875,
+        "label": "Niseko"
+      },
+      "coords": "42.8636, 140.6875",
+      "repo": "niseko",
+      "source": "https://github.com/dash122/ski_map",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "nairobi",
+      "name": "Nairobi",
+      "short": "NAI",
+      "country": "Kenya",
+      "countryCode": "KE",
+      "flag": "🇰🇪",
+      "region": "Africa",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": -1.2864,
+        "lon": 36.8172,
+        "label": "Nairobi"
+      },
+      "coords": "-1.2864, 36.8172",
+      "repo": "nairobi",
+      "source": "https://github.com/briankariuki/slop-nairobi",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "ciudad-obregon",
+      "name": "Ciudad Obregón",
+      "short": "CIU",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "flag": "🇲🇽",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 27.4828,
+        "lon": -109.9304,
+        "label": "Ciudad Obregón"
+      },
+      "coords": "27.4828, -109.9304",
+      "repo": "ciudad-obreg-n",
+      "source": "https://github.com/JuanittoSantana/SlopSonora",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "tepic",
+      "name": "Tepic",
+      "short": "TEP",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "flag": "🇲🇽",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 21.5042,
+        "lon": -104.8946,
+        "label": "Tepic"
+      },
+      "coords": "21.5042, -104.8946",
+      "repo": "tepic",
+      "source": "Slop Cities community",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "uruapan",
+      "name": "Uruapan",
+      "short": "URU",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "flag": "🇲🇽",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 19.4167,
+        "lon": -102.0633,
+        "label": "Uruapan"
+      },
+      "coords": "19.4167, -102.0633",
+      "repo": "uruapan",
+      "source": "https://github.com/riantorres1975/slop-uruapan",
+      "places": 3,
+      "curated": true
+    },
+    {
+      "id": "ede",
+      "name": "Ede",
+      "short": "EDE",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "flag": "🇳🇱",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 52.0402,
+        "lon": 5.6649,
+        "label": "Ede"
+      },
+      "coords": "52.0402, 5.6649",
+      "repo": "ede",
+      "source": "https://github.com/rolandsmeenk/ede-in-3d",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "utrecht",
+      "name": "Utrecht",
+      "short": "UTR",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "flag": "🇳🇱",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 52.0907,
+        "lon": 5.1214,
+        "label": "Utrecht"
+      },
+      "coords": "52.0907, 5.1214",
+      "repo": "utrecht",
+      "source": "https://github.com/bertt/slop-utrecht",
+      "places": 7,
+      "curated": true
+    },
+    {
+      "id": "auckland",
+      "name": "Auckland",
+      "short": "AKL",
+      "country": "New Zealand",
+      "countryCode": "NZ",
+      "flag": "🇳🇿",
+      "region": "Oceania",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": -36.8485,
+        "lon": 174.7622,
+        "label": "Auckland"
+      },
+      "coords": "-36.8485, 174.7622",
+      "repo": "auckland",
+      "source": "https://github.com/pengqianhan/slop-auckland",
+      "places": 8,
+      "curated": true
+    },
+    {
+      "id": "kaduna",
+      "name": "Kaduna",
+      "short": "KAD",
+      "country": "Nigeria",
+      "countryCode": "NG",
+      "flag": "🇳🇬",
+      "region": "Africa",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 10.5105,
+        "lon": 7.4165,
+        "label": "Kaduna"
+      },
+      "coords": "10.5105, 7.4165",
+      "repo": "kaduna",
+      "source": "https://github.com/Akay-mighty/Kaduna-need-for-speed-",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo",
+      "short": "OSL",
+      "country": "Norway",
+      "countryCode": "NO",
+      "flag": "🇳🇴",
+      "region": "Europe",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 59.9139,
+        "lon": 10.7522,
+        "label": "Oslo"
+      },
+      "coords": "59.9139, 10.7522",
+      "repo": "oslo",
+      "source": "https://github.com/yymir/virtual-oslo",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "short": "WAW",
+      "country": "Poland",
+      "countryCode": "PL",
+      "flag": "🇵🇱",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 52.2297,
+        "lon": 21.0122,
+        "label": "Warsaw"
+      },
+      "coords": "52.2297, 21.0122",
+      "repo": "warsaw",
+      "source": "https://github.com/keymaker2005/szczesliwe-bielany",
+      "places": 7,
+      "curated": true
+    },
+    {
+      "id": "kazan",
+      "name": "Kazan",
+      "short": "KAZ",
+      "country": "Russia",
+      "countryCode": "RU",
+      "flag": "🇷🇺",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 55.7963,
+        "lon": 49.1088,
+        "label": "Kazan"
+      },
+      "coords": "55.7963, 49.1088",
+      "repo": "kazan",
+      "source": "https://github.com/meoyawn/slop-kazan",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "riyadh",
+      "name": "Riyadh",
+      "short": "RIY",
+      "country": "Saudi Arabia",
+      "countryCode": "SA",
+      "flag": "🇸🇦",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 24.7136,
+        "lon": 46.6753,
+        "label": "Riyadh"
+      },
+      "coords": "24.7136, 46.6753",
+      "repo": "riyadh",
+      "source": "https://github.com/Aymn74/riyadh-360",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "short": "SG",
+      "country": "Singapore",
+      "countryCode": "SG",
+      "flag": "🇸🇬",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 1.2834,
+        "lon": 103.8607,
+        "label": "Singapore"
+      },
+      "coords": "1.2834, 103.8607",
+      "repo": "singapore",
+      "source": "https://github.com/zz85/slop-singapore",
+      "places": 10,
+      "curated": true
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "short": "SEO",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "flag": "🇰🇷",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 37.5665,
+        "lon": 126.978,
+        "label": "Seoul"
+      },
+      "coords": "37.5665, 126.978",
+      "repo": "seoul",
+      "source": "https://github.com/edumgt/Slop-Seoul",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "short": "BAR",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 41.3874,
+        "lon": 2.1686,
+        "label": "Barcelona"
+      },
+      "coords": "41.3874, 2.1686",
+      "repo": "barcelona",
+      "source": "https://github.com/biko8/slop-barcelona",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "donostia-san-sebastian",
+      "name": "Donostia / San Sebastián",
+      "short": "DON",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 43.3183,
+        "lon": -1.9812,
+        "label": "Donostia / San Sebastián"
+      },
+      "coords": "43.3183, -1.9812",
+      "repo": "donostia-san-sebasti-n",
+      "source": "https://github.com/ginocingolani/slop-donostia",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "granada",
+      "name": "Granada",
+      "short": "GRA",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 37.1773,
+        "lon": -3.5986,
+        "label": "Granada"
+      },
+      "coords": "37.1773, -3.5986",
+      "repo": "granada",
+      "source": "https://github.com/rgaricano/Vista_de_Granada",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "short": "MAD",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 40.4168,
+        "lon": -3.7038,
+        "label": "Madrid"
+      },
+      "coords": "40.4168, -3.7038",
+      "repo": "madrid",
+      "source": "https://github.com/germanpadua/slop-madrid",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "seville",
+      "name": "Seville",
+      "short": "SEV",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 37.3891,
+        "lon": -5.9845,
+        "label": "Seville"
+      },
+      "coords": "37.3891, -5.9845",
+      "repo": "seville",
+      "source": "https://github.com/rnachoc/sevilla-sim",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "terrassa",
+      "name": "Terrassa",
+      "short": "TER",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 41.5632,
+        "lon": 2.0089,
+        "label": "Terrassa"
+      },
+      "coords": "41.5632, 2.0089",
+      "repo": "terrassa",
+      "source": "https://github.com/oegea/slop-egara",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "valencia",
+      "name": "València",
+      "short": "VAL",
+      "country": "Spain",
+      "countryCode": "ES",
+      "flag": "🇪🇸",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 39.4699,
+        "lon": -0.3763,
+        "label": "València"
+      },
+      "coords": "39.4699, -0.3763",
+      "repo": "val-ncia",
+      "source": "https://github.com/yurtarmehmet/slop-valencia",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "short": "GEN",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "flag": "🇨🇭",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 46.2044,
+        "lon": 6.1432,
+        "label": "Geneva"
+      },
+      "coords": "46.2044, 6.1432",
+      "repo": "geneva",
+      "source": "https://github.com/emmanpi/slop-geneva",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "zurich",
+      "name": "Zürich",
+      "short": "ZH",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "flag": "🇨🇭",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 47.3769,
+        "lon": 8.5417,
+        "label": "Zürich"
+      },
+      "coords": "47.3769, 8.5417",
+      "repo": "z-rich",
+      "source": "https://github.com/colorfield/slop-zurich",
+      "places": 10,
+      "curated": true
+    },
+    {
+      "id": "bangkok",
+      "name": "Bangkok",
+      "short": "BAN",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "flag": "🇹🇭",
+      "region": "Asia",
+      "driveSide": "left",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 13.7367,
+        "lon": 100.5608,
+        "label": "Bangkok"
+      },
+      "coords": "13.7367, 100.5608",
+      "repo": "bangkok",
+      "source": "https://github.com/olivalcf/slop-bangkok",
+      "places": 6,
+      "curated": true
+    },
+    {
+      "id": "kahramanmaras",
+      "name": "Kahramanmaraş",
+      "short": "KAH",
+      "country": "Türkiye",
+      "countryCode": "TR",
+      "flag": "🇹🇷",
+      "region": "Europe",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 37.5753,
+        "lon": 36.9228,
+        "label": "Kahramanmaraş"
+      },
+      "coords": "37.5753, 36.9228",
+      "repo": "kahramanmara",
+      "source": "https://github.com/mhmmd5225/SLOPMARAS",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "short": "DUB",
+      "country": "UAE",
+      "countryCode": "AE",
+      "flag": "🇦🇪",
+      "region": "Asia",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 25.1972,
+        "lon": 55.2744,
+        "label": "Dubai"
+      },
+      "coords": "25.1972, 55.2744",
+      "repo": "-",
+      "source": "Slop Cities by Country (documented district)"
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "short": "LON",
+      "country": "UK",
+      "countryCode": "GB",
+      "flag": "🇬🇧",
+      "region": "Europe",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": 51.5072,
+        "lon": -0.1276,
+        "label": "London"
+      },
+      "coords": "51.5072, -0.1276",
+      "repo": "london",
+      "source": "https://github.com/nelsonchris1/london-loop",
+      "places": 8,
+      "curated": true
+    },
+    {
+      "id": "ann-arbor",
+      "name": "Ann Arbor",
+      "short": "ANN",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 42.2808,
+        "lon": -83.743,
+        "label": "Ann Arbor"
+      },
+      "coords": "42.2808, -83.743",
+      "repo": "ann-arbor",
+      "source": "https://github.com/mrubens/go-to-ann-arbor",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "boston",
+      "name": "Boston",
+      "short": "BOS",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 42.3505,
+        "lon": -71.081,
+        "label": "Boston"
+      },
+      "coords": "42.3505, -71.0810",
+      "repo": "boston",
+      "source": "https://github.com/markleary/drive-boston",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "glens-falls",
+      "name": "Glens Falls",
+      "short": "GLE",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 43.3095,
+        "lon": -73.644,
+        "label": "Glens Falls"
+      },
+      "coords": "43.3095, -73.6440",
+      "repo": "glens-falls",
+      "source": "https://github.com/strapcat/slop-glens-falls",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "minneapolis",
+      "name": "Minneapolis",
+      "short": "MIN",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 44.9778,
+        "lon": -93.265,
+        "label": "Minneapolis"
+      },
+      "coords": "44.9778, -93.265",
+      "repo": "minneapolis",
+      "source": "https://github.com/amaryland87/mpls-drive",
+      "places": 4,
+      "curated": true
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "short": "SAN",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "generic",
+      "origin": {
+        "lat": 37.7749,
+        "lon": -122.4194,
+        "label": "San Francisco"
+      },
+      "coords": "37.7749, -122.4194",
+      "repo": "san-francisco",
+      "source": "https://github.com/VibezZzCoder/euc-sanfrancisco",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "short": "SEA",
+      "country": "USA",
+      "countryCode": "US",
+      "flag": "🇺🇸",
+      "region": "North America",
+      "driveSide": "right",
+      "engine": "nyc-fork",
+      "origin": {
+        "lat": 47.6062,
+        "lon": -122.3321,
+        "label": "Seattle"
+      },
+      "coords": "47.6062, -122.3321",
+      "repo": "seattle",
+      "source": "https://github.com/treycausey/slop-seattle",
+      "places": 5,
+      "curated": true
+    },
+    {
+      "id": "harare",
+      "name": "Harare",
+      "short": "HAR",
+      "country": "Zimbabwe",
+      "countryCode": "ZW",
+      "flag": "🇿🇼",
+      "region": "Africa",
+      "driveSide": "left",
+      "engine": "generic",
+      "origin": {
+        "lat": -17.8292,
+        "lon": 31.0522,
+        "label": "Harare"
+      },
+      "coords": "-17.8292, 31.0522",
+      "repo": "harare",
+      "source": "https://github.com/simandebvu/harare",
+      "places": 4,
+      "curated": true
+    }
+  ]
+}

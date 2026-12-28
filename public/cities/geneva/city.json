@@ -1,0 +1,106 @@
+{
+  "id": "geneva",
+  "name": "Geneva",
+  "short": "GEN",
+  "country": "Switzerland",
+  "countryCode": "CH",
+  "flag": "🇨🇭",
+  "region": "Europe",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "label": "Geneva"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/emmanpi/slop-geneva",
+  "repo": "geneva",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13222582,
+      10194304,
+      8029587,
+      12101784,
+      6581881
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Jet d Eau",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Lake Geneva",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Old Town",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "United Nations",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Cornavin",
+      "style": "shophouses",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "jet-d-eau",
+      "name": "Jet d Eau",
+      "sub": "Jet d Eau",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "lake-geneva",
+      "name": "Lake Geneva",
+      "sub": "Lake Geneva",
+      "x": -97.3,
+      "z": 279.6
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "sub": "Old Town",
+      "x": -420.9,
+      "z": -8.7
+    },
+    {
+      "id": "united-nations",
+      "name": "United Nations",
+      "sub": "United Nations",
+      "x": -157.9,
+      "z": -522.7
+    },
+    {
+      "id": "cornavin",
+      "name": "Cornavin",
+      "sub": "Jet d Eau",
+      "x": 140.4,
+      "z": -97.6
+    }
+  ]
+}

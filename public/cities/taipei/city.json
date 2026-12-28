@@ -1,0 +1,92 @@
+{
+  "id": "taipei",
+  "name": "Taipei, China",
+  "short": "TAI",
+  "country": "China",
+  "countryCode": "CN",
+  "flag": "🇨🇳",
+  "region": "Asia",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 25.0375,
+    "lon": 121.5637,
+    "label": "Taipei"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/sc0Vu/slop-taipei",
+  "repo": "taipei",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13153436,
+      10124131,
+      7176077,
+      9279910,
+      14206637
+    ],
+    "accent": 15694906
+  },
+  "districts": [
+    {
+      "name": "Taipei 101",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Ximending",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Chiang Kai-Shek Memorial Hall",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Xinyi District",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    }
+  ],
+  "places": [
+    {
+      "id": "taipei-101",
+      "name": "Taipei 101",
+      "sub": "Taipei 101",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "ximending",
+      "name": "Ximending",
+      "sub": "Ximending",
+      "x": -186.9,
+      "z": 161.5
+    },
+    {
+      "id": "chiang-kai-shek-memorial-hall",
+      "name": "Chiang Kai-Shek Memorial Hall",
+      "sub": "Chiang Kai-Shek Memorial Hall",
+      "x": -243.3,
+      "z": -281.4
+    },
+    {
+      "id": "xinyi-district",
+      "name": "Xinyi District",
+      "sub": "Xinyi District",
+      "x": 376.0,
+      "z": -325.0
+    }
+  ]
+}

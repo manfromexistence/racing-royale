@@ -1,0 +1,78 @@
+{
+  "id": "uruapan",
+  "name": "Uruapan",
+  "short": "URU",
+  "country": "Mexico",
+  "countryCode": "MX",
+  "flag": "🇲🇽",
+  "region": "North America",
+  "driveSide": "right",
+  "engine": "generic",
+  "origin": {
+    "lat": 19.4167,
+    "lon": -102.0633,
+    "label": "Uruapan"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/riantorres1975/slop-uruapan",
+  "repo": "uruapan",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12103072,
+      9072478,
+      7306120,
+      4016470,
+      10135218
+    ],
+    "accent": 16761370
+  },
+  "districts": [
+    {
+      "name": "Parador del Marques",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Uruapan Centro",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Parque Nacional Barranca del Cupatitzio",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    }
+  ],
+  "places": [
+    {
+      "id": "parador-del-marques",
+      "name": "Parador del Marques",
+      "sub": "Parador del Marques",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "uruapan-centro",
+      "name": "Uruapan Centro",
+      "sub": "Uruapan Centro",
+      "x": -237.0,
+      "z": 118.6
+    },
+    {
+      "id": "parque-nacional-barranca-del-cup",
+      "name": "Parque Nacional Barranca del Cupatitzio",
+      "sub": "Parque Nacional Barranca del Cupatitzio",
+      "x": 23.2,
+      "z": -389.3
+    }
+  ]
+}

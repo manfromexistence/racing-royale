@@ -1,0 +1,106 @@
+{
+  "id": "sydney",
+  "name": "Sydney",
+  "short": "SYD",
+  "country": "Australia",
+  "countryCode": "AU",
+  "flag": "🇦🇺",
+  "region": "Oceania",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "label": "Sydney"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/doublependu/m-sydney",
+  "repo": "sydney",
+  "palette": {
+    "ground": 2764596,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      12826792,
+      9411238,
+      10258548,
+      7373716,
+      13747380
+    ],
+    "accent": 15251547
+  },
+  "districts": [
+    {
+      "name": "Sydney Opera House",
+      "style": "midrise",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "Harbour Bridge",
+      "style": "housing",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Circular Quay",
+      "style": "shophouses",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Bondi Beach",
+      "style": "lowrise",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Hyde Park",
+      "style": "glass-towers",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "sydney-opera-house",
+      "name": "Sydney Opera House",
+      "sub": "Sydney Opera House",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "harbour-bridge",
+      "name": "Harbour Bridge",
+      "sub": "Harbour Bridge",
+      "x": -103.4,
+      "z": 229.8
+    },
+    {
+      "id": "circular-quay",
+      "name": "Circular Quay",
+      "sub": "Circular Quay",
+      "x": -374.8,
+      "z": -40.9
+    },
+    {
+      "id": "bondi-beach",
+      "name": "Bondi Beach",
+      "sub": "Bondi Beach",
+      "x": -102.4,
+      "z": -491.4
+    },
+    {
+      "id": "hyde-park",
+      "name": "Hyde Park",
+      "sub": "Sydney Opera House",
+      "x": 110.2,
+      "z": -63.1
+    }
+  ]
+}

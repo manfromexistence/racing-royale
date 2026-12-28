@@ -1,0 +1,106 @@
+{
+  "id": "nairobi",
+  "name": "Nairobi",
+  "short": "NAI",
+  "country": "Kenya",
+  "countryCode": "KE",
+  "flag": "🇰🇪",
+  "region": "Africa",
+  "driveSide": "left",
+  "engine": "generic",
+  "origin": {
+    "lat": -1.2864,
+    "lon": 36.8172,
+    "label": "Nairobi"
+  },
+  "bearingDeg": 0,
+  "source": "https://github.com/briankariuki/slop-nairobi",
+  "repo": "nairobi",
+  "palette": {
+    "ground": 2634542,
+    "road": 1382428,
+    "sidewalk": 5659489,
+    "building": [
+      13213818,
+      10514000,
+      9146260,
+      14070923,
+      7301730
+    ],
+    "accent": 5031126
+  },
+  "districts": [
+    {
+      "name": "Kenyatta Avenue",
+      "style": "glass-towers",
+      "r": 480,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "name": "KICC",
+      "style": "offices",
+      "r": 445,
+      "x": 66.9,
+      "z": 240.9
+    },
+    {
+      "name": "Uhuru Park",
+      "style": "midrise",
+      "r": 410,
+      "x": -291.3,
+      "z": 175.3
+    },
+    {
+      "name": "Westlands",
+      "style": "housing",
+      "r": 375,
+      "x": -312.2,
+      "z": -295.7
+    },
+    {
+      "name": "Maasai Ostrich",
+      "style": "shophouses",
+      "r": 340,
+      "x": 243.6,
+      "z": -459.4
+    }
+  ],
+  "places": [
+    {
+      "id": "kenyatta-avenue",
+      "name": "Kenyatta Avenue",
+      "sub": "Kenyatta Avenue",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "kicc",
+      "name": "KICC",
+      "sub": "KICC",
+      "x": -160.7,
+      "z": 219.5
+    },
+    {
+      "id": "uhuru-park",
+      "name": "Uhuru Park",
+      "sub": "Uhuru Park",
+      "x": -377.1,
+      "z": -124.0
+    },
+    {
+      "id": "westlands",
+      "name": "Westlands",
+      "sub": "Westlands",
+      "x": 1.8,
+      "z": -522.0
+    },
+    {
+      "id": "maasai-ostrich",
+      "name": "Maasai Ostrich",
+      "sub": "Kenyatta Avenue",
+      "x": 140.0,
+      "z": -44.9
+    }
+  ]
+}
