@@ -12,3 +12,4 @@ dev-mcp/dev-token.json
 dev-mcp/artifacts/
 dev-mcp/dev-errors.log
 vendor-src/*/dist/
+src-tauri/target/
