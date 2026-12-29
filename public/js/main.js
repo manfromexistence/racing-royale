@@ -119,7 +119,7 @@ async function initApp() {
   const cityGrid = buildCityGrid(scene);
   markInit('cityGrid');
   await showLoadingStage('Building bridges and surrounding boroughs...');
-  const boroughs = buildBoroughs(scene, { sidewalks: cityGrid.sidewalks });
+  const boroughs = IS_DHAKA ? { colliders: [] } : buildBoroughs(scene, { sidewalks: cityGrid.sidewalks });
   markInit('boroughs');
   await showLoadingStage('Building landmarks...');
   const { colliders: landmarkColliders } = buildLandmarks(scene);

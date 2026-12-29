@@ -1,9 +1,20 @@
 // City configuration dispatcher for the full WebGPU engine.
-// ?city=dhaka -> Dhaka config derived from real OSM geodata; all other cities -> NYC config.
 const cityId = new URLSearchParams(globalThis.location?.search || '').get('city');
-const mod = cityId === 'dhaka'
-  ? await import('./dhaka-config.js')
-  : await import('./nyc-config-core.js');
+
+const NYC_FORK_CITIES = new Set([
+  'santa-fe','goiania','toronto','hong-kong','pardubice','helsinki','ciudad-obregon',
+  'ede','utrecht','kazan','singapore','seoul','donostia-san-sebastian','granada',
+  'madrid','zurich','bangkok','glens-falls','minneapolis','seattle'
+]);
+
+let mod;
+if (cityId === 'dhaka') {
+  mod = await import('./dhaka-config.js');
+} else if (cityId && NYC_FORK_CITIES.has(cityId)) {
+  mod = await import(`../cities/${cityId}/city-config.js`);
+} else {
+  mod = await import('./nyc-config-core.js');
+}
 
 export const {
   AVENUES,

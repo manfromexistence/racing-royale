@@ -1508,9 +1508,11 @@ function buildCityGrid(scene) {
   const waterMat = createWaterMaterial();
   const harborWaterGeo = new THREE.PlaneGeometry(60000, 60000, 1, 1);
   harborWaterGeo.rotateX(-Math.PI / 2);
-  const harborWaterMesh = new THREE.Mesh(harborWaterGeo, waterMat);
-  harborWaterMesh.position.set(0, ISLAND_BOUNDS.waterLevel, -50);
-  group.add(harborWaterMesh);
+  if (!IS_DHAKA) {
+    const harborWaterMesh = new THREE.Mesh(harborWaterGeo, waterMat);
+    harborWaterMesh.position.set(0, ISLAND_BOUNDS.waterLevel, -50);
+    group.add(harborWaterMesh);
+  }
 
   // =========================================================================
   // 2. POLYGONAL MANHATTAN ISLAND SEAWALL BULKHEAD & ROADWAY ASPHALT DECK
@@ -1526,13 +1528,26 @@ function buildCityGrid(scene) {
     x: p.x + (p.x < -100 ? -6 : (p.x > 100 ? 6 : 0)),
     z: p.z + (p.z > 1350 ? 6 : (p.z < -1550 ? -6 : 0))
   }));
-  const seawallMesh = createExtrudedPolygonMesh(seawallPolygon, -2.35, 2.31, seawallMat, true, false);
-  group.add(seawallMesh);
-
-  // Unified Manhattan Roadway Asphalt Deck (Y = 0.0) following true Manhattan coastline
   const roadMat = createRoadSurfaceMaterial();
-  const roadMesh = createFlatPolygonMesh(MANHATTAN_COASTLINE, 0.0, roadMat, true);
-  group.add(roadMesh);
+  if (!IS_DHAKA) {
+    const seawallMesh = createExtrudedPolygonMesh(seawallPolygon, -2.35, 2.31, seawallMat, true, false);
+    group.add(seawallMesh);
+    // Unified Manhattan Roadway Asphalt Deck (Y = 0.0) following true Manhattan coastline
+    const roadMesh = createFlatPolygonMesh(MANHATTAN_COASTLINE, 0.0, roadMat, true);
+    group.add(roadMesh);
+  }
+
+  // Dhaka: render the real water bodies (Buriganga river, lakes) instead of the Manhattan harbor plane.
+  if (IS_DHAKA) {
+    const _flatPts = (flat) => { const o = []; for (let i = 0; i < flat.length; i += 2) o.push({ x: flat[i], z: flat[i + 1] }); return o; };
+    for (const w of (GEO.water || [])) {
+      const rings = Array.isArray(w.rings) ? w.rings : (w.ring ? [w.ring] : []);
+      for (const ring of rings) {
+        const pts = _flatPts(ring);
+        if (pts && pts.length >= 6) group.add(createFlatPolygonMesh(pts, ISLAND_BOUNDS.waterLevel || 0, waterMat, true));
+      }
+    }
+  }
 
   // =========================================================================
   // 3. PARK LAWN MATERIALS (the harbor islands themselves are built in boroughs.js)

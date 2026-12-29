@@ -1,5 +1,5 @@
-// Entry bootstrap: picks the full detailed NYC engine or the multi-city generic
-// district runtime based on ?city=<id>.
+// Entry bootstrap: picks the full detailed NYC engine or the real cloned city app
+// based on ?city=<id>. generic-city.js is intentionally not used.
 import { getCurrentCityId, loadCityRegistry, initCitySwitcher } from './city-switcher.js';
 
 async function boot() {
@@ -15,13 +15,12 @@ async function boot() {
     try { await window.__RRA_DISPOSE_CITY__?.(); } catch (err) { console.warn('[city] dispose failed:', err); }
   });
 
-  // Dhaka (World Edition flagship) runs on the full NYC WebGPU engine with its
-  // real OSM geodata/config via the nyc-geodata / city-config / building-geodata dispatchers.
-  if (city.engine === 'nyc' || cityId === 'dhaka') {
+  // NYC-lineage cities (nyc, dhaka, nyc-fork) run on the full NYC WebGPU engine.
+  if (city.engine === 'nyc' || city.engine === 'nyc-fork' || city.engine === 'dhaka' || cityId === 'dhaka') {
     await import('./main.js');
   } else {
-    const mod = await import('./generic-city.js');
-    await mod.initGenericCity(cityId, city);
+    const mod = await import('./embedded-city.js');
+    await mod.initEmbeddedCity(cityId, city);
   }
 }
 
