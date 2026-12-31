@@ -21,7 +21,8 @@ import { NYCMapSystem } from './nyc-map.js';
 import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
 import { DestructionSystem } from './destruction-system.js';
-import { installAraPlayer } from './ara-player.js';
+import { installWomanPlayer } from './superhero-woman.js';
+import { TelekinesisController } from './telekinesis.js';
 import { Hero } from './hero.js';
 import { initWasmPhysics } from './wasm-physics-bridge.js';
 import { WasmDestructionBridge } from './wasm-destruction.js';
@@ -214,14 +215,14 @@ async function initApp() {
     if (spawn) controllerManager.teleportActiveTo(spawn.x + 6, spawn.z - 3, Math.PI, 0.9);
   }
 
-  // Swap the low-poly pedestrian for the rigged Ara human (async, no load block).
-  let araPlayer = null;
-  installAraPlayer({ scene, entity: controllerManager.entities.person })
+  // 3D woman player avatar (Walk + Superhero Flight + Swim), replacing the default pedestrian.
+  let womanPlayer = null;
+  installWomanPlayer({ controllerManager })
     .then((player) => {
-      araPlayer = player;
-      console.log('[ara-player] active:', player.source);
+      womanPlayer = player;
+      if (player) console.log('[woman-player] active:', player.source);
     })
-    .catch((e) => console.warn('[ara-player] failed, keeping fallback:', e));
+    .catch((e) => console.warn('[woman-player] failed, keeping fallback:', e));
 
   function savePlayerState() {
     try {
@@ -347,6 +348,18 @@ async function initApp() {
   controllerManager.hero = hero;
   trafficSystem.setDestructionSystem(destructionSystem);
   const skidMarks = new SkidMarks(scene, controllerManager);
+
+  // Telekinesis (Mouse + Keyboard primary, optional MediaPipe Hands webcam panel)
+  const telekinesis = new TelekinesisController({
+    scene,
+    camera: cameraSystem.camera,
+    cameraSystem,
+    controllerManager,
+    destructionSystem,
+    cityBlocks,
+    allColliders,
+    trafficSystem
+  });
 
   // Rust/WASM physics core: Pacejka vehicle solver + collider spatial hash + destruction debris.
   // Falls back to the JS arcade kernel if the wasm package failed to load.
@@ -510,6 +523,7 @@ async function initApp() {
     trafficSystem,
     highwayTraffic,
     destructionSystem,
+    telekinesis,
     cityBlocks,
     allColliders,
     dhakaRuntime,
@@ -614,6 +628,7 @@ async function initApp() {
   const btnResetCity = document.getElementById('btn-reset-city');
   const elLocation = document.getElementById('hud-location');
   const elControlsHint = document.getElementById('hud-controls-hint');
+  const elFlightLines = document.getElementById('flight-lines');
 
   // Speed Limit Controls (80 MPH Default to Max Light Speed)
   const speedPresetButtons = document.querySelectorAll('[data-speed-preset]');
@@ -701,7 +716,7 @@ async function initApp() {
   }
   const gamepadControls = new GamepadControls(controllerManager, cameraSystem, {
     onCycleMode: (step) => {
-      const modes = ['person', 'car', 'cyclist', 'helicopter', 'boat'];
+      const modes = ['person', 'flight', 'car', 'cyclist', 'helicopter', 'boat'];
       selectMode(modes[(modes.indexOf(controllerManager.activeMode) + step + modes.length) % modes.length]);
     },
     onCycleCamera: cycleCamera,
@@ -711,13 +726,14 @@ async function initApp() {
 
   // Keyboard guide for each mode: [keys, action]
   const controlHints = {
-    person: [[['W', 'S'], 'Walk / Run'], [['A', 'D'], 'Turn'], [['Space'], 'Jump'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair']],
+    person: [[['W', 'S'], 'Walk / Run'], [['A', 'D'], 'Turn'], [['Space'], 'Jump'], [['Space×2'], 'Flight'], [['RMB / G'], 'Telekinesis'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair']],
+    flight: [[['W', 'S'], 'Fly / Brake'], [['A', 'D'], 'Bank & Turn'], [['Space', 'E'], 'Ascend'], [['Q', 'C'], 'Descend'], [['Shift'], 'Boost'], [['RMB / G'], 'Telekinesis'], [['F'], 'Back to Walk']],
     car: [[['W', 'S'], 'Drive / Reverse'], [['G'], 'Horn'], [['A', 'D'], 'Steer'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair'], [['Drag'], 'Orbit']],
     cyclist: [[['W', 'S'], 'Pedal / Brake'], [['A', 'D'], 'Lean & Turn'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair']],
     helicopter: [[['W', 'S'], 'Pitch / Fly'], [['A', 'D'], 'Yaw'], [['Space', 'E'], 'Ascend'], [['Q', 'C'], 'Descend'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat']],
     boat: [[['W', 'S'], 'Throttle / Reverse'], [['A', 'D'], 'Rudder Steer'], [['Space'], 'Wave Jump'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['R'], 'Repair'], [['Drag'], 'Orbit']]
   };
-  const topSpeedMph = { person: 1000, car: 1000, cyclist: 1000, helicopter: 1000, boat: 1000 };
+  const topSpeedMph = { person: 1000, flight: 1000, car: 1000, cyclist: 1000, helicopter: 1000, boat: 1000 };
 
   function renderControlHints(mode) {
     if (!elControlsHint) return;
@@ -961,11 +977,17 @@ async function initApp() {
   }
 
   // Global keyboard shortcuts for modes (1-4), cameras (V / 5-0), and HUD (H)
+  let lastSpaceTap = 0;
   window.addEventListener('keydown', (e) => {
     if (isTypingInField(e)) return;
     switch (e.code) {
       case 'Digit1':
         selectMode('person');
+        break;
+      case 'KeyF':
+        if (!e.repeat && !mapSystem.isFullMapOpen) {
+          selectMode(controllerManager.activeMode === 'flight' ? 'person' : 'flight');
+        }
         break;
       case 'Digit2':
         selectMode('car');
@@ -1008,7 +1030,22 @@ async function initApp() {
         if (!e.repeat && !mapSystem.isFullMapOpen) audioSystem.honk(controllerManager.getActiveEntity());
         break;
       case 'Space':
-        if (!e.repeat && !mapSystem.isFullMapOpen) ringPedalBell();
+        if (!e.repeat && !mapSystem.isFullMapOpen) {
+          const now = performance.now();
+          if (now - lastSpaceTap < 330) {
+            // Space double-tap: toggle Superhero Flight (take off from Walk / hover-land).
+            lastSpaceTap = 0;
+            if (controllerManager.activeMode === 'person') {
+              selectMode('flight');
+              controllerManager.setFlight(true);
+            } else if (controllerManager.activeMode === 'flight') {
+              controllerManager.setFlight(!controllerManager.entities.flight.flying);
+            }
+          } else {
+            lastSpaceTap = now;
+            ringPedalBell();
+          }
+        }
         break;
       case 'KeyB':
         if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !mapSystem.isFullMapOpen) {
@@ -1218,10 +1255,27 @@ async function initApp() {
     skidMarks.update();
     if (wasmDestruction) wasmDestruction.update();
     cameraSystem.update(dt, elapsed);
+    // Superhero flight speed FX: FOV ramp + radial motion lines, easing back when grounded.
+    {
+      const flightEnt = controllerManager.entities.flight;
+      const flightActive = controllerManager.activeMode === 'flight';
+      const flightFrac = flightActive ? (flightEnt.speedFrac || 0) : 0;
+      const baseFov = cameraSystem.getActivePreset().fov;
+      const targetFov = baseFov + flightFrac * 20;
+      const cam = cameraSystem.camera;
+      if (Math.abs(cam.fov - targetFov) > 0.02) {
+        cam.fov += (targetFov - cam.fov) * Math.min(1, dt * 5);
+        cam.updateProjectionMatrix();
+      }
+      if (elFlightLines) {
+        elFlightLines.style.opacity = flightActive ? String(Math.min(1, Math.max(0, (flightFrac - 0.3) * 1.5))) : '0';
+      }
+    }
     hero.update(dt, elapsed);
     water.update(dt);
     fireplace.update(dt);
-    araPlayer?.update(dt, controllerManager.entities.person?.speed || 0);
+    womanPlayer?.update(dt, elapsed);
+    telekinesis.update(dt, elapsed);
     if (SPIN_TEST) cameraSystem.orbitYawOffset += dt * 0.45; // one 360° sweep in ~14 s
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(

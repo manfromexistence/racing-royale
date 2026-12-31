@@ -419,6 +419,7 @@ class ThirdPersonControllerManager {
 
     this.entities = {
       person: this.createPersonEntity(),
+      flight: this.createFlightEntity(),
       car: this.createCarEntity(),
       cyclist: this.createCyclistEntity(),
       helicopter: this.createHelicopterEntity(),
@@ -542,6 +543,11 @@ class ThirdPersonControllerManager {
     ent.vz = 0;
     if (this.activeMode === 'helicopter') {
       ent.verticalSpeed = 0;
+    }
+    if (this.activeMode === 'flight') {
+      ent._boostFlash = 1.4;
+      ent.flying = true;
+      ent.verticalVel = Math.max(ent.verticalVel || 0, 2.2);
     }
     if (this.destructionSystem && typeof this.destructionSystem.triggerWarpShockwave === 'function') {
       this.destructionSystem.triggerWarpShockwave(ent.position.x, ent.position.y, ent.position.z);
@@ -734,6 +740,14 @@ class ThirdPersonControllerManager {
       ent.vx = ent.vz = ent.angularVel = ent.verticalVel = 0;
       ent.pitchAngle = ent.rollAngle = 0;
       ent.hullPivot.rotation.x = ent.hullPivot.rotation.z = 0;
+    } else if (this.activeMode === 'flight') {
+      ent.position.y = this.getGroundHeight(ent.position.x, ent.position.z, 'person');
+      ent.speed = ent.vx = ent.vz = ent.verticalVel = ent.turnVel = 0;
+      ent.pitch = ent.roll = 0;
+      ent.speedFrac = 0;
+      ent._boostFlash = 0;
+      ent.flying = false;
+      ent.swimming = false;
     }
     ent.mesh.position.copy(ent.position);
     ent.mesh.rotation.y = ent.heading;
@@ -874,6 +888,181 @@ class ThirdPersonControllerManager {
       chaseDistance: 10.0,
       chaseHeight: 3.6
     };
+  }
+
+  // =========================================================================
+  // 1a. SUPERHERO FLIGHT (weighted flight + hover + water swim; woman avatar
+  //     attached by superhero-woman.js)
+  // =========================================================================
+  createFlightEntity() {
+    const root = new THREE.Group();
+    root.name = 'PlayerSuperhero';
+
+    // Soft under-foot contact shadow, identical to the pedestrian's.
+    const shadowGeo = new THREE.PlaneGeometry(0.95, 0.95);
+    shadowGeo.rotateX(-Math.PI * 0.5);
+    const pedShadow = new THREE.Mesh(shadowGeo, createContactShadowMaterial());
+    pedShadow.position.y = 0.02;
+    pedShadow.renderOrder = 998;
+    root.add(pedShadow);
+
+    this.scene.add(root);
+
+    return {
+      type: 'flight',
+      label: 'Superhero',
+      isPlayer: true,
+      damage: 0,
+      integrity: 100,
+      mesh: root,
+      position: new THREE.Vector3(-14.1, ISLAND_BOUNDS.sidewalkHeight, SPAWN_Z + 12),
+      prevX: -14.1,
+      prevZ: SPAWN_Z + 12,
+      heading: 0,
+      speed: 0,
+      vx: 0,
+      vz: 0,
+      verticalVel: 0,
+      flying: false,
+      swimming: false,
+      pitch: 0,
+      roll: 0,
+      turnVel: 0,
+      speedFrac: 0,
+      _boostFlash: 0,
+      cameraTargetOffset: new THREE.Vector3(0, 0.9, 0),
+      chaseDistance: 8.6,
+      chaseHeight: 3.1
+    };
+  }
+
+  // Enter / leave powered flight on the flight entity (Space double-tap or button).
+  setFlight(flying) {
+    const f = this.entities.flight;
+    if (!f) return;
+    if (flying) {
+      f.flying = true;
+      f.swimming = false;
+      const ground = this.getGroundHeight(f.position.x, f.position.z, 'person');
+      if (f.position.y <= ground + 0.25) f.position.y = ground + 0.3;
+      f.verticalVel = Math.max(f.verticalVel || 0, 5.5);
+    } else {
+      f.flying = false;
+      f.verticalVel = Math.min(0, f.verticalVel || 0);
+    }
+  }
+
+  updateFlight(dt, elapsed) {
+    if (dt <= 0) return;
+    const f = this.entities.flight;
+    f.prevX = f.position.x;
+    f.prevZ = f.position.z;
+    const keys = this.keys;
+    const waterY = ISLAND_BOUNDS.waterLevel ?? -2.2;
+    const cap = Math.max(14, this.currentSpeedCap * 0.62); // flight cruise speed
+    f._boostFlash = Math.max(0, (f._boostFlash || 0) - dt * 0.8);
+
+    // --- Water: hitting the Hudson / East River transitions into swimming ---
+    const inWater = this.isPointInWater(f.position.x, f.position.z, 0);
+    if (inWater && f.position.y <= waterY + 0.9) {
+      f.swimming = true;
+      f.flying = false;
+    } else if (!inWater) {
+      f.swimming = false;
+    }
+
+    if (f.swimming) {
+      f.position.y += ((waterY - 0.42) + Math.sin(elapsed * 1.6) * 0.08 - f.position.y) * Math.min(1, dt * 6);
+      f.verticalVel = 0;
+      let target = 0;
+      if (keys.forward) target = 4.2;
+      else if (keys.backward) target = -2.2;
+      f.speed += Math.max(-10 * dt, Math.min(10 * dt, target - f.speed));
+      if (keys.left) f.heading += 2.2 * dt * keys.left;
+      if (keys.right) f.heading -= 2.2 * dt * keys.right;
+      f.position.x += Math.sin(f.heading) * f.speed * dt;
+      f.position.z += Math.cos(f.heading) * f.speed * dt;
+      this.resolveHorizontalCollision(f.position, 0.45, null, f);
+      if (keys.up) {
+        // Leap out of the water back into flight.
+        f.swimming = false;
+        f.flying = true;
+        f.position.y = waterY + 0.35;
+        f.verticalVel = 7.5;
+      }
+      f.pitch += (0 - f.pitch) * Math.min(1, dt * 6);
+      f.roll += (0 - f.roll) * Math.min(1, dt * 6);
+      f.turnVel = 0;
+      f.speedFrac = 0;
+      return;
+    }
+
+    // --- Horizontal thrust & steering (turn rate tracked for banking) ---
+    let targetSpeed = 0;
+    if (keys.forward) targetSpeed = cap;
+    else if (keys.backward) targetSpeed = -Math.min(10, cap * 0.3);
+    const accel = f.flying ? 26 : 30;
+    f.speed += Math.max(-accel * dt, Math.min(accel * dt, targetSpeed - f.speed));
+
+    const turnRate = f.flying ? 2.4 : 3.2;
+    const turnInput = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
+    const targetTurn = turnInput * turnRate;
+    f.turnVel = (f.turnVel || 0) + (targetTurn - (f.turnVel || 0)) * Math.min(1, dt * 8);
+    f.heading += f.turnVel * dt;
+
+    // --- Vertical: powered hover / ascend / descend while flying, jump on ground ---
+    const groundBefore = this.getGroundHeight(f.position.x, f.position.z, 'person');
+    if (f.flying) {
+      let targetVy = -0.4; // gentle hover sink
+      if (keys.up) targetVy = 13;
+      else if (keys.down) targetVy = -11;
+      f.verticalVel += (targetVy - f.verticalVel) * Math.min(1, dt * 4);
+      f.position.y += f.verticalVel * dt;
+    } else {
+      if (keys.up && f.position.y <= groundBefore + 0.05) {
+        f.verticalVel = 8.8;
+      }
+      f.verticalVel = (f.verticalVel || 0) - 21.5 * dt;
+      f.position.y += f.verticalVel * dt;
+      if (f.position.y <= groundBefore) {
+        f.position.y = groundBefore;
+        f.verticalVel = 0;
+      }
+    }
+
+    // --- Horizontal motion with sub-stepped collision ---
+    const steps = Math.min(64, Math.max(4, Math.ceil((Math.abs(f.speed) * dt) / 0.85)));
+    const step = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      f.prevX = f.position.x;
+      f.prevZ = f.position.z;
+      f.position.x += Math.sin(f.heading) * f.speed * step;
+      f.position.z += Math.cos(f.heading) * f.speed * step;
+      this.resolveHorizontalCollision(f.position, 0.45, null, f);
+      if (this.destructionSystem) {
+        this.destructionSystem.checkEntityPropCollisions(f, 'flight', step, true);
+      }
+    }
+
+    // --- Touchdown: smoothly return to Walk on the ground ---
+    const ground = this.getGroundHeight(f.position.x, f.position.z, 'person');
+    if (f.flying && f.position.y <= ground + 0.08 && (f.verticalVel || 0) <= 0.2) {
+      f.position.y = ground;
+      f.flying = false;
+      f.verticalVel = 0;
+    }
+    if (f.position.y > 420) {
+      f.position.y = 420;
+      f.verticalVel = Math.min(0, f.verticalVel || 0);
+    }
+
+    // --- Weighted banking targets from angular velocity & speed ---
+    const speedFrac = Math.min(1, Math.abs(f.speed) / Math.max(12, cap));
+    const targetPitch = f.flying ? (0.12 + speedFrac * 0.85) * (f.speed >= 0 ? 1 : -0.4) : 0;
+    const targetRoll = f.flying ? Math.max(-0.85, Math.min(0.85, -(f.turnVel || 0) * (0.22 + speedFrac * 0.5))) : 0;
+    f.pitch += (targetPitch - f.pitch) * Math.min(1, dt * 5);
+    f.roll += (targetRoll - f.roll) * Math.min(1, dt * 6);
+    f.speedFrac = speedFrac;
   }
 
   // =========================================================================
@@ -1939,7 +2128,7 @@ class ThirdPersonControllerManager {
     const prevX = entity ? (entity.prevX ?? pos.x) : pos.x;
     const prevZ = entity ? (entity.prevZ ?? pos.z) : pos.z;
 
-    if (heli || boat) {
+    if (heli || boat || this.activeMode === 'flight') {
       const m = 18000;
       pos.x = Math.max(ISLAND_BOUNDS.minX - m, Math.min(ISLAND_BOUNDS.maxX + m, pos.x));
       pos.z = Math.max(ISLAND_BOUNDS.minZ - m, Math.min(ISLAND_BOUNDS.maxZ + m, pos.z));
@@ -1947,7 +2136,7 @@ class ThirdPersonControllerManager {
 
     if (boat) {
       this.enforceBoatInWater(entity || { position: pos, heading: 0, speed: 0, vx: 0, vz: 0 }, prevX, prevZ);
-    } else if (!heli) {
+    } else if (!heli && this.activeMode !== 'flight') {
       this.enforceManhattanSeawallForLandEntity(pos, entity, carEntity);
     }
 
@@ -2258,7 +2447,7 @@ class ThirdPersonControllerManager {
     // Final guarantee after building collision relaxation: boats remain in water, land entities remain on Manhattan
     if (boat) {
       this.enforceBoatInWater(entity || { position: pos, heading: 0, speed: 0, vx: 0, vz: 0 }, prevX, prevZ);
-    } else if (!heli) {
+    } else if (!heli && this.activeMode !== 'flight') {
       this.enforceManhattanSeawallForLandEntity(pos, entity, carEntity);
     }
   }
@@ -2274,7 +2463,7 @@ class ThirdPersonControllerManager {
     if (p) {
       const dx = focus ? p.position.x - focus.x : 0;
       const dz = focus ? p.position.z - focus.z : 0;
-      if (this.activeMode === 'person' || dx * dx + dz * dz <= maxDistSq) {
+      if (this.activeMode === 'person' || (this.activeMode !== 'flight' && dx * dx + dz * dz <= maxDistSq)) {
         p._charHidden = false;
         if (p.mesh) p.mesh.visible = true;
         const air = p.position.y - this.getGroundHeight(p.position.x, p.position.z, 'person');
@@ -2289,11 +2478,18 @@ class ThirdPersonControllerManager {
         p.rig.placed = false;
         p.crowd.begin();
         p.crowd.end();
-        if (p.crowd.updates > 2) {
+        if (p.crowd.updates > 2 || p.useAraHuman) {
           if (p.mesh) p.mesh.visible = false;
           p._charHidden = true;
         }
       }
+    }
+
+    // Superhero flight avatar: visible only while the flight mode is active.
+    const fl = this.entities.flight;
+    if (fl && fl.mesh) {
+      const wantVisible = this.activeMode === 'flight';
+      if (fl.mesh.visible !== wantVisible) fl.mesh.visible = wantVisible;
     }
 
     const b = this.entities.cyclist;
@@ -2345,6 +2541,8 @@ class ThirdPersonControllerManager {
 
     if (this.activeMode === 'person') {
       if (!this.hero?.move(dt, elapsed)) this.updatePerson(dt, elapsed);
+    } else if (this.activeMode === 'flight') {
+      this.updateFlight(dt, elapsed);
     } else {
       // Keep the sidewalk pedestrian walking naturally when not actively controlled
       const p = this.entities.person;

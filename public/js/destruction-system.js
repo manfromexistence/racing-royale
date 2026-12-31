@@ -11,6 +11,7 @@ const MAX_GLASS_SHARDS = 256;
 const MAX_SPARKS = 192;
 const MAX_LEAVES = 256;
 const MAX_CRATERS = 64;
+const MAX_BREACH_ROOMS = 10;
 const MAX_SMOKE_PLUMES = 160;
 const MAX_FIRE_PLUMES = 80;
 
@@ -3186,6 +3187,117 @@ export class DestructionSystem {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Dynamic Wall-Breach Interior Rooms
+  // Stamps a recessed 3D interior room (floor, ceiling, back/side walls, warm
+  // interior light panel, furniture silhouettes) at the exact impact point so a
+  // breached facade never looks hollow or solid-blocked. Rooms are pooled
+  // (MAX_BREACH_ROOMS, oldest recycled) and debris reuses the existing pooled
+  // burst / spark / plume emitters, so the per-breach cost stays flat at 60 FPS.
+  // ---------------------------------------------------------------------------
+  breachWallInterior(x, y, z, nx, nz, opts = {}) {
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return null;
+    let nLen = Math.hypot(nx, nz);
+    if (nLen < 0.001) { nx = 0; nz = 1; } else { nx /= nLen; nz /= nLen; }
+    const col = opts.collider || this._findBuildingColliderNear(x, z, y) || null;
+
+    // Shared materials, created once for every room.
+    if (!this._breachMats) {
+      this._breachMats = {
+        floor: new THREE.MeshStandardNodeMaterial({ color: 0x4a3d30, roughness: 0.78, metalness: 0.05 }),
+        wall: new THREE.MeshStandardNodeMaterial({ color: 0xd9cfbf, roughness: 0.88, metalness: 0.02 }),
+        ceiling: new THREE.MeshStandardNodeMaterial({ color: 0xbfb6a6, roughness: 0.9, metalness: 0.02 }),
+        frame: new THREE.MeshStandardNodeMaterial({ color: 0x5b4634, roughness: 0.8, metalness: 0.06 }),
+        furniture: new THREE.MeshStandardNodeMaterial({ color: 0x2f2a26, roughness: 0.72, metalness: 0.08 }),
+        glow: new THREE.MeshBasicNodeMaterial({ color: 0xffd9a0 })
+      };
+    }
+    const mats = this._breachMats;
+    this._breachRooms = this._breachRooms || [];
+    this._breachRoomCursor = this._breachRoomCursor || 0;
+
+    const ROOM_W = 6.4, ROOM_D = 5.0, ROOM_H = 3.3;
+    const room = new THREE.Group();
+    room.name = 'BreachInteriorRoom';
+    room.userData.breachRoom = true;
+
+    // Local frame: +Z points OUT along the impact normal, so the room box sits
+    // recessed into the building behind the facade plane (local -Z).
+    const addBox = (w, h, d, px, py, pz, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(px, py, pz);
+      m.castShadow = false;
+      m.receiveShadow = true;
+      room.add(m);
+      return m;
+    };
+    const w = ROOM_W, d = ROOM_D, h = ROOM_H, t = 0.18;
+    // Shell: floor, ceiling, back wall, side walls.
+    addBox(w, t, d, 0, -t / 2, -d / 2, mats.floor);
+    addBox(w, t, d, 0, h, -d / 2, mats.ceiling);
+    addBox(w, h, t, 0, h / 2, -d, mats.wall);
+    addBox(t, h, d, -w / 2, h / 2, -d / 2, mats.wall);
+    addBox(t, h, d, w / 2, h / 2, -d / 2, mats.wall);
+    // Warm interior light: ceiling panel + hanging lamp shade.
+    addBox(w * 0.55, 0.06, 0.5, 0, h - 0.08, -d * 0.55, mats.glow);
+    addBox(0.35, 0.35, 0.35, -w * 0.28, h - 0.55, -d * 0.55, mats.glow);
+    // Furniture silhouettes: desk, chair, bookshelf against the back wall.
+    addBox(1.9, 0.78, 0.85, w * 0.18, 0.39, -d * 0.72, mats.furniture);
+    addBox(0.55, 1.0, 0.55, w * 0.18, 0.5, -d * 0.45, mats.furniture);
+    addBox(1.25, 2.05, 0.4, -w * 0.3, 1.02, -d * 0.86, mats.furniture);
+    // Broken facade lintel + jambs framing the breach opening.
+    addBox(w, 0.5, 0.35, 0, h - 0.25, 0.1, mats.frame);
+    addBox(0.55, h, 0.35, -w / 2 + 0.28, h / 2, 0.1, mats.frame);
+    addBox(0.55, h, 0.35, w / 2 - 0.28, h / 2, 0.1, mats.frame);
+
+    // Place at the impact point, floor clamped above street level.
+    const baseY = Math.max(0.25, y - 1.55);
+    room.position.set(x, baseY, z);
+    room.rotation.y = Math.atan2(nx, nz);
+    this.group.add(room);
+    room.updateMatrixWorld(true);
+
+    // Pool: recycle the oldest room once the budget is full.
+    if (this._breachRooms.length < MAX_BREACH_ROOMS) {
+      this._breachRooms.push(room);
+    } else {
+      const idx = this._breachRoomCursor % MAX_BREACH_ROOMS;
+      const old = this._breachRooms[idx];
+      if (old) {
+        this.group.remove(old);
+        old.traverse?.((o) => o.geometry?.dispose?.());
+      }
+      this._breachRooms[idx] = room;
+      this._breachRoomCursor = (idx + 1) % MAX_BREACH_ROOMS;
+    }
+
+    // Pooled brick + glass debris outward from the breach, plus a dust plume.
+    const speed = Math.max(8, opts.speed || 14);
+    this.spawnDebrisBurst(x, Math.max(0.6, y), z, nx, nz, speed, {
+      count: 14,
+      matA: this.mats.brick,
+      matB: this.mats.glassShard || this.mats.brick,
+      scaleMin: 0.14,
+      scaleMax: 0.36
+    });
+    this._spawnSparkStreaks(x + nx * 0.2, Math.max(0.5, y), z + nz * 0.2, nx, nz, speed, 12);
+    for (let i = 0; i < 3; i++) {
+      this._spawnVolumetricPlume(
+        x + nx * 0.4,
+        Math.max(0.5, y) + i * 0.35,
+        z + nz * 0.4,
+        'dust',
+        0.9,
+        1.4,
+        nx * 1.6,
+        nz * 1.6
+      );
+    }
+    this.stats.buildingsDamaged = (this.stats.buildingsDamaged || 0) + 1;
+    if (this.cameraSystem?.addTrauma) this.cameraSystem.addTrauma(0.22);
+    return room;
+  }
+
   /**
    * WASM building impact router. Buildings are solid and unbreakable: only
    * material-matched pooled FX, audio and camera trauma are triggered here.
@@ -3624,6 +3736,11 @@ export class DestructionSystem {
     const fnx = nLen > 0.001 ? nx / nLen : 0;
     const fnz = nLen > 0.001 ? nz / nLen : 1;
     this._spawnBuildingImpactFX(col, x, y, z, fnx, fnz, impact, isPlayer);
+    // High-speed superhero flight impacts (and thrown cars) carve a recessed
+    // interior room at the exact breach point so the facade never looks hollow.
+    if (impact >= 8 && (mode === 'flight' || entity?._tkThrown)) {
+      this.breachWallInterior(x, y, z, fnx, fnz, { speed: impact, collider: col });
+    }
   }
 
   onVehicleCollision(entityA, modeA, entityB, modeB, x, y, z, nx, nz, speed, isPlayerInvolved = false) {

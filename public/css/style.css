@@ -1873,3 +1873,69 @@ body.hud-minimized .city-switcher { opacity: 0; pointer-events: none; }
   .city-drive-side { display: none; }
   .city-switcher-panel { width: min(330px, calc(100vw - 2 * var(--edge))); }
 }
+
+/* ==========================================================================
+   Superhero Flight FX + Telekinesis UI
+   ========================================================================== */
+#flight-lines {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+  transition: opacity 0.18s linear;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(255,255,255,0) 0deg 4.2deg,
+      rgba(255,255,255,0.16) 4.6deg 4.9deg,
+      rgba(255,255,255,0) 5.2deg 9deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 0 34%, #000 78%);
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 0 34%, #000 78%);
+  animation: flight-lines-pulse 0.9s linear infinite;
+}
+@keyframes flight-lines-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+#tk-reticle {
+  position: fixed; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  z-index: 6; pointer-events: none; opacity: 0.55; transition: opacity 0.15s, transform 0.15s;
+}
+#tk-reticle::before, #tk-reticle::after {
+  content: ''; position: absolute; background: rgba(255,255,255,0.85);
+  box-shadow: 0 0 6px rgba(0,0,0,0.55);
+}
+#tk-reticle::before { left: 12px; top: 0; width: 2px; height: 26px; }
+#tk-reticle::after { top: 12px; left: 0; height: 2px; width: 26px; }
+#tk-reticle span {
+  position: absolute; inset: 7px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.9);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+#tk-reticle.locked { opacity: 1; transform: scale(1.12); }
+#tk-reticle.locked span {
+  border-color: #7df9ff;
+  box-shadow: 0 0 12px rgba(125, 249, 255, 0.85), inset 0 0 6px rgba(125, 249, 255, 0.6);
+}
+body[data-mode='car'] #tk-reticle, body[data-mode='cyclist'] #tk-reticle,
+body[data-mode='helicopter'] #tk-reticle, body[data-mode='boat'] #tk-reticle { opacity: 0.18; }
+
+.tk-panel {
+  position: fixed; top: 96px; left: var(--edge, 16px); z-index: 7;
+  width: 262px; padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 12px;
+  color: var(--text); font-family: 'Rajdhani', system-ui, sans-serif;
+}
+.tk-title { font-size: 11px; letter-spacing: 0.18em; color: #7df9ff; font-weight: 700; }
+.tk-status { font-size: 12.5px; line-height: 1.3; color: var(--text); }
+.tk-hand-state { font-size: 11px; color: var(--text-2); line-height: 1.25; }
+.tk-row { display: flex; gap: 5px; flex-wrap: wrap; }
+.tk-btn {
+  flex: 1 1 auto; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  color: var(--text); background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border);
+  border-radius: 7px; font-family: inherit;
+}
+.tk-btn:hover { background: rgba(255,255,255,0.14); }
+.tk-btn.active { background: rgba(125, 249, 255, 0.2); border-color: rgba(125, 249, 255, 0.55); color: #bffcff; }
+.tk-hand-modes .tk-btn { flex: 1 1 30%; }
+body.hud-minimized .tk-panel { display: none; }
+@media (max-width: 760px) {
+  .tk-panel { top: auto; bottom: 150px; width: 210px; }
+}
