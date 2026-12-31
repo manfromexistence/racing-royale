@@ -7,7 +7,7 @@ let registryPromise = null;
 
 export function getCurrentCityId() {
   const requested = new URLSearchParams(location.search).get('city');
-  return requested && /^[a-z0-9-]+$/.test(requested) ? requested : 'dhaka';
+  return requested && /^[a-z0-9-]+$/.test(requested) ? requested : 'nyc';
 }
 
 export function loadCityRegistry() {
