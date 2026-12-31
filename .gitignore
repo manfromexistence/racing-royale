@@ -13,4 +13,5 @@ dev-mcp/artifacts/
 dev-mcp/dev-errors.log
 vendor-src/*/dist/
 src-tauri/target/
+wasm-physics/target/
 public/city-apps/

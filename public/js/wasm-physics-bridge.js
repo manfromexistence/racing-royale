@@ -81,6 +81,12 @@ export class WasmPhysicsBridge {
     this.world.set_wrecked(!!wrecked);
   }
 
+  setAxles(profile) {
+    if (this.axles === profile?.id) return;
+    this.world.set_axles(profile?.wheelbase ?? 2.76, profile?.track ?? 1.56, profile?.wheelCount ?? 4);
+    this.axles = profile?.id;
+  }
+
   setSpeedCap(capMs, accel, brake) {
     this.world.set_speed_cap(capMs, accel, brake);
   }

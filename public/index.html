@@ -93,8 +93,8 @@
   <link rel="modulepreload" href="./js/audio-sources.js" />
   <link rel="modulepreload" href="./js/audio-acoustics.js" />
   <link rel="modulepreload" href="./js/audio-system.js" />
-  <link rel="modulepreload" href="./js/bootstrap.js?v=20261229-world-edition-2" />
-  <script type="module" src="./js/bootstrap.js?v=20261229-world-edition-2"></script>
+  <link rel="modulepreload" href="./js/bootstrap.js?v=nyc-fleet-1" />
+  <script type="module" src="./js/bootstrap.js?v=nyc-fleet-1"></script>
   <!-- Inter (UI) & Overpass (street-name signs: modelled on Highway Gothic, the US road sign typeface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -162,28 +162,6 @@
     </div>
   </header>
 
-  <!-- Country & City Switcher: featured top 3 + all 34 countries -->
-  <div id="city-switcher" class="city-switcher" role="group" aria-label="Country and City Switcher">
-    <div class="panel city-switcher-bar">
-      <button id="city-switcher-btn" class="city-switcher-btn" type="button" aria-expanded="false" aria-controls="city-switcher-panel" title="Choose country and city">
-        <span id="city-switcher-flag" class="city-switcher-flag">🇧🇩</span>
-        <span id="city-switcher-current">Dhaka, Bangladesh</span>
-        <span class="city-switcher-chev" aria-hidden="true">▼</span>
-      </button>
-      <span id="city-drive-side" class="city-drive-side">Dhaka · Left-hand traffic</span>
-    </div>
-    <div id="city-switcher-panel" class="city-switcher-panel" role="menu" aria-label="Choose a city">
-      <div class="city-switcher-head">
-        <span>Countries &amp; Cities</span>
-        <span id="city-switcher-count" class="city-switcher-count"></span>
-      </div>
-      <input id="city-switcher-search" class="city-switcher-search" type="search" placeholder="Search 34 countries · 60 cities…" aria-label="Search countries and cities" autocomplete="off" spellcheck="false" />
-      <div id="city-switcher-list" class="city-switcher-list"></div>
-    </div>
-    <select id="city-select" class="city-select" aria-label="Select city" disabled>
-      <option value="dhaka">🇧🇩 Dhaka — Bangladesh</option>
-    </select>
-  </div>
 
   <!-- Top-Right Toolbar: Time of Day, Teleport, Map & Clean View -->
   <div class="hud hud-top-right">
@@ -260,8 +238,8 @@
       <button id="mode-helicopter" class="mode-btn" data-mode="helicopter" type="button" title="Plane / Helicopter [4]">
         <svg class="icon" aria-hidden="true"><use href="#i-heli"/></svg><span class="mode-label">Plane / Fly</span><kbd>4</kbd>
       </button>
-      <button id="mode-boat" class="mode-btn" data-mode="boat" type="button" title="NYC Harbor Speedboat / Swim in Water [B]">
-        <svg class="icon" aria-hidden="true"><use href="#i-boat"/></svg><span class="mode-label">Boat</span><kbd>B</kbd>
+      <button id="mode-boat" class="mode-btn" data-mode="boat" type="button" title="NYC Harbor Speedboat / Swim in Water [5 / B]">
+        <svg class="icon" aria-hidden="true"><use href="#i-boat"/></svg><span class="mode-label">Boat</span><kbd>5</kbd>
       </button>
     </nav>
     <div id="vehicle-switcher" class="panel vehicle-switcher" role="group" aria-label="Dhaka playable vehicles" hidden>

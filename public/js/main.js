@@ -12,6 +12,7 @@ import { buildStreetDetails } from './street-details.js';
 import { createTrafficSystem, createHighwayTraffic } from './traffic.js';
 import { buildRoadPaint } from './road-paint.js';
 import { ThirdPersonControllerManager, SPEED_PRESETS } from './controllers.js';
+import { installFleet } from './vehicle-fleet.js';
 import { TouchControls } from './touch-controls.js';
 import { GamepadControls } from './gamepad-controls.js';
 import { CameraSystem, CAMERA_PRESETS } from './cameras.js';
@@ -573,6 +574,7 @@ async function initApp() {
   touchControls.onAvailabilityChange = placeModeIndicator;
 
   const elFps = document.getElementById('hud-fps');
+  const fleet = installFleet(controllerManager, dhakaRuntime);
   const elMode = document.getElementById('hud-active-mode');
   const elCamera = document.getElementById('hud-active-camera');
   const elSpeed = document.getElementById('hud-speed');
@@ -650,8 +652,13 @@ async function initApp() {
       controllerManager.stepSpeedPreset(1);
     });
   }
+  function ringPedalBell() {
+    const entity=controllerManager.getActiveEntity();
+    if (entity.fleet?.sound==='pedal') audioSystem.honk(entity);
+  }
   if (btnSpeedBoost) {
     btnSpeedBoost.addEventListener('click', () => {
+      ringPedalBell();
       controllerManager.boostActiveEntity();
     });
   }
@@ -680,7 +687,7 @@ async function initApp() {
   // Keyboard guide for each mode: [keys, action]
   const controlHints = {
     person: [[['W', 'S'], 'Walk / Run'], [['A', 'D'], 'Turn'], [['Space'], 'Jump'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair']],
-    car: [[['W', 'S'], 'Drive / Reverse'], [['A', 'D'], 'Steer'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair'], [['Drag'], 'Orbit']],
+    car: [[['W', 'S'], 'Drive / Reverse'], [['G'], 'Horn'], [['A', 'D'], 'Steer'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair'], [['Drag'], 'Orbit']],
     cyclist: [[['W', 'S'], 'Pedal / Brake'], [['A', 'D'], 'Lean & Turn'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat'], [['R'], 'Repair']],
     helicopter: [[['W', 'S'], 'Pitch / Fly'], [['A', 'D'], 'Yaw'], [['Space', 'E'], 'Ascend'], [['Q', 'C'], 'Descend'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['B'], 'Boat']],
     boat: [[['W', 'S'], 'Throttle / Reverse'], [['A', 'D'], 'Rudder Steer'], [['Space'], 'Wave Jump'], [['[', ']'], 'Speed Limit'], [['Shift'], 'Boost'], [['R'], 'Repair'], [['Drag'], 'Orbit']]
@@ -945,6 +952,7 @@ async function initApp() {
         selectMode('helicopter');
         break;
       case 'Digit5':
+        if (!e.repeat) selectMode('boat');
         selectCamera('chase', true);
         break;
       case 'Digit6':
@@ -971,6 +979,12 @@ async function initApp() {
       case 'KeyN':
         if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) audioSystem.setEnabled(!audioSystem.enabled);
         break;
+      case 'KeyG':
+        if (!e.repeat && !mapSystem.isFullMapOpen) audioSystem.honk(controllerManager.getActiveEntity());
+        break;
+      case 'Space':
+        if (!e.repeat && !mapSystem.isFullMapOpen) ringPedalBell();
+        break;
       case 'KeyB':
         if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !mapSystem.isFullMapOpen) {
           if (controllerManager.activeMode !== 'boat') {
@@ -994,6 +1008,7 @@ async function initApp() {
       case 'ShiftLeft':
       case 'ShiftRight':
         if (!e.repeat && !mapSystem.isFullMapOpen) {
+          ringPedalBell();
           controllerManager.boostActiveEntity();
         }
         break;
@@ -1177,6 +1192,7 @@ async function initApp() {
     );
     highwayTraffic.update(dt, cameraSystem.camera, controllerManager.getActiveEntity(), controllerManager.activeMode);
     dhakaRuntime?.update(dt);
+    fleet.update(dt);
     destructionSystem.update(dt, cameraSystem.camera);
     const activeEntForWreck = controllerManager.getActiveEntity();
     if (activeEntForWreck && activeEntForWreck.isWrecked) {

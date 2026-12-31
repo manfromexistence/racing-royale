@@ -210,6 +210,13 @@ impl PhysicsWorld {
         self.vehicle.handbrake = handbrake.clamp(0.0, 1.0);
     }
 
+    // Keep four tire force channels. A single wheel uses two coincident half-load contacts.
+    pub fn set_axles(&mut self, wheelbase: f32, track: f32, count: u32) {
+        self.vehicle.wheelbase = wheelbase.clamp(0.8, 8.0);
+        self.vehicle.track = if count == 2 { 0.0 } else { track.clamp(0.4, 4.0) };
+        self.vehicle.front_track = if count < 4 { 0.0 } else { self.vehicle.track };
+    }
+
     pub fn set_wrecked(&mut self, wrecked: bool) {
         self.vehicle.is_wrecked = wrecked;
     }

@@ -1,3 +1,4 @@
+import { marine } from './fleet-profiles.js';
 import * as THREE from 'three/webgpu';
 import {
   Fn,
@@ -310,7 +311,11 @@ function buildBoatBodyGeometry() {
   const swimPlatform = new THREE.BoxGeometry(2.56, 0.10, 0.55);
   swimPlatform.translate(0, 0.28, -3.95);
 
-  return paintParts([
+  // Measure the wetted body before merging the radar, seats and outboards.
+  lowerHull.computeBoundingBox();
+  upperHull.computeBoundingBox();
+  const hullBounds=lowerHull.boundingBox.clone().union(upperHull.boundingBox);
+  const body=paintParts([
     { geo: lowerHull,     col: C.hullBottom },
     { geo: upperHull,     col: C.hullNavy },
     { geo: sheerStripe,   col: C.accentCyan },
@@ -327,6 +332,8 @@ function buildBoatBodyGeometry() {
     ...archParts,
     ...engineParts
   ]);
+  body.userData.hullBounds=hullBounds;
+  return body;
 }
 
 function buildBoatPropellerGeometry() {
@@ -840,6 +847,9 @@ function createBoatSplashSystem(scene) {
       if (dt <= 0) return;
 
       const spd = Math.abs(boat.speed || 0);
+      const profile = marine[boat.fleet?.id] ?? marine.speedboat;
+      const lengthRatio = (boat.fleet?.halfL ?? 4.25)/4.25;
+      const widthRatio = (boat.fleet?.halfW ?? 1.48)/1.48;
       const sinH = Math.sin(boat.heading || 0);
       const cosH = Math.cos(boat.heading || 0);
       // Local +X axis in world coordinates (Port / Left side when viewing boat from behind)
@@ -885,7 +895,7 @@ function createBoatSplashSystem(scene) {
       // Continuous symmetric Port (left) & Starboard (right) bow chine spray & stern prop wash while moving on water
       if (inWater && !isAirborne && spd > 0.65) {
         const intensity = Math.min(2.4, 0.35 + spd / 15.0);
-        const ticksPerSec = 48.0 * intensity;
+        const ticksPerSec = 48.0 * intensity * profile.wake;
         spawnAccum += ticksPerSec * dt;
 
         while (spawnAccum >= 1.0) {
@@ -899,9 +909,9 @@ function createBoatSplashSystem(scene) {
 
           for (const side of [-1, 1]) {
             const zJitter = (Math.random() - 0.5) * 0.24;
-            const zLocal = zBase + zJitter;
-            const wx = boat.position.x + sinH * zLocal + latX * (side * chineHalfW);
-            const wz = boat.position.z + cosH * zLocal + latZ * (side * chineHalfW);
+            const zLocal = (zBase + zJitter)*lengthRatio;
+            const wx = boat.position.x + sinH * zLocal + latX * (side * chineHalfW * widthRatio);
+            const wz = boat.position.z + cosH * zLocal + latZ * (side * chineHalfW * widthRatio);
 
             // Subtle, balanced turn modulation so neither side ever disappears or explodes disproportionately
             const turnMod = 1.0 + Math.max(-0.2, Math.min(0.35, -side * steerInput * 0.28));
@@ -927,10 +937,10 @@ function createBoatSplashSystem(scene) {
 
           // 2) Twin Outboard Propeller Rooster-Tail Spray at Stern (zLocal = -4.25)
           for (const propSign of [-1, 1]) {
-            if (Math.random() < 0.55) {
+            if (profile !== marine.boat && Math.random() < 0.55) {
               const propSide = propSign * (0.50 + (Math.random() - 0.5) * 0.18);
-              const sternX = boat.position.x - sinH * 4.25 + latX * propSide;
-              const sternZ = boat.position.z - cosH * 4.25 + latZ * propSide;
+              const sternX = boat.position.x - sinH * 4.25 * lengthRatio + latX * propSide;
+              const sternZ = boat.position.z - cosH * 4.25 * lengthRatio + latZ * propSide;
               const jetBack = -Math.sign(boat.speed || 1) * (2.6 + Math.min(11.0, spd * 0.32) + Math.random() * 2.4);
               const steerDeflect = steerInput * Math.min(4.2, spd * 0.18);
               const rVx = sinH * (boat.speed * 0.25 + jetBack) + latX * (steerDeflect + (Math.random() - 0.5) * 1.4);
@@ -952,16 +962,16 @@ function createBoatSplashSystem(scene) {
         }
 
         // World-space expanding water-surface foam rings trailing symmetrically along Port & Starboard chines + stern
-        const foamPerSec = 24.0 * Math.min(2.2, 0.45 + spd / 15.0);
+        const foamPerSec = 24.0 * profile.wake * Math.min(2.2, 0.45 + spd / 15.0);
         foamAccum += foamPerSec * dt;
         while (foamAccum >= 1.0) {
           foamAccum -= 1.0;
           // Stern prop-wash foam patch
           const sternJitter = (Math.random() - 0.5) * 1.05;
           spawnFoamRing(
-            boat.position.x - sinH * 4.1 + latX * sternJitter,
+            boat.position.x - sinH * 4.1 * lengthRatio + latX * sternJitter,
             waterY + 0.035,
-            boat.position.z - cosH * 4.1 + latZ * sternJitter,
+            boat.position.z - cosH * 4.1 * lengthRatio + latZ * sternJitter,
             latX * sternJitter * 0.55,
             latZ * sternJitter * 0.55,
             1.2 + Math.random() * 0.45,
@@ -970,8 +980,8 @@ function createBoatSplashSystem(scene) {
           );
 
           // Symmetric Port (left, +1) & Starboard (right, -1) bow/mid-chine foam patches on water surface
-          const chineZ = 1.6 - Math.random() * 3.2;
-          const chineW = 0.55 + (1.8 - chineZ) * 0.26;
+          const chineZ = (1.6 - Math.random() * 3.2)*lengthRatio;
+          const chineW = (0.55 + (1.8 - chineZ) * 0.26)*widthRatio;
           for (const side of [-1, 1]) {
             spawnFoamRing(
               boat.position.x + sinH * chineZ + latX * (side * chineW),

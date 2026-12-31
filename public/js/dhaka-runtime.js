@@ -140,7 +140,7 @@ export async function initDhakaRuntime({ scene, controllerManager, trafficSystem
 
   function update(dt) {
     const labelEl = document.getElementById('hud-active-mode');
-    if (labelEl && labelEl.textContent !== VEHICLE_NAMES[active]) labelEl.textContent = VEHICLE_NAMES[active];
+    if (controllerManager.activeMode === 'car' && !carEntity.fleet && labelEl && labelEl.textContent !== VEHICLE_NAMES[active]) labelEl.textContent = VEHICLE_NAMES[active];
     const p = controllerManager.getActiveEntity()?.position || carEntity.position;
     for (const v of fleet) {
       if (!v.edge) { placeFleet(v, p.x, p.z, false); continue; }

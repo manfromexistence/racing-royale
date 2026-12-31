@@ -67,6 +67,9 @@ enum AutoShift {
 }
 
 pub struct Vehicle {
+    pub wheelbase: f32,
+    pub track: f32,
+    pub front_track: f32,
     // Pose / motion
     pub x: f32,
     pub z: f32,
@@ -109,6 +112,9 @@ pub struct Vehicle {
 impl Vehicle {
     pub fn new() -> Self {
         Self {
+            wheelbase: WHEELBASE,
+            track: TRACK,
+            front_track: TRACK,
             x: 0.0,
             z: 0.0,
             heading: 0.0,
@@ -216,10 +222,10 @@ impl Vehicle {
         let mut wheel_steer = [0.0f32; NUM_WHEELS];
         let tan_d = self.steer_angle.tan();
         if tan_d.abs() > 1e-4 {
-            let turn_radius = WHEELBASE / tan_d;
-            let half_track = TRACK * 0.5;
-            let inner = WHEELBASE / (turn_radius - half_track * self.steer_angle.signum());
-            let outer = WHEELBASE / (turn_radius + half_track * self.steer_angle.signum());
+            let turn_radius = self.wheelbase / tan_d;
+            let half_track = self.front_track * 0.5;
+            let inner = self.wheelbase / (turn_radius - half_track * self.steer_angle.signum());
+            let outer = self.wheelbase / (turn_radius + half_track * self.steer_angle.signum());
             let dl = inner.atan();
             let dr = outer.atan();
             // Left wheel is index 0 (front-left), right wheel index 1 (front-right)
@@ -304,8 +310,8 @@ impl Vehicle {
         // ---- Wheel loads: static + longitudinal/lateral weight transfer + downforce ----
         let fz_static_f = MASS * GRAVITY * CG_REAR / WHEELBASE;
         let fz_static_r = MASS * GRAVITY * CG_FRONT / WHEELBASE;
-        let long_transfer = (MASS * self.long_accel * CG_H / WHEELBASE).clamp(-fz_static_f * 0.45, fz_static_r * 0.45);
-        let lat_transfer = (MASS * self.lat_accel * CG_H / TRACK * 0.5).clamp(-3000.0, 3000.0);
+        let long_transfer = (MASS * self.long_accel * CG_H / self.wheelbase).clamp(-fz_static_f * 0.45, fz_static_r * 0.45);
+        let lat_transfer = if self.track == 0.0 { 0.0 } else { (MASS * self.lat_accel * CG_H / self.track.max(1.0) * 0.5).clamp(-3000.0, 3000.0) };
         let downforce = (0.0012 * speed * speed).min(4000.0) * 0.5; // per axle
         let fz_front = (fz_static_f - long_transfer + downforce).max(120.0);
         let fz_rear = (fz_static_r + long_transfer + downforce).max(120.0);
@@ -317,8 +323,10 @@ impl Vehicle {
         let wheel_fz = [fz_fl, fz_fr, fz_rl, fz_rr];
 
         // ---- Per-wheel tire forces ----
-        let wheel_x = [CG_FRONT, CG_FRONT, -CG_REAR, -CG_REAR];
-        let wheel_y = [TRACK * 0.5, -TRACK * 0.5, TRACK * 0.5, -TRACK * 0.5];
+        let front = CG_FRONT * self.wheelbase / WHEELBASE;
+        let rear = CG_REAR * self.wheelbase / WHEELBASE;
+        let wheel_x = [front, front, -rear, -rear];
+        let wheel_y = [self.front_track * 0.5, -self.front_track * 0.5, self.track * 0.5, -self.track * 0.5];
 
         let forward_brake = input_throttle < -0.05 && self.v_long > 0.8;
         let reverse_drive = self.gear_index == 0 && input_throttle < 0.0 && !shifting;

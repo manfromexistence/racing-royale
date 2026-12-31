@@ -79,13 +79,13 @@ export class SkidMarks {
     this.tracks[1].has = false;
   }
 
-  _addSegment(x1, y1, z1, x2, y2, z2, intensity) {
+  _addSegment(x1, y1, z1, x2, y2, z2, intensity, tread = MARK_WIDTH) {
     const dx = x2 - x1;
     const dz = z2 - z1;
     const length = Math.hypot(dx, dz);
     if (length < 1e-4) return;
     const angle = Math.atan2(dx, dz);
-    const width = MARK_WIDTH * (0.62 + 0.55 * intensity);
+    const width = tread * (0.62 + 0.55 * intensity);
     this._position.set((x1 + x2) * 0.5, (y1 + y2) * 0.5, (z1 + z2) * 0.5);
     this._quaternion.setFromEuler(this._euler.set(0, angle, 0));
     this._scale.set(width, 1, length * 1.06);
@@ -139,8 +139,10 @@ export class SkidMarks {
     const fallbackAngle = Math.atan2(fallbackSideways, Math.max(1.0, fallbackForward));
     const handbrakeFade = handbrake ? smooth01((speed - MIN_SPEED) / HANDBRAKE_SPEED_SPAN) : 0;
 
+    const profile=car.fleet;
+    if (this.profile !== profile) { this._clearTracks(); this.profile=profile; }
     let anySlip = false;
-    for (let k = 0; k < 2; k++) {
+    for (let k = 0; k < (profile?.wheelCount===2?1:2); k++) {
       const wheel = car.wheels?.[2 + k];
       const track = this.tracks[k];
       if (!wheel || !wheel.steerPivot) {
@@ -164,8 +166,8 @@ export class SkidMarks {
       }
       anySlip = true;
 
-      const lx = wheel.steerPivot.position.x;
-      const lz = wheel.steerPivot.position.z;
+      const lx = profile ? (k===0?-1:1)*profile.track*.5 : wheel.steerPivot.position.x;
+      const lz = profile ? -profile.wheelbase*.5 : wheel.steerPivot.position.z;
       const wx = car.position.x + lx * cosH + lz * sinH;
       const wz = car.position.z - lx * sinH + lz * cosH;
       const ground = typeof cm.getGroundHeight === 'function' ? cm.getGroundHeight(wx, wz, 'car') : 0;
@@ -181,7 +183,12 @@ export class SkidMarks {
         continue;
       }
       if (dist < MIN_STEP) continue;
-      this._addSegment(track.x, track.y, track.z, wx, wy, wz, intensity);
+      if (profile?.kind==='heavy_truck') {
+        for (let side=-1;side<=1;side+=2) {
+          const d=side*profile.tread*.27;
+          this._addSegment(track.x+d*cosH,track.y,track.z-d*sinH,wx+d*cosH,wy,wz-d*sinH,intensity,profile.tread*.43);
+        }
+      } else this._addSegment(track.x,track.y,track.z,wx,wy,wz,intensity,profile?.tread);
       track.x = wx; track.y = wy; track.z = wz;
     }
     if (!anySlip) this._clearTracks();

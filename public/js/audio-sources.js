@@ -178,6 +178,7 @@ class CityAudioSources {
         this.person(entity, x, y, z, entity.rig.speed, grounded, entity.rig, true, player);
       } else {
         // Inactive bicycles stop updating and are silent, even if their stored speed is left over from riding.
+        if (entity.type==='boat' || (player && entity.fleet)) continue;
         if (!player && entity.type === 'cyclist') continue;
         const kind = (entity.type === 'car' || entity.type === 'boat') ? 'sedan' : entity.type;
         const helicopter = kind === 'helicopter';

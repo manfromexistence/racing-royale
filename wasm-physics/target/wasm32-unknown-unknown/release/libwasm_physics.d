@@ -1,1 +1,0 @@
-G:\Dx\multiverse\app\wasm-physics\target\wasm32-unknown-unknown\release\libwasm_physics.rlib: G:\Dx\multiverse\app\wasm-physics\src\destruction.rs G:\Dx\multiverse\app\wasm-physics\src\lib.rs G:\Dx\multiverse\app\wasm-physics\src\spatial.rs G:\Dx\multiverse\app\wasm-physics\src\vehicle.rs

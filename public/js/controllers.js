@@ -1,3 +1,4 @@
+import { marine } from './fleet-profiles.js';
 import * as THREE from 'three/webgpu';
 import {
   ISLAND_BOUNDS,
@@ -232,17 +233,17 @@ function driveSpeed(speed, throttle, dt, drive) {
 // Walking surface for the player's pedestrian (its rig samples it around its feet)
 const personGround = (controllers, x, z) => controllers.getGroundHeight(x, z, 'person');
 
-function collisionBody(mode, radius, heading, margin = 0) {
+function collisionBody(mode, radius, heading, margin = 0, fleet = null) {
   const car = mode === 'car' || mode === 'boat';
   const sin = Math.sin(heading), cos = Math.cos(heading);
-  const hx = (mode === 'boat' ? 1.48 : 0.86) + margin;
-  const hz = (mode === 'boat' ? 4.25 : 2.18) + margin;
+  const hx = (fleet?.halfW ?? (mode === 'boat' ? 1.48 : 0.86)) + margin;
+  const hz = (fleet?.halfL ?? (mode === 'boat' ? 4.25 : 2.18)) + margin;
   return {
     car, sin, cos, hx, hz, radius: radius + margin,
     extX: car ? Math.abs(cos) * hx + Math.abs(sin) * hz : radius + margin,
     extZ: car ? Math.abs(sin) * hx + Math.abs(cos) * hz : radius + margin,
     bottom: mode === 'helicopter' ? -0.25 : 0,
-    top: mode === 'helicopter' ? 3.2 : mode === 'boat' ? 2.4 : car ? 1.8 : 1.9
+    top: fleet?.height ?? (mode === 'helicopter' ? 3.2 : mode === 'boat' ? 2.4 : car ? 1.8 : 1.9)
   };
 }
 
@@ -534,7 +535,9 @@ class ThirdPersonControllerManager {
     const ent = this.getActiveEntity();
     if (!ent) return;
     const target = this.currentSpeedCap;
-    ent.speed = target;
+    ent.speed = ent.type==='boat'
+      ? Math.min(target,(marine[ent.fleet?.id] ?? marine.speedboat).speed)
+      : target;
     ent.vx = 0;
     ent.vz = 0;
     if (this.activeMode === 'helicopter') {
@@ -647,29 +650,31 @@ class ThirdPersonControllerManager {
       active._riderHidden = false;
       active._posedX = NaN;
     } else if (mode === 'boat') {
-      if (!this.isPointInWater(active.position.x, active.position.z, 4.0)) {
-        const refZ = prevEntity ? prevEntity.position.z : SPAWN_Z;
-        const clampedZ = Math.max(ISLAND_BOUNDS.minZ + 60, Math.min(ISLAND_BOUNDS.maxZ - 60, refZ));
-        const shore = getIslandBoundsAtZ ? getIslandBoundsAtZ(clampedZ) : { westX: -1260, eastX: 1450 };
-        const refX = prevEntity ? prevEntity.position.x : -1000;
-        const useEast = Math.abs(refX - shore.eastX) < Math.abs(refX - shore.westX);
-        const dir = useEast ? 1 : -1;
-        const baseShoreX = useEast ? shore.eastX : shore.westX;
-        let candX = baseShoreX + dir * 95;
-        for (let offset = 95; offset <= 340; offset += 25) {
-          const testX = baseShoreX + dir * offset;
-          if (this.isPointInWater(testX, clampedZ, 5.0)) {
-            candX = testX;
-            break;
+      // Search offshore from the Battery, avoiding piers and harbor islands.
+      const tip = getIslandBoundsAtZ(ISLAND_BOUNDS.maxZ-3);
+      const cx = (tip.westX+tip.eastX)/2;
+      const cz = ISLAND_BOUNDS.maxZ;
+      outer: for (const clearance of [320,180,80,30]) {
+        for (let dz=700;dz<=3400;dz+=150) {
+          for (const dx of [0,-350,350,-700,700,-1050,1050,-1500,1500]) {
+            if (!this.isPointInWater(cx+dx,cz+dz,clearance)) continue;
+            let clear=true;
+            for (let i=1;i<10;i++) {
+              if (!this.isPointInWater(cx+dx*i/10,cz+dz*i/10,5)) {clear=false;break;}
+            }
+            if (!clear && clearance>30) continue;
+            active.position.set(cx+dx,ISLAND_BOUNDS.waterLevel??-2.2,cz+dz);
+            active.heading=Math.atan2(-dx,-dz);
+            break outer;
           }
         }
-        active.position.x = candX;
-        active.position.z = clampedZ;
-        active.position.y = ISLAND_BOUNDS.waterLevel ?? -2.2;
-        active.prevX = active.position.x;
-        active.prevZ = active.position.z;
-        active.mesh.position.copy(active.position);
       }
+      active.prevX=active.position.x;
+      active.prevZ=active.position.z;
+      active.speed=active.vx=active.vz=active.angularVel=active.verticalVel=0;
+      active.pitchAngle=active.rollAngle=0;
+      active.mesh.position.copy(active.position);
+      active.mesh.rotation.y=active.heading;
     }
     const car = this.entities.car;
     if (mode !== 'car' && car?.carState) car.carState.value.x = car.carState.value.w = 0;
@@ -768,7 +773,7 @@ class ThirdPersonControllerManager {
     }
     const radius = heli ? 4.5 : this.activeMode === 'person' ? 0.48 : 0.65;
     const sinH = Math.sin(heading), cosH = Math.cos(heading);
-    const shape = collisionBody(this.activeMode, radius, heading, 0.1);
+    const shape = collisionBody(this.activeMode, radius, heading, 0.1, this.getActiveEntity()?.fleet);
     const reach = Math.max(shape.extX, shape.extZ);
     const margin = heli ? 6000 : 0;
     const entity = this.getActiveEntity();
@@ -1323,6 +1328,8 @@ class ThirdPersonControllerManager {
     const boatLoftMat = createLoftedBoatMaterial();
     const boatBodyGeo = buildBoatBodyGeometry();
     const boatBodyMesh = new THREE.Mesh(boatBodyGeo, boatLoftMat);
+    const bounds=boatBodyGeo.userData.hullBounds;
+    boatBodyMesh.position.y=-bounds.min.y-(bounds.max.y-bounds.min.y)*marine.speedboat.draft;
     boatBodyMesh.castShadow = true;
     boatBodyMesh.receiveShadow = true;
     hullPivot.add(boatBodyMesh);
@@ -1330,6 +1337,7 @@ class ThirdPersonControllerManager {
     const propellerPivot = new THREE.Group();
     const propGeo = buildBoatPropellerGeometry();
     const propMesh = new THREE.Mesh(propGeo, boatLoftMat);
+    propellerPivot.position.y=boatBodyMesh.position.y;
     propellerPivot.add(propMesh);
     hullPivot.add(propellerPivot);
 
@@ -1446,6 +1454,22 @@ class ThirdPersonControllerManager {
   }
 
   // Computes realistic multi-directional harbor wave elevation & surface slopes at (x, z)
+  sampleHull(b, elapsed) {
+    const {x,z}=b.position;
+    const sin=Math.sin(b.heading), cos=Math.cos(b.heading);
+    const length=(b.fleet?.halfL ?? 4.25)*.84;
+    const beam=(b.fleet?.halfW ?? 1.48)*.82;
+    const bow=this.getWaterWaveState(x+sin*length,z+cos*length,elapsed).eta;
+    const stern=this.getWaterWaveState(x-sin*length,z-cos*length,elapsed).eta;
+    const port=this.getWaterWaveState(x+cos*beam,z-sin*beam,elapsed).eta;
+    const starboard=this.getWaterWaveState(x-cos*beam,z+sin*beam,elapsed).eta;
+    return {
+      eta:(bow+stern+port+starboard)*.25,
+      pitch:Math.atan2(stern-bow,2*length),
+      roll:Math.atan2(port-starboard,2*beam)
+    };
+  }
+
   getWaterWaveState(x, z, elapsed = 0) {
     const k1x = 0.045, k1z = 0.032, w1 = 2.4;
     const k2x = -0.068, k2z = 0.055, w2 = 3.1;
@@ -1466,7 +1490,7 @@ class ThirdPersonControllerManager {
   enforceBoatInWater(b, prevX, prevZ) {
     if (!b || !b.position) return;
     const pos = b.position;
-    const hullClearance = 3.2;
+    const hullClearance = b.fleet?.halfL ?? 3.2;
 
     // 1. Prevent high-speed / relativistic tunneling across Manhattan or islands by checking swept path
     const dx = pos.x - prevX;
@@ -1930,7 +1954,7 @@ class ThirdPersonControllerManager {
     // The WASM solver owns building collider contact; JS keeps only the static boundary clamps.
     if (skipColliders) return;
 
-    const body = collisionBody(this.activeMode, radius, carEntity ? carEntity.heading : (entity ? entity.heading : 0));
+    const body = collisionBody(this.activeMode, radius, carEntity ? carEntity.heading : (entity ? entity.heading : 0), 0, entity?.fleet);
     const { sin: sinH, cos: cosH, extX, extZ } = body;
     const contact = this._buildingContact ??= { nx: 0, nz: 0, depth: 0, x: 0, z: 0 };
 
@@ -2346,10 +2370,10 @@ class ThirdPersonControllerManager {
     const boatEnt = this.entities.boat;
     if (boatEnt && this.activeMode !== 'boat') {
       const waterY = ISLAND_BOUNDS.waterLevel ?? -2.2;
-      const wave = this.getWaterWaveState(boatEnt.position.x, boatEnt.position.z, elapsed);
+      const wave = this.sampleHull(boatEnt,elapsed);
       boatEnt.position.y = waterY + wave.eta;
-      boatEnt.hullPivot.rotation.x = wave.dEtaDz * 1.35;
-      boatEnt.hullPivot.rotation.z = -wave.dEtaDx * 1.45;
+      boatEnt.hullPivot.rotation.x = wave.pitch;
+      boatEnt.hullPivot.rotation.z = wave.roll;
       if (boatEnt.wakeMesh) boatEnt.wakeMesh.visible = false;
       if (boatEnt.splashSystem) {
         boatEnt.splashSystem.update(dt, boatEnt, false, waterY, 0);
@@ -2519,6 +2543,7 @@ class ThirdPersonControllerManager {
       // Spacebar (this.keys.up) doubles as the handbrake while driving
       const handbrake = !c.isWrecked && (this.keys.up || this.keys.handbrake) ? 1 : 0;
 
+      wasm.setAxles(c.fleet);
       wasm.setSpeedCap(this.currentSpeedCap || CAR_DRIVE.speed, CAR_DRIVE.acceleration, CAR_DRIVE.brake);
       wasm.setWrecked(c.isWrecked);
       wasm.setVehicleInput(throttle, steerInput, handbrake);
@@ -2638,11 +2663,11 @@ class ThirdPersonControllerManager {
       const lateralGrip = grip * (1 - 0.65 * handbrake);
       const steeringGrip = grip + (effectiveGrip - grip) * handbrake;
 
-      const turn = CAR_DRIVE.wheelbase * CAR_DRIVE.cornering;
+      const turn = (c.fleet?.wheelbase ?? CAR_DRIVE.wheelbase) * CAR_DRIVE.cornering;
       const maxSteer = Math.atan(turn / Math.max(speed * speed, turn / Math.tan(0.75)));
       c.steerAngle += (steerInput * maxSteer - c.steerAngle) * steerResponse;
       const yawLimit = steeringGrip / Math.max(2, Math.abs(speed));
-      const targetYaw = Math.max(-yawLimit, Math.min(yawLimit, speed * Math.tan(c.steerAngle) / CAR_DRIVE.wheelbase));
+      const targetYaw = Math.max(-yawLimit, Math.min(yawLimit, speed * Math.tan(c.steerAngle) / (c.fleet?.wheelbase ?? CAR_DRIVE.wheelbase)));
       const yawStep = steeringGrip * 0.65 * step;
       c.angularVel += Math.max(-yawStep, Math.min(yawStep, (targetYaw - c.angularVel) * yawResponse));
       c.heading += c.angularVel * step;
@@ -2904,7 +2929,7 @@ class ThirdPersonControllerManager {
     b.prevZ = b.position.z;
 
     const waterY = ISLAND_BOUNDS.waterLevel ?? -2.2;
-    const wave = this.getWaterWaveState(b.position.x, b.position.z, elapsed);
+    const wave = this.sampleHull(b,elapsed);
     const prevSpeed = b.speed || 0;
 
     let throttle = 0;
@@ -2924,7 +2949,14 @@ class ThirdPersonControllerManager {
     // Propellers only generate full hydrodynamic thrust when in water contact
     const airborneHeight = Math.max(0, b.position.y - (waterY + wave.eta));
     const propSubmergence = Math.max(0.15, 1.0 - Math.min(1.0, airborneHeight / 0.65));
-    b.speed = driveSpeed(b.speed, throttle * propSubmergence, dt, BOAT_DRIVE);
+    const hull = marine[b.fleet?.id] ?? marine.speedboat;
+    const stroke = hull===marine.boat && throttle ? .18+.82*Math.max(0,Math.sin(elapsed*4.5)) : 1;
+    // Oar cadence affects thrust only. Drag acts continuously, even between strokes.
+    const thrust = throttle * propSubmergence;
+    const resistance = hull.rolling + hull.drag * prevSpeed * prevSpeed + (!throttle ? hull.coast : 0);
+    const coast = Math.sign(b.speed)*Math.max(0,Math.abs(b.speed)-resistance*dt);
+    b.speed = coast + thrust * (prevSpeed*throttle<0 ? hull.brake : hull.acceleration*stroke) * dt;
+    b.speed = Math.max(-hull.reverseSpeed,Math.min(hull.speed,b.speed));
     const longAccel = (b.speed - prevSpeed) / Math.max(1e-4, dt);
 
     // Rudder & vectored twin-outboard turning physics with stern drift and angular inertia
@@ -2958,10 +2990,10 @@ class ThirdPersonControllerManager {
     }
 
     // Archimedes Buoyancy, Froude Planing Lift & Wave-Crest Jump Kinematics
-    const postWave = this.getWaterWaveState(b.position.x, b.position.z, elapsed);
+    const postWave = this.sampleHull(b,elapsed);
     const froudeNorm = Math.min(1.0, absSpd / 16.0);
     // Hydrodynamic planing lifts the deep-V hull slightly higher on the water surface at speed
-    const planingLift = Math.min(0.28, froudeNorm * froudeNorm * 0.24);
+    const planingLift = Math.min(froudeNorm*froudeNorm*hull.lift, (b.fleet?.hullHeight??1.98)*hull.draft*.55);
     const equilibriumWaterY = waterY + postWave.eta + planingLift;
 
     if (this.keys.up && !b.isWrecked && b.position.y <= equilibriumWaterY + 0.20) {
@@ -2977,26 +3009,24 @@ class ThirdPersonControllerManager {
       b.position.y = equilibriumWaterY;
       if (slamVel > 3.2) {
         // Hull water-slam bounce & nose pitch reaction after wave jump
-        b.verticalVel = Math.min(2.6, slamVel * 0.22);
+        b.verticalVel = Math.min(2.6, slamVel * 0.22 * hull.chop);
         b.pitchAngle = (b.pitchAngle || 0) + Math.min(0.14, slamVel * 0.014);
       } else {
         b.verticalVel = 0;
       }
     }
 
-    // Project wave surface gradient into boat's local longitudinal (pitch) and lateral (roll) axes
-    const wavePitchSlope = postWave.dEtaDx * sinH + postWave.dEtaDz * cosH;
-    const waveRollSlope = postWave.dEtaDx * cosH - postWave.dEtaDz * sinH;
+
 
     // Planing hull trim: bow rises through transition hump (6-18 m/s), levels slightly at high planing speed, and nods on braking
     const humpTrim = Math.sin(Math.min(1.0, absSpd / 14.0) * Math.PI * 0.65) * 0.13 * Math.sign(b.speed || 1);
     const accelTrim = Math.max(-0.07, Math.min(0.08, longAccel * 0.004));
     const airbornePitch = Math.max(-0.18, Math.min(0.18, (b.verticalVel || 0) * 0.018));
-    const targetPitch = -(humpTrim + accelTrim + airbornePitch) + wavePitchSlope * 1.35 + (b.dentPitch || 0);
+    const targetPitch = -(humpTrim * hull.lift/.24 + accelTrim + airbornePitch) + postWave.pitch * hull.chop + (b.dentPitch || 0);
 
     // Deep-V planing hull banks inward into turns due to chine hydrodynamics
     const turnBank = -(b.angularVel / 2.45) * Math.min(1.0, absSpd / 10.0) * 0.30;
-    const targetRoll = turnBank - waveRollSlope * 1.45 + (b.dentRoll || 0);
+    const targetRoll = turnBank + postWave.roll * hull.chop + (b.dentRoll || 0);
 
     b.pitchAngle += (targetPitch - b.pitchAngle) * Math.min(1, dt * 8.0);
     b.rollAngle += (targetRoll - hOrZero(b.rollAngle)) * Math.min(1, dt * 8.0);
@@ -3011,7 +3041,7 @@ class ThirdPersonControllerManager {
     b.wakeSteer = (b.wakeSteer || 0) + (steerInput * Math.sign(b.speed || 1) - (b.wakeSteer || 0)) * Math.min(1, dt * 5.5);
 
     if (b.wakeMat && b.wakeMat.userData) {
-      if (b.wakeMat.userData.uWakeSpeed) b.wakeMat.userData.uWakeSpeed.value = absSpd;
+      if (b.wakeMat.userData.uWakeSpeed) b.wakeMat.userData.uWakeSpeed.value = absSpd*hull.wake;
       if (b.wakeMat.userData.uWakeSteer) b.wakeMat.userData.uWakeSteer.value = b.wakeSteer;
     }
 
@@ -3021,7 +3051,7 @@ class ThirdPersonControllerManager {
       if (moving) {
         const widthScale = Math.min(1.75, 0.62 + absSpd / 28.0);
         const lengthScale = Math.min(2.25, 0.65 + absSpd / 20.0);
-        b.wakeMesh.scale.set(widthScale, 1.0, lengthScale);
+        b.wakeMesh.scale.set(widthScale*hull.wake, 1.0, lengthScale*hull.wake);
         // Keep wake hugging the water surface even as the hull pitches and heaves
         b.wakeMesh.position.y = (waterY + postWave.eta - b.position.y) + 0.035;
       }

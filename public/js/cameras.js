@@ -210,7 +210,11 @@ class CameraSystem {
 
     switch (this.activePresetId) {
       case 'chase': {
-        const dist = entity.chaseDistance * this.zoomMultiplier * (1 + Math.min(0.25, this.smoothedSpeed * 0.004));
+        let dist = entity.chaseDistance * this.zoomMultiplier * (1 + Math.min(0.25, this.smoothedSpeed * 0.004));
+        if (entity.fleet?.kind==='plane') {
+          const halfView=Math.tan(this.camera.fov*Math.PI/360)*this.camera.aspect;
+          dist=Math.max(dist,entity.fleet.halfL+1.12*entity.fleet.halfW/halfView);
+        }
         const height = entity.chaseHeight * this.zoomMultiplier + Math.sin(this.orbitPitchOffset) * dist * 0.85;
         const horizDist = Math.cos(this.orbitPitchOffset) * dist + Math.min(45.0, speedLag);
         const minCamY = entity.type === 'boat' ? -1.4 : 0.65;
@@ -221,11 +225,12 @@ class CameraSystem {
           entity.position.z - Math.cos(totalYaw) * horizDist
         );
 
-        const lookUpBias = entity.type === 'helicopter' ? 0.2 : (entity.type === 'car' || entity.type === 'boat' ? 0.52 : 1.55);
+        const lookUpBias = entity.fleet ? -0.22 : entity.type === 'helicopter' ? 0.2 : (entity.type === 'car' || entity.type === 'boat' ? 0.52 : 1.55);
+        const lookAhead = entity.fleet ? 2.1 : 5.2;
         desiredLook.set(
-          entity.position.x + Math.sin(entity.heading) * 5.2,
+          entity.position.x + Math.sin(entity.heading) * lookAhead,
           entity.position.y + entity.cameraTargetOffset.y + lookUpBias,
-          entity.position.z + Math.cos(entity.heading) * 5.2
+          entity.position.z + Math.cos(entity.heading) * lookAhead
         );
         break;
       }

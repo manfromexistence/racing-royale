@@ -1,3 +1,4 @@
+import { createFleetAudio } from './fleet-audio.js';
 import { createSynthResources, createMotorVoice, setControlRate } from './audio-synthesis.js';
 import { createEventResources, playEvent, createWindVoice } from './audio-events.js';
 import { CityAudioSources } from './audio-sources.js';
@@ -202,6 +203,8 @@ class CityAudioSystem {
   }
 
   reset() {
+    this.fleetAudio?.dispose();
+    this.fleetAudio=null;
     for (const pool of [this.motors, this.sirens]) {
       for (const slot of pool.values()) { slot.voice.dispose(); slot.emitter.dispose(); }
       pool.clear();
@@ -393,6 +396,13 @@ class CityAudioSystem {
     if (!this.ready || !this.enabled || this.context?.state !== 'running' || entity?.type !== 'car') return;
     const now = this.context.currentTime;
     if (now - this.lastHorn < 0.8) return;
+    const kind=entity.fleet?.sound;
+    if(kind==='pedal'||kind==='three_wheeler'){
+      this.fleetAudio ??= createFleetAudio(this.context,this.mix);
+      this.fleetAudio.horn(kind);
+      this.lastHorn=now;
+      return;
+    }
     if (this.emit('horn', { id: entity, ...entity.position, heading: entity.heading, seed: 4 }, { intensity: 0.7 })) this.lastHorn = now;
   }
 
@@ -405,6 +415,10 @@ class CityAudioSystem {
     const now = this.context.currentTime;
     const position = camera.position;
     if (this.haveListener && Math.hypot(position.x - this.listener.x, position.y - this.listener.y, position.z - this.listener.z) > 60) this.reset();
+    const cm=this.sources.controllers;
+    const activeVehicle=cm.getActiveEntity();
+    if (activeVehicle.fleet || activeVehicle.type==='boat') this.fleetAudio ??= createFleetAudio(this.context,this.mix);
+    this.fleetAudio?.update(activeVehicle,cm.keys,elapsed);
     this.listener.x = position.x; this.listener.y = position.y; this.listener.z = position.z;
     camera.updateMatrixWorld();
     const m = camera.matrixWorld.elements;
