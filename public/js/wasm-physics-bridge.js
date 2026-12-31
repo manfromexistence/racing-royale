@@ -115,8 +115,15 @@ export class WasmPhysicsBridge {
  * Returns `null` (and logs) if the WASM package is missing — the arcade fallback stays active.
  */
 export async function initWasmPhysics(allColliders) {
+  let timer;
   try {
-    const wasm = await init();
+    const wasm = await Promise.race([
+      init(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('WASM physics init timed out')), 6000);
+      })
+    ]);
+    clearTimeout(timer);
     const memory = wasm.memory;
     const world = new PhysicsWorld();
     const bridge = new WasmPhysicsBridge(world, memory, allColliders);
@@ -124,6 +131,7 @@ export async function initWasmPhysics(allColliders) {
     console.info(`[wasm-physics] loaded: ${count} colliders registered`);
     return bridge;
   } catch (err) {
+    clearTimeout(timer);
     console.warn('[wasm-physics] unavailable, using JS arcade fallback:', err);
     return null;
   }

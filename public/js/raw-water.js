@@ -79,7 +79,7 @@ export async function createRawWater(renderer, waveTarget, causticTarget) {
       label: 'webgpu-water/depth', size: [w, h], format: 'depth24plus',
       usage: GPUTextureUsage.RENDER_ATTACHMENT,
     });
-    const module = device.createShaderModule({ label: 'webgpu-water/composite', code: compositeShader });
+    const shaderModule = device.createShaderModule({ label: 'webgpu-water/composite', code: compositeShader });
     compositeLayout = device.createBindGroupLayout({
       entries: [
         { binding: 0, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: 'float' } },
@@ -89,9 +89,9 @@ export async function createRawWater(renderer, waveTarget, causticTarget) {
     compositePipeline = device.createRenderPipeline({
       label: 'webgpu-water/composite',
       layout: device.createPipelineLayout({ bindGroupLayouts: [compositeLayout] }),
-      vertex: { module, entryPoint: 'vs_main' },
+      vertex: { module: shaderModule, entryPoint: 'vs_main' },
       fragment: {
-        module, entryPoint: 'fs_main',
+        module: shaderModule, entryPoint: 'fs_main',
         targets: [{
           format: colorFormat,
           blend: {

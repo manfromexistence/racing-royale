@@ -13,15 +13,17 @@ export default function HomePage() {
       }
     };
     focusIframe();
-    window.addEventListener('click', focusIframe);
-    window.addEventListener('keydown', (e) => {
+    const onKeyDown = () => {
       if (iframeRef.current && document.activeElement !== iframeRef.current) {
         iframeRef.current.focus();
         iframeRef.current.contentWindow?.focus();
       }
-    });
+    };
+    window.addEventListener('click', focusIframe);
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('click', focusIframe);
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
@@ -29,7 +31,7 @@ export default function HomePage() {
     <main className="relative w-screen h-screen overflow-hidden bg-black select-none">
       <iframe
         ref={iframeRef}
-        src="/index.html?v=20261103-v4"
+        src="/index.html?v=20261231-v5"
         title="Racing Royale Auto"
         className="w-full h-full border-0 block"
         allow="autoplay; fullscreen; gamepad; xr-spatial-tracking"

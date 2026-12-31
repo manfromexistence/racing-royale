@@ -307,9 +307,14 @@ async function initApp() {
   const cullingRoots = ['ManhattanCityGrid', 'ManhattanCityBlocks', 'ManhattanStreetDetails', 'ManhattanLandmarks', 'Boroughs', 'RoadMarkings']
     .map((name) => scene.getObjectByName(name))
     .filter(Boolean);
-  setupSceneCulling(scene, cullingRoots, lightingSystem.sunLight.shadow);
+  try {
+    setupSceneCulling(scene, cullingRoots, lightingSystem.sunLight.shadow);
+  } catch (err) {
+    console.warn('[setupSceneCulling skipped]', err);
+  }
 
   // Physics-based Destruction System for props, trees, streetlamps, buildings, vehicles, and mutual damage
+  await showLoadingStage('Initializing destruction and effects...');
   const destructionSystem = new DestructionSystem(
     scene,
     streetDetails,
@@ -345,16 +350,23 @@ async function initApp() {
 
   // Rust/WASM physics core: Pacejka vehicle solver + collider spatial hash + destruction debris.
   // Falls back to the JS arcade kernel if the wasm package failed to load.
+  await showLoadingStage('Loading physics engine...');
   const wasmPhysics = await initWasmPhysics(allColliders);
   let wasmDestruction = null;
   if (wasmPhysics) {
-    wasmDestruction = new WasmDestructionBridge(wasmPhysics, destructionSystem);
-    controllerManager.physicsWorld = wasmPhysics;
-    const carEnt = controllerManager.entities.car;
-    wasmPhysics.resetVehicle(carEnt.position.x, carEnt.position.z, carEnt.heading);
-    // Debug handles for the dev console / headless verification
-    window.__WASM_PHYSICS__ = wasmPhysics;
-    window.__WASM_DESTRUCTION__ = wasmDestruction;
+    try {
+      wasmDestruction = new WasmDestructionBridge(wasmPhysics, destructionSystem);
+      controllerManager.physicsWorld = wasmPhysics;
+      const carEnt = controllerManager.entities.car;
+      wasmPhysics.resetVehicle(carEnt.position.x, carEnt.position.z, carEnt.heading);
+      // Debug handles for the dev console / headless verification
+      window.__WASM_PHYSICS__ = wasmPhysics;
+      window.__WASM_DESTRUCTION__ = wasmDestruction;
+    } catch (err) {
+      console.warn('[wasm-destruction] unavailable, continuing with JS physics:', err);
+      controllerManager.physicsWorld = null;
+      wasmDestruction = null;
+    }
   }
   // Keep player vehicles/characters at 100% Health (invincible for testing collisions)
   for (const ent of Object.values(controllerManager.entities)) {
@@ -377,6 +389,7 @@ async function initApp() {
     ...Object.values(controllerManager.entities).map((entity) => entity.mesh),
     controllerManager.entities.cyclist.helmet
   ].filter(Boolean);
+  await showLoadingStage('Finalizing world geometry...');
   scene.updateMatrixWorld(true);
   scene.matrixWorldAutoUpdate = false;
   markInit('culling');
@@ -400,12 +413,21 @@ async function initApp() {
     }
     return false;
   };
-  if (renderer.backend.isWebGPUBackend) {
-    scene.traverse((object) => {
-      if (object.isInstancedMesh && !isInsideDynamicRoot(object)) {
-        object.instanceMatrix = new THREE.StorageInstancedBufferAttribute(object.instanceMatrix.array, 16);
-      }
-    });
+  if (renderer.backend.isWebGPUBackend && typeof THREE.StorageInstancedBufferAttribute === 'function') {
+    try {
+      scene.traverse((object) => {
+        if (
+          object.isInstancedMesh &&
+          !isInsideDynamicRoot(object) &&
+          object.instanceMatrix?.array?.length &&
+          !object.instanceMatrix.isStorageInstancedBufferAttribute
+        ) {
+          object.instanceMatrix = new THREE.StorageInstancedBufferAttribute(object.instanceMatrix.array, 16);
+        }
+      });
+    } catch (err) {
+      console.warn('[StorageInstancedBufferAttribute skipped]', err);
+    }
   }
 
   // 5. TSL RenderPipeline with Half-Res Screen Space Reflections (SSRNode), Bloom & Filmic Toning
@@ -1132,14 +1154,21 @@ async function initApp() {
     } catch (err) {
       console.warn('[precompileShaders skipped]', err);
     }
-  } else {
-    // Single-pass path still compiles the whole scene once behind the loading screen,
-    // so turning the camera never triggers WGSL pipeline creation mid-gameplay.
+  } else if (renderer.backend.isWebGPUBackend && !isSoftwareRenderer) {
+    // On native WebGPU, precompile with a bounded timeout so a slow driver never freezes loading.
+    await showLoadingStage('Compiling scene shaders...');
     try {
-      await renderer.compileAsync(scene, cameraSystem.camera);
+      await Promise.race([
+        renderer.compileAsync(scene, cameraSystem.camera),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Shader compile timed out')), 15000))
+      ]);
     } catch (err) {
       console.warn('[scene compile skipped]', err);
     }
+  } else {
+    // WebGL2 fallback and software renderers compile the visible frustum lazily on the first frame;
+    // compiling the entire city upfront blocks the main thread and stalls the loading screen.
+    updateSceneCulling(cameraSystem.camera.position);
   }
   try {
     await Promise.all([water.ready, fireplace.ready]);
@@ -1148,6 +1177,15 @@ async function initApp() {
   }
   markInit('compile');
   await showLoadingStage('Preparing shadows and the first frame...');
+
+  const hideLoadingOverlay = () => {
+    if (loadingOverlay) {
+      loadingOverlay.classList.add('hidden');
+      loadingOverlay.style.display = 'none';
+    }
+    audioSystem.ready = true;
+    setLoadingProgress(1);
+  };
 
   // 6. Animation Loop
   let lastTime = performance.now();
@@ -1277,8 +1315,18 @@ async function initApp() {
       for (const o of culled) o.frustumCulled = true;
       markInit('warmup');
     }
-    renderWorldFrame();
-    window.__NYC_SIM__.firstFrameRendered = true;
+    try {
+      renderWorldFrame();
+      window.__NYC_SIM__.firstFrameRendered = true;
+    } catch (err) {
+      if (!warmedUp) {
+        console.error('[first frame render error]', err);
+        hideLoadingOverlay();
+        warmedUp = true;
+      } else {
+        throw err;
+      }
+    }
     if (now - lastPerfLog >= 2000) {
       lastPerfLog = now;
       const renderInfo = renderer.info && renderer.info.render;
@@ -1291,12 +1339,7 @@ async function initApp() {
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');
-      if (loadingOverlay) {
-        loadingOverlay.classList.add('hidden');
-        loadingOverlay.style.display = 'none';
-      }
-      audioSystem.ready = true;
-      setLoadingProgress(1);
+      hideLoadingOverlay();
       // The GPU fence below is telemetry only; the loading screen must never
       // depend on onSubmittedWorkDone resolving (it can stall in WebView2).
       const device = renderer.backend.device;
@@ -1309,12 +1352,7 @@ async function initApp() {
           console.log(`[init] ${initTimings.join(', ')}`);
           initTimings = null;
         }
-        if (loadingOverlay) {
-          loadingOverlay.classList.add('hidden');
-          loadingOverlay.style.display = 'none';
-        }
-        audioSystem.ready = true;
-        setLoadingProgress(1);
+        hideLoadingOverlay();
       });
     }
 

@@ -298,7 +298,13 @@ function setupSceneCulling(scene, roots, shadow = null) {
           const key = cellKey(_wm.elements[12], _wm.elements[14]);
           let list = entry.cells.get(key);
           if (!list) entry.cells.set(key, (list = []));
-          list.push(..._wm.elements);
+          const el = _wm.elements;
+          list.push(
+            el[0], el[1], el[2], el[3],
+            el[4], el[5], el[6], el[7],
+            el[8], el[9], el[10], el[11],
+            el[12], el[13], el[14], el[15]
+          );
         }
       } else {
         let bySide = triCells.get(side);

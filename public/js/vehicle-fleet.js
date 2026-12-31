@@ -246,7 +246,7 @@ export function installFleet(manager,dhaka) {
       if (ticket!==revision) return;
       picker.disabled=false;
       picker.value=active?.id??'';
-      picker.title='Vehicle unavailable. Check /models/' + id + '/';
+      picker.title='Vehicle unavailable. Check /models/' + entry[0] + '/';
       if (hud) hud.textContent='Vehicle unavailable';
       console.error(error);
     }
