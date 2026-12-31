@@ -22,6 +22,7 @@ import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
 import { DestructionSystem } from './destruction-system.js';
 import { installAraPlayer } from './ara-player.js';
+import { Hero } from './hero.js';
 import { initWasmPhysics } from './wasm-physics-bridge.js';
 import { WasmDestructionBridge } from './wasm-destruction.js';
 import { SkidMarks } from './skid-marks.js';
@@ -337,6 +338,8 @@ async function initApp() {
   );
   destructionSystem.cameraSystem = cameraSystem;
   controllerManager.destructionSystem = destructionSystem;
+  const hero = new Hero(controllerManager, cameraSystem, destructionSystem, trafficSystem, allColliders, ISLAND_BOUNDS.waterLevel, selectMode);
+  controllerManager.hero = hero;
   trafficSystem.setDestructionSystem(destructionSystem);
   const skidMarks = new SkidMarks(scene, controllerManager);
 
@@ -1177,6 +1180,7 @@ async function initApp() {
     skidMarks.update();
     if (wasmDestruction) wasmDestruction.update();
     cameraSystem.update(dt, elapsed);
+    hero.update(dt, elapsed);
     water.update(dt);
     fireplace.update(dt);
     araPlayer?.update(dt, controllerManager.entities.person?.speed || 0);

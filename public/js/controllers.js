@@ -2344,7 +2344,7 @@ class ThirdPersonControllerManager {
     heli.tailRotorPivot.rotation.x += dt * 32.0;
 
     if (this.activeMode === 'person') {
-      this.updatePerson(dt, elapsed);
+      if (!this.hero?.move(dt, elapsed)) this.updatePerson(dt, elapsed);
     } else {
       // Keep the sidewalk pedestrian walking naturally when not actively controlled
       const p = this.entities.person;

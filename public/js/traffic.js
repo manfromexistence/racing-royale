@@ -2118,6 +2118,7 @@ function createTrafficSystem(scene, sidewalks, obstacles, signalIntersections) {
     let budget = jump ? vehicles.length : 12;
     for (let scanned = 0; scanned < vehicles.length && budget > 0; scanned++) {
       const v = vehicles[vehicleCursor];
+      if (v.held) { vehicleCursor = (vehicleCursor + 1) % vehicles.length; continue; }
       vehicleCursor = (vehicleCursor + 1) % vehicles.length;
       const d = v.edge ? Math.hypot(v.x - focusX, v.z - focusZ) : Infinity;
       if (d <= (jump ? NEAR_RADIUS : VEHICLE_RADIUS)) continue;
@@ -2142,7 +2143,7 @@ function createTrafficSystem(scene, sidewalks, obstacles, signalIntersections) {
     visibleBuses = 0;
     for (let i = 0; i < vehicles.length; i++) {
       const v = vehicles[i];
-      if (!v.edge) continue;
+      if (!v.edge || v.held) continue;
 
       v.prevX = v.x;
       v.prevZ = v.z;
@@ -2154,11 +2155,12 @@ function createTrafficSystem(scene, sidewalks, obstacles, signalIntersections) {
       pose(v, dt);
     }
     if (player.active) {
-      for (const v of vehicles) if (v.edge) collideWithPlayer(v);
+      for (const v of vehicles) if (v.edge && !v.held) collideWithPlayer(v);
     }
     collideTraffic();
     for (const v of vehicles) {
       if (!v.edge) continue;
+      if (v.held) continue;
       if (v.bus) renderBus(v);
       else renderCar(v);
     }
