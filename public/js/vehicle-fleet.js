@@ -102,16 +102,68 @@ function release(root) {
   for (const im of images) im?.close?.();
 }
 
+// ---- Model fetching -------------------------------------------------------
+// Different hosts serve `public/` from different roots (plain static server,
+// Google AI Studio preview, Next.js, Tauri), so never trust one hard-coded
+// base. Probe a handful of candidate paths once per session and cache the one
+// that answers. Every fetch is timed so a stalled sandbox shows an error
+// instead of a spinner that never ends.
+const MODEL_TIMEOUT_MS = 120000;
+const PROBE_TIMEOUT_MS = 15000;
+
+function timeoutSignal(ms) {
+  if (AbortSignal.timeout) return AbortSignal.timeout(ms);
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(new Error('Timed out after ' + ms + 'ms')), ms);
+  return controller.signal;
+}
+
+function candidateBases(id) {
+  const remote = 'public/models/' + id + '/';
+  return [...new Set([
+    new URL('../models/' + id + '/', import.meta.url).href,        // module-relative (public/js/…)
+    new URL('models/' + id + '/', document.baseURI).href,          // page-relative
+    new URL('/models/' + id + '/', location.origin).href,          // site root
+    new URL('/public/models/' + id + '/', location.origin).href,   // repo-root static servers
+    // Last resort: the GitHub-hosted copy (repo is public). Saves sandboxes
+    // whose file sync skipped the large GLBs. jsDelivr caps files at 50 MB.
+    'https://cdn.jsdelivr.net/gh/manfromexistence/racing-royale@main/' + remote,
+    'https://raw.githubusercontent.com/manfromexistence/racing-royale/main/' + remote
+  ])];
+}
+
+const resolvedBase = new Map(); // id -> working base URL
+
+async function resolveBase(id, file) {
+  if (resolvedBase.has(id)) return resolvedBase.get(id);
+  const attempts = [];
+  for (const base of candidateBases(id)) {
+    const url = base + file;
+    try {
+      const response = await fetch(url, { signal: timeoutSignal(PROBE_TIMEOUT_MS) });
+      response.body?.cancel().catch(() => {}); // headers only: probing large GLBs stays cheap
+      if (response.ok) {
+        console.info('[fleet] model base for', id, '→', base);
+        resolvedBase.set(id, base);
+        return base;
+      }
+      attempts.push('HTTP ' + response.status + ' ' + url);
+    } catch (err) {
+      attempts.push((err?.name === 'TimeoutError' ? 'timeout' : err?.message || err) + ' ' + url);
+    }
+  }
+  throw Error('Fleet model unreachable — tried:\n  ' + attempts.join('\n  '));
+}
+
 async function load([id,label,mass,lean=0]) {
-  // Relative web URL resolved from this module's location: works on a static
-  // server, in Google AI Studio's preview (including subpaths), and in Tauri.
-  const base = new URL('../models/' + id + '/', import.meta.url).href;
-  async function json(file) {
-    const response = await fetch(base + file);
-    if (!response.ok) throw Error(id + ' missing ' + file);
+  const {raw,yawOffset,length:targetLength}=manifest[id];
+  const file = raw ? 'raw.glb' : 'model.glb';
+  const base = await resolveBase(id, file);
+  async function json(name) {
+    const response = await fetch(base + name, { signal: timeoutSignal(MODEL_TIMEOUT_MS) });
+    if (!response.ok) throw Error(id + ' missing ' + name + ' (HTTP ' + response.status + ')');
     return response.json();
   }
-  const {raw,yawOffset,length:targetLength}=manifest[id];
   const [{GLTFLoader},meta,hull] = await Promise.all([
     import('three/addons/loaders/GLTFLoader.js'),
     raw ? null : json('meta.json'), raw ? null : json('collider.json')
@@ -122,7 +174,13 @@ async function load([id,label,mass,lean=0]) {
   const length=targetLength ?? (bounds.max[2]-bounds.min[2]);
   const extent = i => Math.max(Math.abs(bounds.min[i]),bounds.max[i],...hull.vertices.map(v=>Math.abs(v[i])));
   if (raw) console.info('[fleet] Using original node transforms and materials for',id);
-  const {scene:model} = await new GLTFLoader().loadAsync(base + (raw?'raw.glb':'model.glb'));
+  // Fetch + parse (instead of loader.loadAsync) so slow/stalled transfers are
+  // bounded by MODEL_TIMEOUT_MS and failures carry the exact URL and status.
+  const modelUrl = base + file;
+  const response = await fetch(modelUrl, { signal: timeoutSignal(MODEL_TIMEOUT_MS) });
+  if (!response.ok) throw Error('HTTP ' + response.status + ' fetching ' + modelUrl);
+  const buffer = await response.arrayBuffer();
+  const {scene:model} = await new GLTFLoader().parseAsync(buffer, base);
   const scene=new Group(), alignment=new Group();
   scene.add(alignment);
   alignment.add(model);
@@ -246,7 +304,7 @@ export function installFleet(manager,dhaka) {
       if (ticket!==revision) return;
       picker.disabled=false;
       picker.value=active?.id??'';
-      picker.title='Vehicle unavailable. Check /models/' + entry[0] + '/';
+      picker.title='Vehicle unavailable — see console: ' + String(error?.message||error).split('\n').slice(0,2).join(' ');
       if (hud) hud.textContent='Vehicle unavailable';
       console.error(error);
     }
