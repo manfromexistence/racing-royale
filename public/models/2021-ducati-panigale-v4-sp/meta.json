@@ -1,0 +1,109 @@
+{
+  "name": "2021-ducati-panigale-v4-sp",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.3983556032180786,
+      0.0,
+      -1.0499999523162842
+    ],
+    "max": [
+      0.3983556032180786,
+      1.1828030347824097,
+      1.0499999523162842
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 221228,
+  "optimized_tris": 221228,
+  "lod1_tris": 110599,
+  "lod2_tris": 44215,
+  "collider_verts": 25,
+  "collider_file": "collider.json",
+  "materials": 16,
+  "material_names": [
+    "exmanifold160_160_001",
+    "BASE_glass_edge_dark",
+    "mat_backtyre001",
+    "mat_cockpit160_001",
+    "mat_gauge160",
+    "mat_gear160",
+    "mat_light160",
+    "mat_fronttyre001",
+    "mat_chain_1_001",
+    "mat_muffler160_001",
+    "mat_mirrorview",
+    "mat_glass160",
+    "mat_brake160",
+    "mat_livery_0_160_001",
+    "mat_mechanics160_001",
+    "mat_rim160_001"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      256,
+      256
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 10983328,
+  "sha256": "a5c3557ce4b0d8e7e3d9fea381bf38dff877e2df76ec509d700aead9e29e89f9"
+}

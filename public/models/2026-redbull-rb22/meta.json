@@ -1,0 +1,148 @@
+{
+  "name": "2026-redbull-rb22",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.7961829900741577,
+      0.0,
+      -2.25
+    ],
+    "max": [
+      0.7961829900741577,
+      0.9882027506828308,
+      2.25
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 280939,
+  "optimized_tris": 280939,
+  "lod1_tris": 140457,
+  "lod2_tris": 56939,
+  "collider_verts": 22,
+  "collider_file": "collider.json",
+  "materials": 23,
+  "material_names": [
+    "redbull_carbon3.007",
+    "redbull_detail.007",
+    "generics2.007",
+    "redbull_carbon1.007",
+    "redbull_carbon2.007",
+    "redbull_paint.007",
+    "rear_light_2.007",
+    "discs.007",
+    "redbull_wheel_hub.007",
+    "sidewall.007",
+    "black_s.006",
+    "redbull_steeringwheel.004",
+    "redbull_number_3.005",
+    "glass.005",
+    "redbull_decals.005",
+    "chrome.006",
+    "gp21_cinture.004",
+    "redbull_color.005",
+    "kers_blue.003",
+    "gp21_LCD.003",
+    "clearled.003",
+    "sw_decals.004",
+    "redbull_mirror_right.005"
+  ],
+  "max_tex": 2048,
+  "texture_dims": [
+    [
+      512,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      256,
+      256
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      128,
+      64
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 14920788,
+  "sha256": "a5abefaf837bb58ad3cfec64ab76425bfea3681a79c43ed052d721ecb4ade5af"
+}

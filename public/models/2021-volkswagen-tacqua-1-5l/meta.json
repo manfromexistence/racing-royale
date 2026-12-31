@@ -1,0 +1,95 @@
+{
+  "name": "2021-volkswagen-tacqua-1-5l",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -1.1004414558410645,
+      0.0,
+      -2.25
+    ],
+    "max": [
+      1.1004414558410645,
+      1.7135850191116333,
+      2.25
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 277136,
+  "optimized_tris": 277136,
+  "lod1_tris": 138557,
+  "lod2_tris": 58001,
+  "collider_verts": 44,
+  "collider_file": "collider.json",
+  "materials": 18,
+  "material_names": [
+    "Car_Paint",
+    "M_ChromePlastic_External",
+    "M_Chrome",
+    "Emiss",
+    "Car_Glass_HeadLight",
+    "material",
+    "Lamp",
+    "Car_Int.001",
+    "M_Glass_SunRoof",
+    "M_ChromePlastic_External.001",
+    "Car_Glass_Windows",
+    "M_ChromePlastic_Internal",
+    "M_Cloth_1",
+    "M_Cloth_2",
+    "M_Leather_Black",
+    "M_Int_1",
+    "M_Leather_2",
+    "Car_Wheel"
+  ],
+  "max_tex": 2048,
+  "texture_dims": [
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      256,
+      256
+    ]
+  ],
+  "size_bytes": 12139000,
+  "sha256": "1e94033a679e2a51ef15a86a784d6b06f493432702d5535cbd71d1602c6eebc9"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "boat",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.5079789161682129,
+      0.0,
+      -2.25
+    ],
+    "max": [
+      0.5079789757728577,
+      0.7924549579620361,
+      2.25
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 42684,
+  "optimized_tris": 42684,
+  "lod1_tris": 21342,
+  "lod2_tris": 8536,
+  "collider_verts": 18,
+  "collider_file": "collider.json",
+  "materials": 1,
+  "material_names": [
+    "lambert1"
+  ],
+  "max_tex": 2048,
+  "texture_dims": [
+    [
+      2048,
+      2048
+    ]
+  ],
+  "size_bytes": 5739076,
+  "sha256": "88a02921e20be977defc05c8ecb6dc3669e043c03d54b254086eae8dc74a2371"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "auto-rickshaw",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.718009352684021,
+      0,
+      -1.3000000715255737
+    ],
+    "max": [
+      0.718009352684021,
+      1.6676760911941528,
+      1.3000000715255737
+    ]
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 12604,
+  "optimized_tris": 12604,
+  "lod1_tris": 6302,
+  "lod2_tris": 3586,
+  "collider_verts": 36,
+  "collider_file": "collider.json",
+  "materials": 2,
+  "material_names": [
+    "lambert1",
+    "blinn1"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 814184,
+  "sha256": "179f7988173ea970625572ae10f56ac441c62b11cb035d51938539ff4d623e9f"
+}

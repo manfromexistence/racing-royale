@@ -1,0 +1,133 @@
+{
+  "name": "cng",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.6894988417625427,
+      0,
+      -1.350000023841858
+    ],
+    "max": [
+      0.6894988417625427,
+      1.7337839603424072,
+      1.350000023841858
+    ]
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 271288,
+  "optimized_tris": 271288,
+  "lod1_tris": 138883,
+  "lod2_tris": 67657,
+  "collider_verts": 39,
+  "collider_file": "collider.json",
+  "materials": 24,
+  "material_names": [
+    "main_base",
+    "Black_plastic",
+    "Material.001",
+    "Bolt",
+    "Exaust",
+    "Rubber_flap",
+    "Seat",
+    "seat_support",
+    "green",
+    "Frame_support",
+    "Hood",
+    "glass",
+    "Tire",
+    "Material.003",
+    "Bumper_and_safety",
+    "Engine_cover",
+    "Steer",
+    "Dash",
+    "TIre_support",
+    "Supportrubber",
+    "material",
+    "Spring_support",
+    "Spring",
+    "tree_small_02_leaves"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 21921492,
+  "sha256": "8bf8a69649884f1d5a4a645608e0eb41451e64db8e752608778f893c21b234ff"
+}

@@ -1,0 +1,92 @@
+{
+  "name": "caterpillar-ct680",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -1.4022984504699707,
+      0.0,
+      -3.9000000953674316
+    ],
+    "max": [
+      1.4022984504699707,
+      3.643430471420288,
+      3.9000000953674316
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 133852,
+  "optimized_tris": 133852,
+  "lod1_tris": 66910,
+  "lod2_tris": 28542,
+  "collider_verts": 22,
+  "collider_file": "collider.json",
+  "materials": 11,
+  "material_names": [
+    "cat_ct680_mat",
+    "cat_ct680_glass_mat",
+    "cat_ct680_cab_mat",
+    "cat_ct680_cab_dec_mat",
+    "cat_ct680_cab_gauges_mat",
+    "cat_ct680_gauges_glass_mat",
+    "cat_ct680_cab_net_mat",
+    "cat_ct680_em_mat",
+    "saddle_mat1",
+    "shaft_mat",
+    "cat_ct680_wheel_mat"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      256,
+      128
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      512,
+      256
+    ],
+    [
+      512,
+      256
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      512,
+      256
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 15724408,
+  "sha256": "3aaf14f18a2e63505a739cbbdd6a1bb7079a00b7d6d4b368352bcc17fa18d97a"
+}

@@ -1,0 +1,106 @@
+{
+  "name": "ashok-leyland-1",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -1.179710865020752,
+      0,
+      -3.6000001430511475
+    ],
+    "max": [
+      1.179710865020752,
+      2.642188310623169,
+      3.6000001430511475
+    ]
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 290351,
+  "optimized_tris": 290351,
+  "lod1_tris": 158143,
+  "lod2_tris": 129950,
+  "collider_verts": 28,
+  "collider_file": "collider.json",
+  "materials": 25,
+  "material_names": [
+    "Material.004",
+    "Grey",
+    "black",
+    "Material.008",
+    "Sleeping_seat",
+    "Circle.008__0",
+    "Material.013",
+    "Material.001",
+    "Material.014",
+    "Glass",
+    "Tire",
+    "Material.019",
+    "Material.012",
+    "Material",
+    "Material.010",
+    "Material.011",
+    "Material.007",
+    "METAL",
+    "Material.018",
+    "Material.015",
+    "Material.002",
+    "Material.005",
+    "Material.003",
+    "Material.006",
+    "Material.009"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      256,
+      128
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 19286548,
+  "sha256": "85f7b2cd447bf811c02e8e7d088365919413fad0cc6540ca6c084aa2cd5d7ee8"
+}

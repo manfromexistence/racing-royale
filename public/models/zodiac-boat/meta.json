@@ -1,0 +1,51 @@
+{
+  "name": "zodiac-boat",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.8457890152931213,
+      0.0,
+      -2.249999761581421
+    ],
+    "max": [
+      0.8457890152931213,
+      1.5334426164627075,
+      2.25
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 121490,
+  "optimized_tris": 121490,
+  "lod1_tris": 64285,
+  "lod2_tris": 29974,
+  "collider_verts": 23,
+  "collider_file": "collider.json",
+  "materials": 15,
+  "material_names": [
+    "Zodiac_noir_mat",
+    "Zodiac_NEUTRE",
+    "Zodiac_gris_fonc",
+    "Zodiac_Gris",
+    "Zodiac_Blanc",
+    "Zodiac_Noir",
+    "Zodiac_Rouge_Fonc",
+    "Zodiac_Rouge_Clair",
+    "Zodiac_couleur_boudin.",
+    "Zodiac_Verre_translucide_gris_clair",
+    "Zodiac_Verre_translucide_vert",
+    "Zodiac_Orange",
+    "Zodiac_Ecran",
+    "Zodiac_Gris_clair",
+    "Zodiac_Beige_sombre"
+  ],
+  "max_tex": 2048,
+  "texture_dims": [],
+  "size_bytes": 4463340,
+  "sha256": "cdf0398daf790575bc1570df49e95ee1ecb8c0b378f9325c289cced376212922"
+}

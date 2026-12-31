@@ -1,0 +1,34 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_physicsworld_free: (a: number, b: number) => void;
+export const physicsworld_clear_events: (a: number) => void;
+export const physicsworld_collider_count: (a: number) => number;
+export const physicsworld_debris_capacity: (a: number) => number;
+export const physicsworld_debris_colors_ptr: (a: number) => number;
+export const physicsworld_debris_count: (a: number) => number;
+export const physicsworld_debris_matrices_ptr: (a: number) => number;
+export const physicsworld_debris_uvs_ptr: (a: number) => number;
+export const physicsworld_debug_cell_count: (a: number, b: number, c: number) => number;
+export const physicsworld_debug_has_id: (a: number, b: number) => number;
+export const physicsworld_debug_sweep: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+export const physicsworld_events_count: (a: number) => number;
+export const physicsworld_events_ptr: (a: number) => number;
+export const physicsworld_events_stride: (a: number) => number;
+export const physicsworld_new: () => number;
+export const physicsworld_reset_vehicle: (a: number, b: number, c: number, d: number) => void;
+export const physicsworld_set_axles: (a: number, b: number, c: number, d: number) => void;
+export const physicsworld_set_colliders: (a: number, b: number, c: number) => number;
+export const physicsworld_set_input: (a: number, b: number, c: number, d: number) => void;
+export const physicsworld_set_speed_cap: (a: number, b: number, c: number, d: number) => void;
+export const physicsworld_set_wrecked: (a: number, b: number) => void;
+export const physicsworld_stats_len: (a: number) => number;
+export const physicsworld_stats_ptr: (a: number) => number;
+export const physicsworld_step: (a: number, b: number) => void;
+export const physicsworld_sync_pose: (a: number, b: number, c: number, d: number) => void;
+export const physicsworld_vehicle_state_len: (a: number) => number;
+export const physicsworld_vehicle_state_ptr: (a: number) => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_start: () => void;

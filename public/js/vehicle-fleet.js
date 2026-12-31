@@ -103,7 +103,9 @@ function release(root) {
 }
 
 async function load([id,label,mass,lean=0]) {
-  const base = 'http://fleet.localhost/' + id + '/';
+  // Relative web URL resolved from this module's location: works on a static
+  // server, in Google AI Studio's preview (including subpaths), and in Tauri.
+  const base = new URL('../models/' + id + '/', import.meta.url).href;
   async function json(file) {
     const response = await fetch(base + file);
     if (!response.ok) throw Error(id + ' missing ' + file);
@@ -244,7 +246,7 @@ export function installFleet(manager,dhaka) {
       if (ticket!==revision) return;
       picker.disabled=false;
       picker.value=active?.id??'';
-      picker.title='Vehicle unavailable. Check F:/forge-assets.';
+      picker.title='Vehicle unavailable. Check /models/' + id + '/';
       if (hud) hud.textContent='Vehicle unavailable';
       console.error(error);
     }

@@ -1,0 +1,66 @@
+{
+  "name": "boeing-787-9-dreamliner-bangladesh-flag-livery",
+  "category": "prop",
+  "aabb_meters": {
+    "min": [
+      -13.413975715637207,
+      0.0,
+      -14.0
+    ],
+    "max": [
+      13.413975715637207,
+      7.620563507080078,
+      14.0
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 175720,
+  "optimized_tris": 175720,
+  "lod1_tris": 87976,
+  "lod2_tris": 39542,
+  "collider_verts": 18,
+  "collider_file": "collider.json",
+  "materials": 25,
+  "material_names": [
+    "Fuselage_Livery",
+    "Black_Cavity",
+    "Paint_LightGrey",
+    "Glass_Cockpit",
+    "Glass_Window",
+    "Wing_Composite_Grey",
+    "Paint_White",
+    "Metal_InletLip",
+    "Nacelle_Interior",
+    "Core_Cowl",
+    "Exhaust_Hot",
+    "Fan_Blade",
+    "Spinner",
+    "Tail_Green",
+    "Livery_Red",
+    "Light_Red",
+    "Light_White",
+    "Light_Green",
+    "Antenna_Grey",
+    "Gear_Chrome",
+    "Gear_Dark",
+    "ControlSurface_Grey",
+    "Gear_Paint",
+    "Tire_Rubber",
+    "Wheel_Rim"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      256
+    ]
+  ],
+  "size_bytes": 6329788,
+  "sha256": "a9e738e6f9a5319cf9c5ec5c8ecaa72ea437811c2942bbb8814cc71fcc818298"
+}

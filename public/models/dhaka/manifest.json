@@ -1,6 +1,7 @@
 {
   "models": [
-    "rickshaw.glb"
+    "rickshaw.glb",
+    "cng.glb"
   ],
   "generatedBy": "dev-mcp/build-city-registry.py"
 }

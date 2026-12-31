@@ -1,0 +1,95 @@
+{
+  "name": "ural-4320-soviet-army-truck",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -1.2327532768249512,
+      0.0,
+      -3.6999998092651367
+    ],
+    "max": [
+      1.2327532768249512,
+      2.8086962699890137,
+      3.6999998092651367
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 225927,
+  "optimized_tris": 225927,
+  "lod1_tris": 124935,
+  "lod2_tris": 88599,
+  "collider_verts": 32,
+  "collider_file": "collider.json",
+  "materials": 18,
+  "material_names": [
+    "Frame_2",
+    "Cargo_tent_2",
+    "Frame",
+    "Paint_body",
+    "Paint_bump",
+    "Cargo",
+    "Cargo_2",
+    "Interior",
+    "Interior_1",
+    "Light",
+    "Mirror",
+    "Number",
+    "Radiator",
+    "Cargo_tent",
+    "Cargo_tent_2.001",
+    "Tire",
+    "material",
+    "Windows_glass"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      256
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 13930748,
+  "sha256": "2daa7088ce951b4f7bdc59d4551b17408d3952486ad70209b719224b800b5989"
+}

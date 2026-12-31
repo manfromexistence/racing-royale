@@ -1,0 +1,194 @@
+{
+  "name": "deshi-beast-x-the-pride-of-bangladesh",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.7870386838912964,
+      0.0,
+      -2.3999998569488525
+    ],
+    "max": [
+      0.7870386838912964,
+      2.0231380462646484,
+      2.3999998569488525
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 452604,
+  "optimized_tris": 452604,
+  "lod1_tris": 232868,
+  "lod2_tris": 128712,
+  "collider_verts": 24,
+  "collider_file": "collider.json",
+  "materials": 53,
+  "material_names": [
+    "M_PAINT_YELLOW",
+    "M_ART_CAB",
+    "M_CHASSIS_BLACK",
+    "M_RUBBER",
+    "M_GLASS",
+    "M_STEEL",
+    "M_PAINT_BLUE",
+    "M_TRIM_PANEL",
+    "M_PAINT_WHITE",
+    "M_PAINT_RED",
+    "M_CHROME",
+    "M_PAINT_GOLD",
+    "M_PAINT_GREEN",
+    "M_DASH_DARK",
+    "M_MIRROR",
+    "M_ART_CARGO",
+    "M_PAINT_TEAL",
+    "M_ENGINE_CAST",
+    "M_VALVE_COVER",
+    "M_EXHAUST_RUST",
+    "M_ALLOY",
+    "M_RADIATOR",
+    "M_WOOD",
+    "M_PAINT_ORANGE",
+    "M_SOOT",
+    "M_CARGO_FLOOR",
+    "M_LENS_RED",
+    "M_LENS_AMBER",
+    "M_LENS_GREEN",
+    "M_LENS_BLUE",
+    "M_TARP_CANVAS",
+    "M_ROPE",
+    "M_LENS_CLEAR",
+    "M_BULB",
+    "M_LAMP_BOWL",
+    "M_LENS_YELLOW",
+    "M_REFLECTOR",
+    "M_GLOW_HEADLIGHT",
+    "M_GLOW_WARM",
+    "M_GLOW_AMBER",
+    "M_GLOW_FOG",
+    "M_GLOW_BRAKE",
+    "M_GLOW_GREEN",
+    "M_GLOW_BLUE",
+    "M_GLOW_TAIL",
+    "M_GLOW_WHITE",
+    "M_GAUGES_LIT",
+    "M_SEAT_VINYL",
+    "M_PIPING",
+    "M_GAUGES",
+    "M_NEEDLE",
+    "M_SPRING_STEEL",
+    "M_TIRE_SIDE"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      128
+    ]
+  ],
+  "size_bytes": 31676804,
+  "sha256": "a911fc0b648c2e0fdc9a2ef13608327bff7e7c67ef0324e106ce964f54a9be24"
+}

@@ -1,3 +1,4 @@
+# Build junk / dependencies — keep ignored so git push stays fast
 node_modules/
 .next/
 coverage/
@@ -14,4 +15,11 @@ dev-mcp/dev-errors.log
 vendor-src/*/dist/
 src-tauri/target/
 wasm-physics/target/
+# 2.8 GB generated per-city bundles; not needed for the core web app
 public/city-apps/
+# Legacy root-only capture screenshots (does not affect public/ assets)
+/*.png
+
+# Runtime web assets must stay tracked for Google AI Studio / static hosting:
+# public/models/ (including *.glb, *.gltf, meta.json, collider.json),
+# public/wasm/ (wasm_physics.js + wasm_physics_bg.wasm), public/audio/, public/textures/

@@ -1,0 +1,87 @@
+{
+  "name": "2024-rezvani-vengeance",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -1.1689866781234741,
+      0.0,
+      -2.75
+    ],
+    "max": [
+      1.1689865589141846,
+      1.9857736825942993,
+      2.7500009536743164
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 338485,
+  "optimized_tris": 338485,
+  "lod1_tris": 171613,
+  "lod2_tris": 75760,
+  "collider_verts": 30,
+  "collider_file": "collider.json",
+  "materials": 26,
+  "material_names": [
+    "Meshpart102Mtl",
+    "Meshpart106Mtl",
+    "Meshpart108Mtl",
+    "Meshpart116Mtl",
+    "Meshpart12Mtl",
+    "Meshpart205Mtl",
+    "Meshpart54Mtl",
+    "Meshpart47Mtl",
+    "Meshpart98Mtl",
+    "1Mtl",
+    "Eje1Mtl",
+    "Meshpart123Mtl",
+    "Meshpart124Mtl",
+    "Meshpart14Mtl",
+    "Meshpart16Mtl",
+    "Meshpart1Mtl",
+    "Meshpart2Mtl",
+    "Meshpart4Mtl",
+    "Meshpart68Mtl",
+    "Meshpart43Mtl",
+    "Meshpart6Mtl",
+    "Meshpart7Mtl",
+    "Meshpart80Mtl",
+    "Neumatico1Mtl",
+    "Rin1Mtl",
+    "Sombra1Mtl"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      256,
+      256
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 15888304,
+  "sha256": "f0cbdda3f12eac0159288005a1988ad2db6a36c32139a986c46332b703f77ec6"
+}

@@ -1,0 +1,168 @@
+{
+  "name": "realistic-traditional-bangladeshi-rickshaw",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.5280967354774475,
+      0.0,
+      -1.149999976158142
+    ],
+    "max": [
+      0.5280967354774475,
+      1.6423859596252441,
+      1.149999976158142
+    ]
+  },
+  "pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 1099767,
+  "optimized_tris": 1099767,
+  "lod1_tris": 573210,
+  "lod2_tris": 283048,
+  "collider_verts": 27,
+  "collider_file": "collider.json",
+  "materials": 35,
+  "material_names": [
+    "M_Chrome",
+    "M_Rubber_Black",
+    "M_Vinyl_Red",
+    "M_Vinyl_Cream",
+    "M_Thread",
+    "M_Steel_Oiled",
+    "M_Steel_Brushed",
+    "M_Painted_Trim",
+    "M_Ribbon_Tassel",
+    "M_Paint_Blue",
+    "M_Reflector_Amber",
+    "M_Paint_Red",
+    "M_Paint_Black",
+    "M_Painted_Tin",
+    "M_Reflector_Red",
+    "M_Seat_Painted_Vinyl",
+    "M_Wood",
+    "M_Chequer_Plate",
+    "M_Gold_Cord",
+    "M_Art_River_Sunset",
+    "M_Flower_Petals",
+    "M_Hood_Applique",
+    "M_Cloth_Piping",
+    "M_Hood_Back_Shapla",
+    "M_Lace",
+    "M_Hood_Lining",
+    "M_Art_Peacock_Village",
+    "M_Brass",
+    "M_Art_Side_Panel",
+    "M_Tyre_Rubber",
+    "M_Cable_Sleeve",
+    "M_Gold_Foil",
+    "M_Bulb",
+    "M_Lamp_Glass",
+    "M_Mirror"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      256
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      128
+    ]
+  ],
+  "size_bytes": 63976984,
+  "sha256": "cd236a889d06c498669612ab60772e9fd5fbf981b1ba839ae84567b52ba5f46d"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "vespa-ss180-v091",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.388759970664978,
+      0,
+      -0.9000000357627869
+    ],
+    "max": [
+      0.388759970664978,
+      1.1002825498580933,
+      0.9000000357627869
+    ]
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 38526,
+  "optimized_tris": 38526,
+  "lod1_tris": 19289,
+  "lod2_tris": 7783,
+  "collider_verts": 24,
+  "collider_file": "collider.json",
+  "materials": 7,
+  "material_names": [
+    "BMD_BrushedSteel_0011",
+    "BMD_Rubber_0004",
+    "Cylinder.005_0",
+    "BMD_PBRMetallic",
+    "BMD_LegoPlastic",
+    "BMD_Leather_0007",
+    "Material.003"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 1460932,
+  "sha256": "09dabc0605d10871f03a2b37177ccee71b9a71e99d28154f1794f2a83541a763"
+}

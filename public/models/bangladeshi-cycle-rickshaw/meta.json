@@ -1,0 +1,42 @@
+{
+  "name": "bangladeshi-cycle-rickshaw",
+  "category": "car",
+  "aabb_meters": {
+    "min": [
+      -0.7153879404067993,
+      0,
+      -1.1500000953674316
+    ],
+    "max": [
+      0.7153879404067993,
+      2.1326656341552734,
+      1.1500000953674316
+    ]
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_mode": "bottom-center",
+  "forward_axis": "-Z",
+  "original_tris": 18830,
+  "optimized_tris": 18830,
+  "lod1_tris": 9414,
+  "lod2_tris": 6208,
+  "collider_verts": 26,
+  "collider_file": "collider.json",
+  "materials": 1,
+  "material_names": [
+    "material_0"
+  ],
+  "max_tex": 1024,
+  "texture_dims": [
+    [
+      1024,
+      1024
+    ]
+  ],
+  "size_bytes": 2570036,
+  "sha256": "7010ded4b0ce2c84b48f2b8b1ad1d24d1df4c872a214d16c8457aac529119c8b"
+}
