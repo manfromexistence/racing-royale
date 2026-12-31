@@ -131,8 +131,8 @@ export async function installAraPlayer({ entity }) {
 
   const loader = new GLTFLoader();
   let root = null;
-  let actions = [];
-  let chosen = null;
+  let walkAction = null;
+  let runAction = null;
   let mixer = null;
   let limbs = null;
   let t = 0;
@@ -156,20 +156,38 @@ export async function installAraPlayer({ entity }) {
     root.userData.araGallery = true;
     entity._araGalleryRoot = root;
     limbs = nextLimbs || null;
-    actions = [];
-    chosen = null;
+    walkAction = runAction = null;
     mixer = null;
     if (nextClips?.length) {
       mixer = new THREE.AnimationMixer(root);
-      for (const clip of nextClips) {
-        const action = mixer.clipAction(clip);
-        action.enabled = true;
-        action.play();
-        actions.push(action);
+      const find = (test) => nextClips.find((c) => test(c.name || ''));
+      const walkClip = find((n) => /^walk$/i.test(n.trim())) ||
+        find((n) => /walk/i.test(n) && !/backwards|slouch|catwalk/i.test(n));
+      const runClip = find((n) => /^run$/i.test(n.trim()));
+      if (walkClip || runClip) {
+        // Locomotion clips: blended by movement speed in update() below.
+        if (walkClip) {
+          walkAction = mixer.clipAction(walkClip);
+          walkAction.enabled = true;
+          walkAction.play();
+          walkAction.setEffectiveWeight(1);
+          walkAction.setEffectiveTimeScale(0); // hold the neutral pose until moving
+        }
+        if (runClip) {
+          runAction = mixer.clipAction(runClip);
+          runAction.enabled = true;
+          runAction.play();
+          runAction.setEffectiveWeight(0);
+          runAction.setEffectiveTimeScale(0);
+        }
+      } else {
+        // No locomotion clips: play the first clip once and hold the pose.
+        const first = mixer.clipAction(nextClips[0]);
+        first.enabled = true;
+        first.setLoop(THREE.LoopOnce);
+        first.clampWhenFinished = true;
+        first.play();
       }
-      chosen = actions[Math.floor(Math.random() * actions.length)] || null;
-      if (chosen) chosen.setEffectiveWeight(1);
-      for (const a of actions) if (a !== chosen) a.setEffectiveWeight(0);
     }
     entity.mesh.add(root);
   }
@@ -217,8 +235,21 @@ export async function installAraPlayer({ entity }) {
     source: window.ARA_GALLERY.source,
     update(dt, speed = 0) {
       t += dt;
-      if (mixer && actions.length) {
-        for (const a of actions) a.setEffectiveWeight(a === chosen ? 1 : 0);
+      if (mixer) {
+        const spd = Math.abs(speed);
+        const moving = spd > 0.15;
+        if (walkAction || runAction) {
+          // Blend walk → run with speed; freeze at the neutral pose when idle.
+          const runWeight = spd > 6.0 ? 1 : 0;
+          if (walkAction) {
+            walkAction.setEffectiveWeight(1 - runWeight);
+            walkAction.setEffectiveTimeScale(moving ? Math.min(1.7, 0.55 + spd * 0.24) : 0);
+          }
+          if (runAction) {
+            runAction.setEffectiveWeight(runWeight);
+            runAction.setEffectiveTimeScale(moving ? Math.min(1.5, 0.5 + spd * 0.1) : 0);
+          }
+        }
         mixer.update(dt);
       }
       if (limbs) {

@@ -853,7 +853,7 @@ class ThirdPersonControllerManager {
 
     return {
       type: 'person',
-      label: 'Pedestrian',
+      label: 'ARA Human',
       isPlayer: true,
       damage: 0,
       integrity: 100,
