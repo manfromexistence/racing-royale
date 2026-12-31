@@ -175,7 +175,7 @@ async function initApp() {
   // 4. Initialize Third-Person Controllers (Person, Car, Cyclist, Helicopter) & Multi-Camera System
   await showLoadingStage('Preparing player, vehicles and controls...');
   const controllerManager = new ThirdPersonControllerManager(scene, allColliders);
-  // Default view: always start in the car at the centre of the Manhattan map.
+  // Park the taxi at its normal location, then start NYC on foot.
   // (Saved player state is still persisted, but startup intentionally ignores it for now.)
   if (!TESTBED) {
     controllerManager.setMode('car');
@@ -188,6 +188,7 @@ async function initApp() {
         (ISLAND_BOUNDS.minZ + ISLAND_BOUNDS.maxZ) * 0.5,
         0
       );
+      controllerManager.setMode('person');
     }
   }
 
@@ -1252,6 +1253,7 @@ async function initApp() {
     // Update 3rd-person controllers, camera, signals, traffic & vehicle collisions, building LODs, and dynamic shadow focus
     gamepadControls.update(dt);
     if (!water.dragging) controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
+    if (controllerManager.activeMode === 'flight' && controllerManager.entities.flight.landed) selectMode('person');
     skidMarks.update();
     if (wasmDestruction) wasmDestruction.update();
     cameraSystem.update(dt, elapsed);
@@ -1275,7 +1277,6 @@ async function initApp() {
     water.update(dt);
     fireplace.update(dt);
     womanPlayer?.update(dt, elapsed);
-    telekinesis.update(dt, elapsed);
     if (SPIN_TEST) cameraSystem.orbitYawOffset += dt * 0.45; // one 360° sweep in ~14 s
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
@@ -1288,6 +1289,7 @@ async function initApp() {
     );
     highwayTraffic.update(dt, cameraSystem.camera, controllerManager.getActiveEntity(), controllerManager.activeMode);
     dhakaRuntime?.update(dt);
+    telekinesis.update(dt, elapsed);
     fleet.update(dt);
     destructionSystem.update(dt, cameraSystem.camera);
     const activeEntForWreck = controllerManager.getActiveEntity();

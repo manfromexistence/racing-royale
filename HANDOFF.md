@@ -1,5 +1,13 @@
 # HANDOFF — Superhero Flight · Telekinesis · Wall-Breach Interiors · Building Rip
 
+## Hero 2 update
+
+NYC starts in Walk. F or Flight takes off from the current position. Land to return to Walk or descend over water to swim. G or RMB grabs the taxi, street traffic or a building. R splits, E widens, Q narrows, and left click slams or throws. Open palm can enter Flight from Walk.
+
+Surveyed buildings use temporary geometry cuts in facade-cut.js. One room per surveyed building is retained within the ten-room limit. Removing the room restores its triangles. Building release, slam and throw completion restore the source geometry. Other landmarks still use proxies. Street cars rejoin the spawn pool after landing. Highway traffic is separate.
+
+The notes below describe the previous revision. Verification is CLI-only. The New York bundle uses public as its web root and limits dynamic city discovery to NYC. Other city forks have unresolved imports.
+
 **Repo:** `G:\Racing Royale` → `https://github.com/manfromexistence/racing-royale` (public, branch `main`)
 **Last commit:** `344be0b` — *"feat: superhero flight, telekinesis, wall-breach interiors, building rip with 3D woman avatar"*
 **Status:** implemented + syntax-checked only. **NOT runtime-verified** — the user's hard rule forbade Playwright / screenshots / visual verification, so the author never launched the app. The user reports *"it didn't work"*. Your job: reproduce, find the actual failure(s), fix, verify manually or with allowed checks, commit + push.

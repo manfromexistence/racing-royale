@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { cutFacade } from './facade-cut.js';
 import { hideInstancedSlot } from './scene-culling.js';
 import { BODY_SPECS, CAR_PARTS, createLoftedCarMaterial } from './cars.js';
 
@@ -1337,6 +1338,9 @@ export class DestructionSystem {
   }
 
   resetWorldDestruction() {
+    for (const room of this._breachRooms ?? []) this.removeRoom(room);
+    this._breachRooms = [];
+    this._breachRoomCursor = 0;
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -3195,6 +3199,17 @@ export class DestructionSystem {
   // (MAX_BREACH_ROOMS, oldest recycled) and debris reuses the existing pooled
   // burst / spark / plume emitters, so the per-breach cost stays flat at 60 FPS.
   // ---------------------------------------------------------------------------
+  removeRoom(room) {
+    const openings=room.userData.collider?._breachOpenings;
+    const index=openings?.indexOf(room.userData.opening);
+    if(index>=0) openings.splice(index,1);
+    room.userData.cut?.restore();
+    room.userData.cut=null;
+    room.userData.collider=null;
+    room.removeFromParent();
+    room.traverse(o=>o.geometry?.dispose());
+  }
+
   breachWallInterior(x, y, z, nx, nz, opts = {}) {
     if (!Number.isFinite(x) || !Number.isFinite(z)) return null;
     let nLen = Math.hypot(nx, nz);
@@ -3252,8 +3267,25 @@ export class DestructionSystem {
 
     // Place at the impact point, floor clamped above street level.
     const baseY = Math.max(0.25, y - 1.55);
+    // Restore a previous cut on this facade before clipping the same triangles again.
+    const previous=this._breachRooms.find(r=>r.userData.collider===col && r.userData.cut);
+    if(previous) {
+      this.removeRoom(previous);
+      this._breachRooms.splice(this._breachRooms.indexOf(previous),1);
+    }
     room.position.set(x, baseY, z);
     room.rotation.y = Math.atan2(nx, nz);
+    room.userData.collider = col;
+    const cut = cutFacade(col, room.position, {x:nx,z:nz});
+    if (cut) {
+      const opening={x,z,nx,nz,floor:baseY,halfWidth:3.15,depth:4.5};
+      (col._breachOpenings ??= []).push(opening);
+      room.userData.opening=opening;
+      room.userData.cut = cut;
+      const patch = cut.pieces[0];
+      patch.rotation.y = -room.rotation.y;
+      if (patch.geometry.attributes.position.count) room.add(patch);
+    }
     this.group.add(room);
     room.updateMatrixWorld(true);
 
@@ -3264,8 +3296,7 @@ export class DestructionSystem {
       const idx = this._breachRoomCursor % MAX_BREACH_ROOMS;
       const old = this._breachRooms[idx];
       if (old) {
-        this.group.remove(old);
-        old.traverse?.((o) => o.geometry?.dispose?.());
+        this.removeRoom(old);
       }
       this._breachRooms[idx] = room;
       this._breachRoomCursor = (idx + 1) % MAX_BREACH_ROOMS;

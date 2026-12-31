@@ -14,6 +14,8 @@
 // slams with pooled debris bursts. The car target is the real player taxi entity.
 
 import * as THREE from 'three/webgpu';
+import { cutFacade } from './facade-cut.js';
+import { polygonContact } from './building-collision.js';
 
 const MAX_GRAB_DIST = 78;
 const MIN_HOLD_DIST = 3.5;
@@ -109,6 +111,9 @@ export class TelekinesisController {
       if (!this.canUse() || isTyping(e)) return;
       if (e.button === 2) {
         e.preventDefault();
+        e.stopImmediatePropagation();
+        this._lastPointer.x=e.clientX;
+        this._lastPointer.y=e.clientY;
         this.beginGrab();
       } else if (e.button === 0 && this.held) {
         // Left-click while holding: throw (or slam when split).
@@ -248,6 +253,13 @@ export class TelekinesisController {
     }
 
     // Building: nearest collider box intersected by the crosshair ray.
+    for (const v of this.trafficSystem?.cars ?? []) {
+      if (!v.edge || v.held) continue;
+      const x=v.x-origin.x, y=.95-origin.y, z=v.z-origin.z;
+      const t=x*dx+y*dy+z*dz;
+      if (t>1 && t<(best?.dist ?? MAX_GRAB_DIST) && x*x+y*y+z*z-t*t<3.24)
+        best={type:'car',dist:t,traffic:v};
+    }
     const near = this.cm.nearColliders
       ? this.cm.nearColliders(origin.x + dx * 24, origin.z + dz * 24, MAX_GRAB_DIST)
       : this.allColliders;
@@ -268,13 +280,19 @@ export class TelekinesisController {
 
   // ------------------------------------------------------------------ grab
   beginGrab() {
-    if (this.held) return;
+    if (this.held || this.thrown || this.fallingCar) return;
     const t = this.pickTarget();
     if (!t) return;
     this.aim.x = 0;
     this.aim.y = 0;
     if (t.type === 'car') {
-      const carEnt = t.ent;
+      const v=t.traffic;
+      const carEnt = v ? {
+        type:'car', traffic:v, mesh:this.trafficSystem.ensureDeformableMesh(v),
+        position:new THREE.Vector3(v.x,0,v.z), heading:v.yaw || 0,
+        chassisPivot:new THREE.Object3D(), integrity:100, damage:0
+      } : t.ent;
+      if(v) { v.held=true; v.edge=null; this.movingCar=carEnt; }
       carEnt.speed = 0;
       carEnt.vx = carEnt.vz = 0;
       this.held = {
@@ -292,9 +310,10 @@ export class TelekinesisController {
     // Building: build a footprint-matched ripped-out facade chunk (two halves).
     const c = t.col;
     const rec = c.buildingRecord || c;
-    const w = Math.min(CHUNK_MAX_W, Math.max(4, c.maxX - c.minX));
-    const d = Math.min(CHUNK_MAX_W, Math.max(4, c.maxZ - c.minZ));
-    const h = Math.min(CHUNK_MAX_H, Math.max(6, (rec.height || c.maxY || 20) * 0.55));
+    const real=!!rec._footprintSlice;
+    const w = real ? c.maxX-c.minX : Math.min(CHUNK_MAX_W, Math.max(4,c.maxX-c.minX));
+    const d = real ? c.maxZ-c.minZ : Math.min(CHUNK_MAX_W, Math.max(4,c.maxZ-c.minZ));
+    const h = real ? c.maxY : Math.min(CHUNK_MAX_H,Math.max(6,c.maxY*.55));
     const cx = (c.minX + c.maxX) * 0.5;
     const cz = (c.minZ + c.maxZ) * 0.5;
     const color = typeof rec.facadeColor === 'number' ? rec.facadeColor : 0x9a8f80;
@@ -303,8 +322,16 @@ export class TelekinesisController {
     chunk.name = 'TelekinesisBuildingChunk';
     const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.86, metalness: 0.04 });
     const halfGeo = new THREE.BoxGeometry(w / 2 - 0.08, h, d);
-    const left = new THREE.Mesh(halfGeo, mat);
-    const right = new THREE.Mesh(halfGeo, mat);
+    for(const room of this.ds?._breachRooms ?? []) {
+      if(room.userData.collider===c) this.ds.removeRoom(room);
+    }
+    const cut=cutFacade(c,new THREE.Vector3(cx,h/2+.25,cz));
+    const left = cut?.pieces[0] ?? new THREE.Mesh(halfGeo, mat);
+    const right = cut?.pieces[1] ?? new THREE.Mesh(halfGeo, mat);
+    if(cut) {
+      left.geometry.translate(w/4,0,0);
+      right.geometry.translate(-w/4,0,0);
+    }
     left.castShadow = right.castShadow = true;
     left.receiveShadow = right.receiveShadow = true;
     left.position.x = -w / 4;
@@ -316,7 +343,7 @@ export class TelekinesisController {
 
     this.held = {
       type: 'building',
-      chunk, left, right, mat, halfGeo,
+      chunk, left, right, mat, halfGeo, cut,
       col: c,
       w, h, d,
       dist: Math.max(10, Math.min(MAX_HOLD_DIST, t.dist)),
@@ -351,6 +378,7 @@ export class TelekinesisController {
 
   release() {
     if (!this.held) return;
+    if (this.held.slamming && this.canUse()) return;
     const h = this.held;
     this.held = null;
     if (h.type === 'car') {
@@ -365,6 +393,7 @@ export class TelekinesisController {
   disposeChunk(h) {
     if (!h?.chunk) return;
     this.scene.remove(h.chunk);
+    h.cut?.restore();
     h.halfGeo?.dispose?.();
     h.mat?.dispose?.();
   }
@@ -374,8 +403,7 @@ export class TelekinesisController {
     if (!h) return;
     this.held = null;
     this._computeTargetPoint(h.dist, this._target);
-    this.camera.getWorldDirection(this._fwd);
-    const dir = this._fwd;
+    const dir = this._fwd.copy(this._target).sub(this.camera.position).normalize();
     if (h.type === 'car') {
       const ent = h.ent;
       ent._tkThrown = true;
@@ -414,6 +442,7 @@ export class TelekinesisController {
   slamHalves() {
     const h = this.held;
     if (!h || h.type !== 'building') return;
+    if (!h.slamming) { h.slamming=true; return; }
     this.held = null;
     this._hideVisuals();
     const cx = h.chunk.position.x, cy = h.chunk.position.y, cz = h.chunk.position.z;
@@ -452,6 +481,19 @@ export class TelekinesisController {
 
   _handWorld(out) {
     const ent = this.cm.getActiveEntity();
+    const hand=ent.womanAvatar?.bones.RightHand;
+    if(hand) {
+      const {RightArm:arm,RightForeArm:elbow}=ent.womanAvatar.bones;
+      if(arm && elbow) {
+        const origin=arm.getWorldPosition(new THREE.Vector3());
+        const from=elbow.getWorldPosition(new THREE.Vector3()).sub(origin).normalize();
+        const to=this._target.clone().sub(origin).normalize();
+        const parent=arm.parent.getWorldQuaternion(new THREE.Quaternion());
+        const rotation=new THREE.Quaternion().setFromUnitVectors(from,to);
+        arm.quaternion.premultiply(parent.clone().invert().multiply(rotation).multiply(parent));
+      }
+      return hand.getWorldPosition(out);
+    }
     if (!ent?.position) return out.set(0, 1.4, 0);
     const h = ent.heading || 0;
     // Right hand, held out toward the target.
@@ -498,7 +540,8 @@ export class TelekinesisController {
     }
 
     // ---- Thrown objects (telekinetic car / chunk) ----
-    if (this.thrown) this._updateThrown(dt);
+    const steps=Math.max(1,Math.ceil(dt*90));
+    for(let i=0;i<steps && this.thrown;i++) this._updateThrown(dt/steps);
 
     // ---- Dropped car falling back to the street ----
     if (this.fallingCar) {
@@ -510,6 +553,12 @@ export class TelekinesisController {
         ent.position.y = ground;
         ent.chassisPivot.rotation.x = 0;
         ent.chassisPivot.rotation.z = 0;
+        if(ent.traffic) {
+          ent.traffic.held=false;
+          ent.traffic.edge=null;
+          ent.mesh.visible=false;
+          this.movingCar=null;
+        }
         this.fallingCar = null;
       }
     }
@@ -532,15 +581,17 @@ export class TelekinesisController {
       } else {
         const c = h.chunk;
         c.position.x += (this._target.x - c.position.x) * k;
-        c.position.y += (this._target.y - c.position.y) * k;
+        c.position.y += (Math.max(h.h/2+2,this._target.y) - c.position.y) * k;
         c.position.z += (this._target.z - c.position.z) * k;
         c.rotation.y = h.baseYaw + Math.sin(this._time * 0.7) * 0.12;
         // Split & rip: halves slide apart along local X.
         const half = h.w / 4;
+        if(h.slamming) h.sep=Math.max(0,h.sep-dt*32);
         const sep = h.split ? h.sep : 0;
         h.left.position.x = -half - sep / 2;
         h.right.position.x = half + sep / 2;
         c.updateMatrixWorld(true);
+        if(h.slamming && !sep) this.slamHalves();
       }
       this._updateVisuals();
     } else {
@@ -550,6 +601,18 @@ export class TelekinesisController {
       if (this.elReticle) this.elReticle.classList.toggle('locked', !!this.target);
     }
 
+    // Traffic resets its batches each frame. Draw the detached car afterwards.
+    const moving=this.movingCar;
+    if(moving) {
+      const pivot=moving.chassisPivot;
+      pivot.position.copy(moving.position);
+      pivot.rotation.order='YXZ';
+      pivot.rotation.y=moving.heading;
+      pivot.updateMatrix();
+      moving.mesh.visible=true;
+      moving.mesh.setMatrixAt(0,pivot.matrix);
+      moving.mesh.instanceMatrix.needsUpdate=true;
+    }
     // ---- Hand-tracking gestures (optional webcam) ----
     if (this.handActive) this._processHandGestures();
 
@@ -557,11 +620,11 @@ export class TelekinesisController {
     if (this.elStatus) {
       let text;
       if (this.held) {
-        if (this.held.type === 'car') text = 'Holding TAXI — Mouse: move · Wheel: distance · LMB: throw';
+        if (this.held.type === 'car') text = 'Holding car — Mouse: move · Wheel: distance · LMB: throw';
         else if (this.held.split) text = 'Building SPLIT — Q/E: pull apart · LMB: slam together';
         else text = 'Holding BUILDING — Mouse: move · Wheel: distance · R: split & rip · LMB: throw';
       } else if (this.target) {
-        text = `Locked: ${this.target.type === 'car' ? 'Taxi' : 'Building'} — hold Right-Click / G to lift`;
+        text = `Locked: ${this.target.type === 'car' ? 'Car' : 'Building'} — hold Right-Click / G to lift`;
       } else {
         text = canUse ? 'Mouse + Keyboard · aim at a car or building' : 'Telekinesis available in Human / Flight modes';
       }
@@ -606,8 +669,16 @@ export class TelekinesisController {
       let nx = 0, nz = 0;
       const px = prevX - pos.x, pz = prevZ - pos.z;
       if (Math.abs(px) > Math.abs(pz)) nx = px > 0 ? 1 : -1; else nz = pz > 0 ? 1 : -1;
+      let offset=1.4;
+      if(c.polygon) {
+        const contact={};
+        if(!polygonContact(c.polygon,pos.x,pos.z,{radius:1.4},contact)) continue;
+        nx=contact.nx;
+        nz=contact.nz;
+        offset-=contact.depth;
+      }
       if (this.ds?.onBuildingCollision && t.kind === 'car') {
-        this.ds.onBuildingCollision(t.ent, 'car', pos.x - nx * 1.4, pos.y, pos.z - nz * 1.4, nx, nz, Math.max(10, speed), true, c);
+        this.ds.onBuildingCollision(t.ent, 'car', pos.x - nx * offset, pos.y, pos.z - nz * offset, nx, nz, Math.max(10, speed), true, c);
       } else if (this.ds) {
         this.ds.spawnDebrisBurst?.(pos.x, pos.y, pos.z, nx, nz, 24, { count: 14 });
         this.ds._spawnSparkStreaks?.(pos.x, pos.y, pos.z, nx, nz, 24, 14);
@@ -715,7 +786,7 @@ export class TelekinesisController {
 
   _onHandResults(results) {
     const lm = results?.multiHandLandmarks?.[0];
-    if (!lm) { this.hand = { pinch: false, open: false, ts: performance.now() }; return; }
+    if (!lm) { this.hand = null; return; }
     const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y, (lm[a].z || 0) - (lm[b].z || 0));
     const pinch = d(4, 8) < 0.07;
     // Open palm: every fingertip further from the wrist than its PIP joint.
@@ -727,6 +798,7 @@ export class TelekinesisController {
   }
 
   _processHandGestures() {
+    if (!this.canUse()) return;
     const h = this.hand;
     if (!h) return;
     if (performance.now() - h.ts > 900) return; // stale frames: ignore
@@ -741,7 +813,8 @@ export class TelekinesisController {
     } else if (pinchFall && this.held) {
       this.primaryAction();
     }
-    if (openRise && flightGesture && this.cm.activeMode === 'flight') {
+    if (openRise && flightGesture) {
+      if (this.cm.activeMode==='person') document.getElementById('mode-flight')?.click();
       this.cm.setFlight?.(true);
       if (this.elHandState) this.elHandState.textContent = 'Hand gesture: open palm → takeoff';
     }

@@ -86,10 +86,12 @@ export function createWomanAvatar(gltf) {
   });
 
   // Normalize: 1.70 m tall, feet on y=0, centered on the footprint, facing +Z.
+  model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model, true);
   const size = box.getSize(new THREE.Vector3());
   const scale = WOMAN_HEIGHT_M / Math.max(0.001, size.y);
   model.scale.setScalar(scale);
+  model.updateMatrixWorld(true);
   box.setFromObject(model, true);
   model.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
   root.add(model);
@@ -239,7 +241,10 @@ export function createWomanAvatar(gltf) {
     root.position.y = 0;
   }
 
+  // Restore the base pose even when the mixer skips unchanged tracks.
+  const poseBones=Object.values(bones).map(bone=>[bone,bone.quaternion.clone()]);
   function update(dt, elapsed) {
+    for(const [bone,q] of poseBones) bone.quaternion.copy(q);
     if (jumpTimer > 0) {
       jumpTimer = Math.max(0, jumpTimer - dt);
       if (jumpTimer === 0 && jump) jump.setEffectiveWeight(0);
@@ -251,6 +256,7 @@ export function createWomanAvatar(gltf) {
     // Flight/swim keep the Idle clip as the base pose (setLocomotion(0) sets its
     // weight to 1); the additive banking / stroke rotations go on top of it.
     mixer.update(dt);
+    for(const [bone,q] of poseBones) q.copy(bone.quaternion);
     // Additive banking goes on top of the freshly evaluated clip pose.
     if (pendingPose) applyBoneBanking(pendingPose);
   }

@@ -253,10 +253,12 @@ function buildingContact(c, x, y, z, body, contact) {
   if (c.destroyed || c._collapsing || c.buildingRecord?.destroyed || c.buildingRecord?._collapsing) return false;
   if (y + body.bottom >= c.maxY || y + body.top <= (c.minY ?? 0)) return false;
   if (x + body.extX <= c.minX || x - body.extX >= c.maxX || z + body.extZ <= c.minZ || z - body.extZ >= c.maxZ) return false;
-  if (c._breachOpenings && y + body.bottom < 4.2) {
+  if (c._breachOpenings) {
     const margin = body.car ? 0.72 : (body.radius || 0.45) * 0.75;
     for (let i = 0; i < c._breachOpenings.length; i++) {
       const op = c._breachOpenings[i];
+      if (op.floor == null ? y + body.bottom >= 4.2 :
+          y + body.bottom < op.floor - .25 || y + body.top > op.floor + 3.45) continue;
       const dx = x - op.x;
       const dz = z - op.z;
       const into = -(dx * op.nx + dz * op.nz);
@@ -649,6 +651,17 @@ class ThirdPersonControllerManager {
     const prevEntity = this.entities[this.activeMode];
     this.activeMode = mode;
     const active = this.entities[mode];
+    if (mode === 'flight' && prevEntity !== active) {
+      active.position.copy(prevEntity.position);
+      active.heading = prevEntity.heading;
+      active.speed = active.turnVel = active.verticalVel = 0;
+      active.landed = false;
+      this.setFlight(true);
+    } else if (mode === 'person' && prevEntity.type === 'flight') {
+      active.position.copy(prevEntity.position);
+      active.heading = prevEntity.heading;
+      active.verticalVel = active.speed = 0;
+    }
     if (active.mesh) active.mesh.visible = true;
     if (active.helmet) active.helmet.visible = true;
     if (mode === 'person') active._charHidden = false;
@@ -964,7 +977,7 @@ class ThirdPersonControllerManager {
 
     // --- Water: hitting the Hudson / East River transitions into swimming ---
     const inWater = this.isPointInWater(f.position.x, f.position.z, 0);
-    if (inWater && f.position.y <= waterY + 0.9) {
+    if (inWater && f.position.y <= waterY + 0.9 && f.verticalVel <= 0) {
       f.swimming = true;
       f.flying = false;
     } else if (!inWater) {
@@ -1011,9 +1024,9 @@ class ThirdPersonControllerManager {
     f.heading += f.turnVel * dt;
 
     // --- Vertical: powered hover / ascend / descend while flying, jump on ground ---
-    const groundBefore = this.getGroundHeight(f.position.x, f.position.z, 'person');
+    const groundBefore = inWater ? waterY : this.getGroundHeight(f.position.x, f.position.z, 'person');
     if (f.flying) {
-      let targetVy = -0.4; // gentle hover sink
+      let targetVy = 0;
       if (keys.up) targetVy = 13;
       else if (keys.down) targetVy = -11;
       f.verticalVel += (targetVy - f.verticalVel) * Math.min(1, dt * 4);
@@ -1046,7 +1059,8 @@ class ThirdPersonControllerManager {
 
     // --- Touchdown: smoothly return to Walk on the ground ---
     const ground = this.getGroundHeight(f.position.x, f.position.z, 'person');
-    if (f.flying && f.position.y <= ground + 0.08 && (f.verticalVel || 0) <= 0.2) {
+    if (!this.isPointInWater(f.position.x, f.position.z) && f.position.y <= ground + 0.08 && f.verticalVel <= 0) {
+      f.landed = true;
       f.position.y = ground;
       f.flying = false;
       f.verticalVel = 0;
@@ -2016,7 +2030,7 @@ class ThirdPersonControllerManager {
         const list = this._colliderCells.get(key(ix, iz));
         if (!list) continue;
         for (const c of list) {
-          if (c._seen === stamp || c.destroyed) continue;
+          if (c._seen === stamp || c.destroyed || c.buildingRecord?.lifted) continue;
           c._seen = stamp;
           out.push(c);
         }
@@ -2253,9 +2267,9 @@ class ThirdPersonControllerManager {
             const totalSpeed3D = Math.hypot(totalVx, totalVy, totalVz);
             const vn = -(totalVx * nx + totalVz * nz);
             const effectiveVn = heli ? Math.max(vn, totalSpeed3D * 0.95, Math.abs(entity.speed || 0) * 0.95, 6.5) : vn;
-            const hitX = contact.x !== undefined ? contact.x : (pos.x - nx * extX);
+            const hitX = contact.x !== undefined ? contact.x + (this.activeMode==='flight' ? nx*depth : 0) : (pos.x - nx * extX);
             const hitY = pos.y + (heli ? 1.35 : 0.56);
-            const hitZ = contact.z !== undefined ? contact.z : (pos.z - nz * extZ);
+            const hitZ = contact.z !== undefined ? contact.z + (this.activeMode==='flight' ? nz*depth : 0) : (pos.z - nz * extZ);
 
             if ((vn > 0.8 || effectiveVn > 0.8) && this._collisionListener) {
               this.reportCollision(entity, c, 'building', hitX, hitY, hitZ, nx, 0, nz, Math.max(vn, effectiveVn));
